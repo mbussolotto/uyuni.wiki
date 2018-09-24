@@ -19,6 +19,6 @@
 6. Lock the two projects with `osc lock`. For example for 4.0.1:
    ```bash
    osc lock systemsmanagement:Uyuni:Stable
-   osc lock systemsmanagement:Uyuni:Snapshots:40.1
+   osc lock systemsmanagement:Uyuni:Snapshots:4.0.1
    ```
 7. Announce the new release at twitter, IRC channel and uyuni-announce and uyuni-devel mailing lists.
