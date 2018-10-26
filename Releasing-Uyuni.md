@@ -6,8 +6,41 @@
 
 # Procedure
 
+Some days before the release:
+
+1. Warn everyone about the upcoming release (email to uyuni-devel mailing list, topic at IRC)
+2. Ask Doc team to submit the susemanager-docs_en package
+
+At the day you start the update:
+
 1. Get a green cucumber testsuite.
 2. Lock master branch at https://github.com/uyuni-project/uyuni/settings/branch_protection_rules/2243617 (add yourself to Restrict who can push to matching branches)
+3. Increase version number in web/conf/rhn_web.conf (x.y.z+1)
+4. Check if the schema directory exists with the correct versions (first check schema/spacewalk/susemanager-schema.spec and take note of the version in format X.Y.Z, then see if there is a directory schema/spacewalk/upgrade/susemanager-schema-X.Y.Z-to-susemanager-schema-X.Y.Z+1 with contents). E.g.: if current version for package is 4.0.10, then there should be a folder susemanager-schema-4.0.10-to-susemanager-schema-4.0.11
+   If not:
+   * Create a new directory for the database migration scripts in schema/spacewalk/upgrade
+   * Create an empty file called .gitkeep in it (otherwise the empty directory couldn't be added to git)
+   * Add the directory to git, commit, push back to the remote of current branch
+5. Now you can start listing which packages need tagging:
+   ```
+   tito report --untagged-commits
+   ```
+   See the home directory for every package:
+   
+   ```bash
+   cat rel-eng/packages
+   ```
+   And for every package:
+   1. Tag it:
+
+      ```bash
+      tito tag
+      ```
+      The entries for the changelog should be there, including. all bugs, CVE and Fate numbers. Notice an empty point is automatically created and you must remove it if you won't use it.
+
+   2. Follow the tito instructions: push tags to remote
+
+
 3. Submit packages with https://ci.suse.de/view/Manager/view/Manager-Head/job/manager-Head-2obs/ and there should be no changes.
 4. Go to https://build.opensuse.org/project/show/systemsmanagement:Uyuni:Master and https://build.opensuse.org/project/show/systemsmanagement:Uyuni:Master:Other and check if all packages are building.
 5. Promote the packages with the help of `release-uyuni` script. For example if you want a new version 4.0.1 for openSUSE Leap 42.3 run:
