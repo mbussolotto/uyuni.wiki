@@ -41,12 +41,13 @@ At the day you start the update:
    2. Follow the tito instructions: push tags to remote
 
 6. Create a tag 'Uyuni-X.Y.Z' being 'X.Y.Z' the version you configured at `web/conf/rhn_web.conf`
-7. Submit packages with https://ci.suse.de/view/Manager/view/Manager-Head/job/manager-Head-2obs/ and there should be no changes.
-8. Go to https://build.opensuse.org/project/show/systemsmanagement:Uyuni:Master and https://build.opensuse.org/project/show/systemsmanagement:Uyuni:Master:Other and check if all packages are building.
-9. Promote the packages with the help of `release-uyuni` script. For example if you want a new version 4.0.1 for openSUSE Leap 42.3 run:
+7. Reconfigure https://ci.suse.de/view/Manager/view/Manager-Head/job/manager-Head-2obs/ to use the new tag.
+8. Unlock the branch
+9. Go to https://build.opensuse.org/project/show/systemsmanagement:Uyuni:Master and https://build.opensuse.org/project/show/systemsmanagement:Uyuni:Master:Other and the client packages until everything is built.
+10. Promote the packages with the help of `release-uyuni` script. For example if you want a new version 4.0.1 for openSUSE Leap 42.3 run:
    ```bash
    ./release-uyuni -u 4.0.1 -l 42.3
     ```
     Wait until the script is complete, and check there are no errors.
-10. This will release the packages to `systemsmanagement:Uyuni:Stable` and `systemsmanagement:Uyuni:Snapshots:4.0.1` (notice the version will depend on the previous call to `release-uyuni`. Have a look at both projects to check that everything is fine.
-11. Announce the new release at twitter, IRC channel and uyuni-announce and uyuni-devel mailing lists.
+11. This will release the packages to `systemsmanagement:Uyuni:Stable` and `systemsmanagement:Uyuni:Snapshots:4.0.1` (notice the version will depend on the previous call to `release-uyuni`. Have a look at both projects to check that everything is fine.
+12. Announce the new release at twitter, IRC channel and uyuni-announce and uyuni-devel mailing lists.
