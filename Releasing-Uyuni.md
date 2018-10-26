@@ -15,11 +15,11 @@ At the day you start the update:
 
 1. Get a green cucumber testsuite.
 2. Lock master branch at https://github.com/uyuni-project/uyuni/settings/branch_protection_rules/2243617 (add yourself to Restrict who can push to matching branches)
-3. Increase version number in web/conf/rhn_web.conf (x.y.z+1)
-4. Check if the schema directory exists with the correct versions (first check schema/spacewalk/susemanager-schema.spec and take note of the version in format X.Y.Z, then see if there is a directory schema/spacewalk/upgrade/susemanager-schema-X.Y.Z-to-susemanager-schema-X.Y.Z+1 with contents). E.g.: if current version for package is 4.0.10, then there should be a folder susemanager-schema-4.0.10-to-susemanager-schema-4.0.11
+3. Increase version number in `web/conf/rhn_web.conf` (x.y.z+1)
+4. Check if the schema directory exists with the correct versions (first `check schema/spacewalk/susemanager-schema.spec` and take note of the version in format X.Y.Z, then see if there is a directory `schema/spacewalk/upgrade/susemanager-schema-X.Y.Z-to-susemanager-schema-X.Y.Z+1` with contents). E.g.: if current version for package is 4.0.10, then there should be a folder `susemanager-schema-4.0.10-to-susemanager-schema-4.0.11`
    If not:
-   * Create a new directory for the database migration scripts in schema/spacewalk/upgrade
-   * Create an empty file called .gitkeep in it (otherwise the empty directory couldn't be added to git)
+   * Create a new directory for the database migration scripts in `schema/spacewalk/upgrade`
+   * Create an empty file called `.gitkeep` in it (otherwise the empty directory couldn't be added to git)
    * Add the directory to git, commit, push back to the remote of current branch
 5. Now you can start listing which packages need tagging:
    ```
@@ -40,13 +40,13 @@ At the day you start the update:
 
    2. Follow the tito instructions: push tags to remote
 
-
-3. Submit packages with https://ci.suse.de/view/Manager/view/Manager-Head/job/manager-Head-2obs/ and there should be no changes.
-4. Go to https://build.opensuse.org/project/show/systemsmanagement:Uyuni:Master and https://build.opensuse.org/project/show/systemsmanagement:Uyuni:Master:Other and check if all packages are building.
-5. Promote the packages with the help of `release-uyuni` script. For example if you want a new version 4.0.1 for openSUSE Leap 42.3 run:
+6. Create a tag 'Uyuni-X.Y.Z' being 'X.Y.Z' the version you configured at `web/conf/rhn_web.conf`
+7. Submit packages with https://ci.suse.de/view/Manager/view/Manager-Head/job/manager-Head-2obs/ and there should be no changes.
+8. Go to https://build.opensuse.org/project/show/systemsmanagement:Uyuni:Master and https://build.opensuse.org/project/show/systemsmanagement:Uyuni:Master:Other and check if all packages are building.
+9. Promote the packages with the help of `release-uyuni` script. For example if you want a new version 4.0.1 for openSUSE Leap 42.3 run:
    ```bash
    ./release-uyuni -u 4.0.1 -l 42.3
     ```
     Wait until the script is complete, and check there are no errors.
-5. This will release the packages to `systemsmanagement:Uyuni:Stable` and `systemsmanagement:Uyuni:Snapshots:4.0.1` (notice the version will depend on the previous call to `release-uyuni`. Have a look at both projects to check that everything is fine.
-6. Announce the new release at twitter, IRC channel and uyuni-announce and uyuni-devel mailing lists.
+10. This will release the packages to `systemsmanagement:Uyuni:Stable` and `systemsmanagement:Uyuni:Snapshots:4.0.1` (notice the version will depend on the previous call to `release-uyuni`. Have a look at both projects to check that everything is fine.
+11. Announce the new release at twitter, IRC channel and uyuni-announce and uyuni-devel mailing lists.
