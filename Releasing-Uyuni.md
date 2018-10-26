@@ -50,4 +50,5 @@ At the day you start the update:
     ```
     Wait until the script is complete, and check there are no errors.
 11. This will release the packages to `systemsmanagement:Uyuni:Stable` and `systemsmanagement:Uyuni:Snapshots:4.0.1` (notice the version will depend on the previous call to `release-uyuni`. Have a look at both projects to check that everything is fine.
-12. Announce the new release at twitter, IRC channel and uyuni-announce and uyuni-devel mailing lists.
+12. Reconfigure https://ci.suse.de/view/Manager/view/Manager-Head/job/manager-Head-2obs/ to use `master` branch again.
+13. Announce the new release at twitter, IRC channel and uyuni-announce and uyuni-devel mailing lists.
