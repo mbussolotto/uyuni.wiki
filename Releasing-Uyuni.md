@@ -45,10 +45,13 @@ At the day you start the update:
 8. Unlock the branch
 9. Go to https://build.opensuse.org/project/show/systemsmanagement:Uyuni:Master and https://build.opensuse.org/project/show/systemsmanagement:Uyuni:Master:Other and the client packages until everything is built.
 10. Promote the packages with the help of `release-uyuni` script. For example if you want a new version 4.0.1 for openSUSE Leap 42.3 run:
-   ```bash
-   ./release-uyuni -u 4.0.1 -l 42.3
-   ```
-   Wait until the script is complete, and check there are no errors.
+
+    ```bash
+    ./release-uyuni -u 4.0.1 -l 42.3
+    ```
+
+    Wait until the script is complete, and check there are no errors.
+
 11. This will release the packages to `systemsmanagement:Uyuni:Stable` and `systemsmanagement:Uyuni:Snapshots:4.0.1` (notice the version will depend on the previous call to `release-uyuni`. Have a look at both projects to check that everything is fine.
 12. Reconfigure https://ci.suse.de/view/Manager/view/Manager-Head/job/manager-Head-2obs/ to use `master` branch again.
 13. Announce the new release at twitter, IRC channel and uyuni-announce and uyuni-devel mailing lists.
