@@ -1,5 +1,3 @@
-## tito
-
 The tool tito with required changes to work with SUSE specials can be found here:
 
     http://download.opensuse.org/repositories/home:/mcalmer:/tito/<distribution>
