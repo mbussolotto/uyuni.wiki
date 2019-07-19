@@ -16,5 +16,14 @@ Welcome to the Uyuni wiki!
   * [[Frontend Development Environment|Frontend-Development-Environment]]
   * [[Javascript linting|Javascript-linter]]
 
+## Codebase various
+
+* [[How to Merge properly at GitHub|How to Merge properly]]
+* [[Quickstart on the Codebase|Quickstart-to-Spacewalk-Codebase]]
+* [[Quickstart on the Java Codebase|Quickstart-to-Spacewalk-Java-Codebase]]
+* [[Schema Migration|SchemaMigration]]
+* [[Development Gotchas|Development Gotchas]] - all those things you wanted to know earlier!
+* [[Postgres deadlocks... now what?]]
+
 # Release Engineering
 - [[Releasing Uyuni]]
