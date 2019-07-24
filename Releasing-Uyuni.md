@@ -61,6 +61,8 @@ At the day you start the update:
     osc release systemsmanagement:Uyuni:Master:SLE15-Uyuni-Client-Tools
     osc release systemsmanagement:Uyuni:Master:CentOS6-Uyuni-Client-Tools
     osc release systemsmanagement:Uyuni:Master:CentOS7-Uyuni-Client-Tools
+    osc release systemsmanagement:Uyuni:Master:Ubuntu1604-Uyuni-Client-Tools
+    osc release systemsmanagement:Uyuni:Master:Ubuntu1804-Uyuni-Client-Tools
     ```
 13. Reconfigure https://ci.suse.de/view/Manager/view/Manager-Head/job/manager-Head-2obs/ to use `master` branch again.
 14. Announce the new release at twitter, IRC channel and uyuni-announce and uyuni-devel mailing lists.
