@@ -104,7 +104,9 @@ JUnit tests get automatically triggered whenever there are commits in the `Manag
 You can also run JUnit tests can on your local machine but need an external database (Oracle or Postgres) to be carried out. (Or you use the container) Tests are expected to cleanup after they finish, so they should not change the database state (except from sequence numbers) during normal operations. Nevertheless, bugs and failed runs can insert random stuff, so you are advised to have a snapshot ready in case you have to roll back your database virtual machine.
 
 
-You can easily start a test database by running the following command in `make -f Makefile.docker dockerrun_pg` in the java folder. Requires docker. Some hints for docker:
+IMPORTANTE: You can easily start a test database by running the following command `make -f Makefile.docker dockerrun_pg` on java folder. This requires docker. 
+Some hints for docker:
+* after install docker verify if docker agent is running `sudo systemctl status docker`
 * your user should be in docker group, to avoid tun as sudo (may require to restart the machine): sudo usermod -aG docker $USER
 * in file '/etc/docker/daemon.json' (create if not exists) add the following property to be able to connect to suse docker images: `"insecure-registries": ["registry.mgr.suse.de"]`
 
