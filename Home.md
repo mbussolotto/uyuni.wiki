@@ -14,7 +14,6 @@ Welcome to the Uyuni wiki!
 ## Frontend
 
   * [[Frontend Development Environment|Frontend-Development-Environment]]
-  * [[Javascript linting|Javascript-linter]]
 
 ## Codebase various
 
