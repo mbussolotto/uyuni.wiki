@@ -103,7 +103,12 @@ JUnit tests get automatically triggered whenever there are commits in the `Manag
 
 You can also run JUnit tests can on your local machine but need an external database (Oracle or Postgres) to be carried out. (Or you use the container) Tests are expected to cleanup after they finish, so they should not change the database state (except from sequence numbers) during normal operations. Nevertheless, bugs and failed runs can insert random stuff, so you are advised to have a snapshot ready in case you have to roll back your database virtual machine.
 
-Instructions:
+
+You can easily start a test database by running the following command in `make -f Makefile.docker dockerrun_pg` in the java folder. Requires docker. Some hints for docker:
+* your user should be in docker group, to avoid tun as sudo (may require to restart the machine): sudo usermod -aG docker $USER
+* in file '/etc/docker/daemon.json' (create if not exists) add the following property to be able to connect to suse docker images: `"insecure-registries": ["registry.mgr.suse.de"]`
+
+Instructions to run tests:
 
 * configure an `rhn.conf` file in `buildconf/test`. JUnit-specific minimal samples are provided for Oracle and Postgres in the same directory;
 * copy `spacewalk/spacewalk/config/usr/share/rhn/config-defaults` to `/usr/share/rhn/config-defaults`
