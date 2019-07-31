@@ -1,8 +1,18 @@
-# Introduction to Spacewalk schema
+# Introduction to the Uyuni DB schema
 
 **🤗 This page needs love!**
 
-## Schema definition
+
+## Contribution
+
+Modifications in the Uyuni database involves two distinct tasks:
+
+ 1. Editing the schema definition
+ 2. Adding a migration script from the previous state
+
+Following sections provide guidelines for each of these tasks.
+
+## 1. Schema definition
 
 The spacewalk schema is located under spacewalk/schema/spacewalk in the source tree.
 
@@ -24,9 +34,14 @@ Under each directory you will find 3 subdirectories:
 
 You can alter the order that the tables are created by editing tables.deps in that directory.
 
-## Schema upgrade
+## 2. Schema upgrade
 
 Under spacewalk/schema/spacewalk/upgrade you will find upgrade paths for different versions.
+This path includes all the migration scripts which are executed in order to alter the schema into desired state for existing databases.
+Migration scripts can be seen as DML diffs for any schema change.
+For every change made in the schema, proper migration scripts must be added to the upgrade path under the correct (next) version (e.g. `susemanager-schema-4.0.12-to-susemanager-schema-4.0.13`).
+
+Oracle/Postgres conversion works in a similar way as schema definitions.
 The conversion from Oracle to Postgres is not run in **1.7**, so you will have to duplicate them for both databases.
 For **2.1** and later the conversion is done. You only need the duplication if the syntax is too different like for trigger or some _alter table_ statements.
 

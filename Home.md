@@ -20,7 +20,7 @@ Welcome to the Uyuni wiki!
 * [[How to Merge properly at GitHub|How to Merge properly]]
 * [[Quickstart on the Codebase|Quickstart-to-Spacewalk-Codebase]]
 * [[Quickstart on the Java Codebase|Quickstart-to-Spacewalk-Java-Codebase]]
-* [[Schema Migration|SchemaMigration]]
+* [[Database Schema & Migration|Database-Schema-and-Migration]]
 * [[Development Gotchas|Development Gotchas]] - all those things you wanted to know earlier!
 * [[Postgres deadlocks... now what?]]
 
