@@ -27,7 +27,7 @@ Just be aware that this mode doesn't work for all the changes as the components 
 
 ## New dependency
 
-All the frontend dependencies are tracked inside the module "susemanager-frontend/susemanager-nodejs-sdk-devel"
+All the frontend dependencies are tracked inside the module "susemanager-frontend/susemanager-nodejs-sdk-devel". Inside OBS these are the only dependencies that will be available.
 
 To add a new  dependency run the command
 
@@ -35,7 +35,7 @@ To add a new  dependency run the command
     or
     yarn add --dev <depency_name> (if it's only a development/build dependency)
 
-After running this command run "yarn build", add a new entry to the file "susemanager-frontend/susemanager-nodejs-sdk-devel/susemanager-nodejs-sdk-devel.changes" and commit all the generated files
+After running this command run "yarn build" on web/html/src, add a new entry to the file "susemanager-frontend/susemanager-nodejs-sdk-devel/susemanager-nodejs-sdk-devel.changes" and commit all the generated files
 
 ## How to add a new react page
 
@@ -44,7 +44,7 @@ Check the file [content-management/index.js](https://github.com/uyuni-project/uy
 
 ### Folders Structure
 
-For sake of organization, each new react page should be inside their own new folder. A good structure for a new React page would be:
+For the sake of organization, each new react page should be inside their own new folder. A good structure for a new React page would be:
 
     src/manager/dashboard/dashboard.js
     src/manager/dashboard/dashboard.renderer.js
@@ -66,18 +66,3 @@ Conflicts on this file can be hard to solve manually. I suggest to solve it like
 
     cd $PROJECT_ROOT/web/html/src
     yarn lint
-
-## Atom setup
-
-Install plugins:
-* `nuclide`
-* `linter-eslint`
-
-Note: after installing `nuclide` Atom will show a prompt asking if the recommended packages should be installed. Confirm to get all the other packages installed.
-
-To make Nuclide use `flow-bin` from local `node_modules`: Edit -> Preferences -> Packages -> search for nuclide -> Settings -> Nuclide-flow -> check "Use the Flow binary included in each project's flow-bin"
-
-To open the project, File -> Open folder: `$PROJECT_ROOT/web/html/src`
-
-Flow errors will show up in the Diagnostics view (Alt + Shift + D). 
-ESLint errors and warnings are also shown in the Diagnostics view but only for the current file.
