@@ -46,6 +46,8 @@ At the day you start the update:
 9. Go to https://build.opensuse.org/project/show/systemsmanagement:Uyuni:Master and https://build.opensuse.org/project/show/systemsmanagement:Uyuni:Master:Other and the client packages until everything is built.
 10. Promote the packages with the help of `release-uyuni` script. For example if you want a new version 4.0.1 for openSUSE Leap 42.3 run:
 
+    **NOTE:** I need to adapt the script, for now the releasing needs to be done manually. I will document it soon if I am not able to fix the script quickly.
+
     ```bash
     ./release-uyuni -u 4.0.1 -l 42.3
     ```
