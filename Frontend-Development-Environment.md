@@ -25,6 +25,18 @@ React hot reload allows us to see our react changes without refreshing the whole
 
 Just be aware that this mode doesn't work for all the changes as the components aren't remounted again. If you have new code inside constructor/lifecycle methods, you might need to reload the full page.
 
+## React style guide of reusable components 
+
+We use [storybooks](https://storybook.js.org) to document our React reusable components. 
+This can be useful either to find which components can be reused while implementing a new feature or to understand the impact of changing a component. The development of the react reusable components ideally should be styleguide first.
+
+Instructions to run the styleguide (this assumes you have the frontend proxy server running):
+
+    cd web/html/src
+    yarn run storybook
+
+After this all the files "<component_name<.stories.js" will be loaded as documentation inside the styleguide. You can consult the official docs [storybooks](https://storybook.js.org) for more information.
+
 ## New dependency
 
 All the frontend dependencies are tracked inside the module "susemanager-frontend/susemanager-nodejs-sdk-devel". Inside OBS these are the only dependencies that will be available.
