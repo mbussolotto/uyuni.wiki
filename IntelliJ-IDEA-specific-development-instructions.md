@@ -27,6 +27,7 @@
        - *import org.**
        - *`<blank line>`*
        - *import java.**
+       - *`<blank line>`*
        - *import javax.**
        - *`<blank line>`*
        - *import all other imports*
