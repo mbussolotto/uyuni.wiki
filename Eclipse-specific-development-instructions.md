@@ -168,13 +168,13 @@ Then you can also use the integrated Eclipse JUnit runner (optionally with debug
 * select the `JUnit 3` test runner;
 * in the `Arguments` tab, add the following to the `VM Arguments` box:
 
-        -Drhn.config.dir=<full path to your buildconf>/test -Dlog4j.threshold=debug 
+        -Drhn.config.dir=${project_loc}/buildconf/test/ -Dlog4j.threshold=debug 
 
 * click on `Run`.
 
 ### Show the log in the IDE console when running tests from the IDE
 
-To get the log messages to be displayed in the IDE console when launching a unit test from the IDE do the follwing:
+To get the log messages to be displayed in the IDE console when launching a unit test from the IDE do the following:
 * create a file in some location, e.g. `spacewalk/java/buildconf/test/log4j.properties` similar to this:
 
         log4j.rootLogger=DEBUG,CONSOLE
@@ -187,6 +187,6 @@ To get the log messages to be displayed in the IDE console when launching a unit
 
 * follow the [steps on how to run a unit test from the IDE](Eclipse-specific-development-instructions#run-or-debug-junit-tests-in-eclipse) but add this system property:
 
-        -Dlog4j.configuration=file:///projectpath/spacewalk/java/buildconf/test/log4j.propertie
+        -Dlog4j.configuration=${project_loc}/buildconf/test/log4j.properties
 
 Hint: for Intellij you can also use `-Dlog4j.configuration=file:///$MODULE_DIR$/buildconf/test/log4j.properties`
