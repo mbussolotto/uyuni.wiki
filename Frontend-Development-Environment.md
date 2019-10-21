@@ -8,7 +8,7 @@ http://download.opensuse.org/repositories/devel:/languages:/nodejs/openSUSE_Leap
 
     npm install -g yarn
     npm install -g webpack
-    npm install -g flow-bin@0.93.0
+    npm install -g flow-bin@0.107.0
     yarn install
 
 ## Frontend Server - faster development cycle - frontend proxy server - yarn proxy
@@ -52,7 +52,7 @@ After running this command run "yarn build" on web/html/src, add a new entry to 
 ## How to add a new react page
 
 All the routes exported on the files 'manager/<*folder_name*>/index.js' will be automatically registered as react pages entries.
-Check the file [content-management/index.js](https://github.com/uyuni-project/uyuni/blob/master/web/html/src/manager/content-management/index.js) for an example. Don't forget to restart webpack after these changes.
+Check the file [content-management/index.js](https://github.com/uyuni-project/uyuni/blob/master/web/html/src/manager/content-management/index.js) for an example. Each page there will have their own bundle automatically created and asynchronously fetched by webpack.
 
 ### Folders Structure
 
@@ -61,11 +61,11 @@ For the sake of organization, each new react page should be inside their own new
     src/manager/dashboard/dashboard.js
     src/manager/dashboard/dashboard.renderer.js
 
-The file dashboard.renderer.js will provide a global function to render the page, which can be called from anywhere.
+The file dashboard.renderer.js will provide a renderer function to render the page. This function can be obtained from anywhere using the global function: `spaImportReactPage('dashboard/dashboard').then(function(module) {module.renderer('id')}` 
 
-For an example take a look in the virtualization guest feature.
+For an example take a look at the content-management feature.
 
-Bear in mind if this new react page is expected to grow a lot, instead of creating multiple react child pages, you could consider the creation of a Mini SPA react app adding client routing with "react-router" 
+Bear in mind if the new react page is expected to grow a lot, instead of creating multiple react child pages, you could consider the creation of a Mini SPA react app adding client routing with "react-router" 
 
 ## yarn.lock conflicts - What should I do
 
