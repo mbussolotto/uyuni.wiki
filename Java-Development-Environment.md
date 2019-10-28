@@ -44,6 +44,10 @@ Install Java, ssh, rsync, ivy, ant, junit-ant and obs-to-maven. On openSUSE you 
 
 * For other systems, use your preferred package manager. Full list of [supported systems](https://build.opensuse.org/repositories/systemsmanagement:Uyuni:Utils/obs-to-maven).
 
+To resolve dependencies you need to have a login account in [SUSE OBS](https://build.suse.de/). After that run the following command to store the OBS credentials in your machine:
+
+    osc help
+
 Get the project dependencies from the internal Ivy repository:
 
     cd <path_to_spacewalk>/java
@@ -53,9 +57,9 @@ Compile a first version of the branding jar:
 
     ant -f manager-build.xml refresh-branding-jar
 
-When you get an error message like `Unable to find a javac compiler;`, then you probably need to set the environment variable `$JAVA_HOME` to the path of the Java 1.8.0 OpenJDK libraries. For example:
+When you get an error message like `Unable to find a javac compiler;`, then you probably need to set the environment variable `$JAVA_HOME` to the path of the Java 11 OpenJDK libraries. For example:
 
-    export JAVA_HOME=/usr/lib64/jvm/java-1.8.0-openjdk
+    export JAVA_HOME=/usr/lib64/jvm/java-11-openjdk
 
 
 ##### debian systems
