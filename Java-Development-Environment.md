@@ -39,8 +39,8 @@ Install Java, ssh, rsync, ivy, ant, junit-ant and obs-to-maven. On openSUSE you 
 `obs-to-maven` can be found in [systemsmanagement:Uyuni:Utils](https://build.opensuse.org/package/show/systemsmanagement:Uyuni:Utils/obs-to-maven). Add the repository for your distribution and then install this package.
 * For SUSE related systems, install the package with the zypper command (replace DISTRIBUTION with your distribution):
 
-    sudo zypper ar https://download.opensuse.org/repositories/systemsmanagement:/Uyuni:/Utils/DISTRIBUTION/systemsmanagement:Uyuni:Utils.repo
-    sudo zypper in obs-to-maven
+        sudo zypper ar https://download.opensuse.org/repositories/systemsmanagement:/Uyuni:/Utils/DISTRIBUTION/systemsmanagement:Uyuni:Utils.repo
+        sudo zypper in obs-to-maven
 
 * For other systems, use your preferred package manager. Full list of [supported systems](https://build.opensuse.org/repositories/systemsmanagement:Uyuni:Utils/obs-to-maven).
 
