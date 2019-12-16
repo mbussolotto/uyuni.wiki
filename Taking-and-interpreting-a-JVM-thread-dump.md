@@ -13,9 +13,17 @@ kill -3 `ps aux | grep catalina.startup | grep -v grep | awk '{print $2}'`
 kill -3 `ps aux | grep TaskomaticDaemon | grep -v grep | awk '{print $2}'`
 ```
 
+For ibm java:
+
 This will not kill the JVM but it will produce a dump file. Location of this file depends on the process:
  - Tomcat will create `/usr/share/tomcat/javacore.<DATE>.<TIME>.<PID>.<NUMBER>.txt`
  - Taskomatic will create `/var/crash/javacore.<DATE>.<TIME>.<PID>.<NUMBER>.txt`
+
+For openjdk: 
+This will output the treaddump into journalctl -u tomcat/taskomatic.
+
+Alternatively the utility jstack in the package java-11-openjdk-devel can print a thread dump to the terminal so it can easily piped to a file.
+
 
 ## Interpreting a dump
 
