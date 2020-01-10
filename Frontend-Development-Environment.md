@@ -67,6 +67,16 @@ For an example take a look at the content-management feature.
 
 Bear in mind if the new react page is expected to grow a lot, instead of creating multiple react child pages, you could consider the creation of a Mini SPA react app adding client routing with "react-router" 
 
+## Adding a new Component
+
+All shared components are living in the `components` folder. Ideally for each component the following files should be created withing a sub-folder:
+
+* `<ComponentName>.js`: contains the `ComponentName` code
+* `<ComponentName>.stories.js`: holds some demo code to showcase the component in storybook. New story files should be written using the [Component Story Format (CSF)](https://storybook.js.org/docs/formats/component-story-format/).
+* `<ComponentName>.test.js`: holds the [Jest](https://jestjs.io/docs/en/getting-started) tests for the component.
+
+When writing a component, ensure that every property flow type and component has a [JSDoc](https://jsdoc.app/) comment: those will be rendered by the storybook in the Docs tab. The downside of this is that all the property types of the component need to be defined in the component's file. Default property values are also displayed by Storybook.
+
 ## yarn.lock conflicts - What should I do
 
 Conflicts on this file can be hard to solve manually. I suggest to solve it like this:
