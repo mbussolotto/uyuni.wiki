@@ -63,6 +63,7 @@ At the day you start the update:
     osc release systemsmanagement:Uyuni:Master:SLE15-Uyuni-Client-Tools
     osc release systemsmanagement:Uyuni:Master:CentOS6-Uyuni-Client-Tools
     osc release systemsmanagement:Uyuni:Master:CentOS7-Uyuni-Client-Tools
+    osc release systemsmanagement:Uyuni:Master:CentOS8-Uyuni-Client-Tools
     osc release systemsmanagement:Uyuni:Master:Ubuntu1604-Uyuni-Client-Tools
     osc release systemsmanagement:Uyuni:Master:Ubuntu1804-Uyuni-Client-Tools
     ```
