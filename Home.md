@@ -25,5 +25,8 @@ Welcome to the Uyuni wiki!
 * [[Translations|Translations]] - all about translating uyuni (Commandline Tools, Web UI and Manuals)
 * [[Postgres deadlocks... now what?]]
 
+## Enablement
+
+* [[New operating system enablement]]
 # Release Engineering
 - [[Releasing Uyuni]]
