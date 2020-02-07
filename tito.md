@@ -2,6 +2,9 @@ The tool tito with required changes to work with SUSE specials can be found here
 
     http://download.opensuse.org/repositories/home:/mcalmer:/tito/<distribution>
 
+OpenSUSE 15.1
+> zypper ar -f http://download.opensuse.org/repositories/home:/mcalmer:/tito/openSUSE_Leap_15.1/ tito
+
 OpenSUSE 15.0
 > zypper ar -f http://download.opensuse.org/repositories/home:/mcalmer:/tito/openSUSE_Leap_15.0/ tito
 
