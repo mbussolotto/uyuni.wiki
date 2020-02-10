@@ -12,19 +12,18 @@ There are [instructions if you don't want to use Terraform](Development-Environm
 * [add your SSH keys to GitHub](https://help.github.com/articles/generating-ssh-keys/#step-4-add-your-ssh-key-to-your-account);
 * Clone the Git repository:
 
-        git clone git@github.com:SUSE/spacewalk.git
+        git clone git@github.com:uyuni-project/uyuni.git
         git checkout <development_branch_name>
 
 Where `<development_branch_name>` can be:
 
- * `Manager-3.1`: currently released major release, latest version (changes will go into the next maintenance update);
- * `Manager-3.0`:  previous released major release, latest version (changes will go into the next maintenance update);
- * `Manager`: next major release;
- * `master`: upstream Spacewalk, updated every 5 minutes.
+ * `Manager-4.0`: currently released major release, latest version (changes will go into the next maintenance update);
+ * `Manager-3.2`:  previous released major release, latest version (changes will go into the next maintenance update);
+ * `master`: upstream Uyuni
 
 To create a new topic branch and switch to it use the following command:
 
-    git checkout -b Manager-3.0-<topic_name>
+    git checkout -b Manager-4.0-<topic_name>
 
 Use `bsc12345` as the topic name for bugs.
 ___
