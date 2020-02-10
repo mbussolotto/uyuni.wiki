@@ -4,7 +4,7 @@ Node and npm have to be installed:
 
     zypper in nodejs8 
 
-http://download.opensuse.org/repositories/devel:/languages:/nodejs/openSUSE_Leap_15.0/
+http://download.opensuse.org/repositories/devel:/languages:/nodejs/openSUSE_Leap_15.1/
 
     npm install -g yarn
     npm install -g webpack
