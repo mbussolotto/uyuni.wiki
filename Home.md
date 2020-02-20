@@ -28,5 +28,9 @@ Welcome to the Uyuni wiki!
 ## Enablement
 
 * [[New operating system enablement]]
+
 # Release Engineering
 - [[Releasing Uyuni]]
+
+# Promo
+- [[Presentations]]
