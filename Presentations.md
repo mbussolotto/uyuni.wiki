@@ -1,5 +1,6 @@
-* [Config Management Camp 2020](https://cfp.cfgmgmtcamp.be/2020/schedule/): Running Ansible within Salt: Get the best from both worlds - [Slides](https://www.slideshare.net/meaksh/running-ansible-within-salt-get-the-best-from-both-worlds)
-* [Config Management Camp 2020](https://cfp.cfgmgmtcamp.be/2020/schedule/): Uyuni introduction and how to do systems management - [Slides](https://www.slideshare.net/pgquiles/uyuni-introduction-how-to-do-systems-management)
-* [Config Management Camp 2020](https://cfp.cfgmgmtcamp.be/2020/schedule/): Yomi - Installing openSUSE with SaltStack - [Slides](https://github.com/aplanas/yomi-presentations/raw/master/yomi-cfgmgmtcamp-old.odp)
-* [CentOS Dojo 2020](https://wiki.centos.org/Events/Dojo/Brussels2020): Using Uyuni to manage CentOS - [Slides](https://www.slideshare.net/pgquiles/uyuni-introduction-and-how-to-manage-centos), [Video](https://youtu.be/DPEc0X6NOVc)
+* Config Management Camp 2020: 
+  * [Running Ansible within Salt: Get the best from both worlds(https://cfp.cfgmgmtcamp.be/2020/talk/7EUV3A/) - [Slides](https://www.slideshare.net/meaksh/running-ansible-within-salt-get-the-best-from-both-worlds)
+  * [Learn configuration management and Software-Defined Instrastructure from scratch using Uyuni](https://cfp.cfgmgmtcamp.be/2020/talk/FAYVSX/) - [Slides](https://www.slideshare.net/pgquiles/uyuni-introduction-how-to-do-systems-management)
+  * [Yomi - Installation of the operating system with SaltStack](https://cfp.cfgmgmtcamp.be/2020/talk/XPFAWX/) - [Slides](https://github.com/aplanas/yomi-presentations/raw/master/yomi-cfgmgmtcamp-old.odp)
+* CentOS Dojo 2020: [Using Uyuni to manage CentOS](https://wiki.centos.org/Events/Dojo/Brussels2020) - [Slides](https://www.slideshare.net/pgquiles/uyuni-introduction-and-how-to-manage-centos), [Video](https://youtu.be/DPEc0X6NOVc)
 * openSUSE Asia 2019: [Getting started hacking Uyuni](http://bosdonnat.fr/slides/openSUSEAsiaSummit19/#/about)
