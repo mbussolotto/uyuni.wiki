@@ -1,8 +1,26 @@
-## DNS and DHCP without Avahi
+# DNS and DHCP without Avahi
 
 If you do not want or cannot use Avahi (e. g. Windows minions), the easiest DHCP and DNS alternative is libvirt's own dnsmasq.
 
-### Configuring the libvirt network
+## Initial preparation
+### Sumaform
+
+Assuming you want to use the `home.lab` domain, add this to your `main.tf`:
+
+```
+use_avahi = false
+domain = "home.lab"
+```
+
+### Any other case
+
+Assuming you want to use the `home.lab` domain, add this to your `/etc/resolv.conf`:
+
+```
+search home.lab
+```
+
+## Configuring the libvirt network
 
 If you are using the `default`virtual network in the 192.168.122.1 network, you will have this interface:
 
@@ -110,7 +128,7 @@ $ sudo vi /etc/NetworkManager/dnsmasq.d/libvirt_dnsmasq.conf
 server=/home.lab/192.168.122.1
 ```
 
-### Alternative: no NetworkManager
+## Alternative: no NetworkManager
 
 If you are not using NetworkManager or do not want dnsmasq to be controlled by NetworkManager, use this configuration:
 
@@ -140,11 +158,12 @@ And add localhost to your /etc/resolv.conf:
 ```
 $ sudo vi /etc/resolv.conf
 # This should be the first nameserver entry in resolv.conf!
+search home.lab
 nameserver 127.0.0.1
 ```
 
 
-### Finalize and test everything works as expected
+## Finalize and test everything works as expected
 
 Finally, restart all services: libvirtd, dnsmasq and NetworkManager:
 
