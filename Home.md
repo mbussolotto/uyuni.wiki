@@ -35,6 +35,10 @@ Welcome to the Uyuni wiki!
 
 * [[New operating system enablement]]
 
+# Documentation
+
+See the wiki in the `uyuni-docs` repository: https://github.com/uyuni-project/uyuni-docs/wiki
+
 # Release Engineering
 - [[Releasing Uyuni]]
 
