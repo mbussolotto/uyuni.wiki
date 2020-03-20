@@ -1,5 +1,3 @@
-# Modularization
-
 ## Motivation
 
 Modularization of the Java codebase is driven by the following aspects:
