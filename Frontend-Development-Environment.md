@@ -9,6 +9,7 @@ http://download.opensuse.org/repositories/devel:/languages:/nodejs/openSUSE_Leap
     npm install -g yarn
     npm install -g webpack
     npm install -g flow-bin@0.107.0
+    cd web/html/src
     yarn install
 
 ## Frontend Server - faster development cycle - frontend proxy server - yarn proxy
