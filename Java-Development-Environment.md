@@ -94,6 +94,8 @@ You might want to monitor different logfiles doing something like that (in separ
 
 Make sure your server has dev_only enabled (sumaform) otherwise it will not work.
 You dont need to build java if you make a modification only on css/frontend code.
+
+All [Frontend Prerequisites](https://github.com/uyuni-project/uyuni/wiki/Frontend-Development-Environment#prerequisites) should be checked before deploy.
 ``` console
 cd spacewalk/java
 ant -f manager-build.xml refresh-branding-jar deploy-static-resources -Ddeploy.host=mysuma-devhead.tf.local
@@ -103,7 +105,7 @@ If you have Javascript/Node.js errors:
 
 ```console
 cd /spacewalk/web/html/src
-npm install
+yarn install
 ```
 
 ___
