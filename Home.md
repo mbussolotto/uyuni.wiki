@@ -31,7 +31,7 @@ Welcome to the Uyuni wiki!
 * [[Translations|Translations]] - all about translating uyuni (Commandline Tools, Web UI and Manuals)
 * [[Postgres deadlocks... now what?]]
 * [[Modularization Guidelines|Modularization]]
-* [[Proofs of Concept|PoC]]
+* [[Proofs of Concept (PoC) repositories|PoC repositories]]
 
 ## Enablement
 
