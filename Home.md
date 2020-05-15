@@ -7,11 +7,11 @@ Welcome to the Uyuni wiki!
 * [[Getting started hacking Uyuni (includes how to set up a development environment)|http://bosdonnat.fr/slides/openSUSEAsiaSummit19/]]
 * [[DNS and DHCP in libvirt without Avahi|Libvirt-DNS-and-DHCP-without-Avahi]]
 
-## JAVA
+## Java
 
 * [[Java Development Environment|Java-Development-Environment]]
 
-## JAVA IDEs
+## Java IDEs
 
 * [[Eclipse-specific development instructions]]
 * [[IntelliJ IDEA-specific development instructions]]
