@@ -97,7 +97,7 @@ There should be no need to update the configuration since this is now created by
 
 Configure:
  * click on `Window` -> `Preferences` -> `Java` -> `Code Style` -> `Organize Imports` -> `Import...`;
- * select `conf/eclipse/rhn.importorder`;
+ * select `conf/eclipse/uyuni.importorder`;
 
 ### Automatic code cleanup
 
