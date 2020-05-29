@@ -24,6 +24,7 @@
        - *import com.redhat.rhn.**
        - *`<blank line>`*
        - *import com.**
+       - *`<blank line>`*
        - *import org.**
        - *`<blank line>`*
        - *import java.**
