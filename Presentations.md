@@ -1,3 +1,4 @@
+* Uyuni Community Hours 29.05.2020 - [Slides](https://www.slideshare.net/pgquiles/uyuni-community-hours-29052020)
 * openSUSE Virtual Summit 2020: [Uyuni, the solution to manage your infrastructure](https://events.opensuse.org/conferences/oSvirtsmt/program/proposals/3059) - [Slides](https://www.slideshare.net/pgquiles/uyuni-the-solution-to-manage-your-infrastructure-233012001)
 * Config Management Camp 2020: 
   * UYUNI 101: [Learn configuration management and Software-Defined Instrastructure from scratch using Uyuni](https://cfp.cfgmgmtcamp.be/2020/talk/FAYVSX/) - [Slides](https://www.slideshare.net/pgquiles/uyuni-introduction-how-to-do-systems-management)
