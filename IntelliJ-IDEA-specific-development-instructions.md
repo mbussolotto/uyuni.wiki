@@ -66,14 +66,14 @@
 ## CheckStyle integration
  - click on *File* -> *Settings...* -> *Plugins* -> *Browse repositories...* -> type "CheckStyle-IDEA" -> *Install* to install the CheckStyle plugin
  - click on *Restart IntelliJ IDEA* to activate the plugin
- - click on *File* -> *Settings...* -> *Other Settings* -> *Checkstyle* and change *Checkstyle version* to the version in `buildconf/ivy/ivy-suse.xml` (currently 6.11.2), click on *Apply*
+ - click on *File* -> *Settings...* -> *Other Settings* -> *Checkstyle* and change *Checkstyle version* to the version in `buildconf/ivy/ivy-suse.xml` (currently 8.30), click on *Apply*
  - click on the *+* sign next to *Configuration File*
    - *Description*: SUSE Manager
    - select *Use a local Checkstyle file*, select `spacewalk/java/buildconf/checkstyle.xml`
    - flag *Store relative to project location*, click on *Next*
    - set the following values for properties:
-     - `checkstyle.cache.file`: `<PATH_TO>/spacewalk/javabuild/checkstyle.cache.src`
-     - `checkstyle.header.file`: `<PATH_TO>/spacewalk/javabuildconf/LICENSE.txt`
+     - `checkstyle.cache.file`: `<PATH_TO>/spacewalk/java/build/checkstyle.cache.src`
+     - `checkstyle.header.file`: `<PATH_TO>/spacewalk/java/buildconf/LICENSE.txt`
      - `javadoc.lazy`: `false`
      - `javadoc.method.scope`: `public`
      - `javadoc.type.scope`: `package`
