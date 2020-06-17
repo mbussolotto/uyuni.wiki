@@ -32,6 +32,7 @@ Welcome to the Uyuni wiki!
 * [[Postgres deadlocks... now what?]]
 * [[Modularization Guidelines|Modularization]]
 * [[Proofs of Concept (PoC) repositories|PoC repositories]]
+* [[Devel environment for PXE booting|Devel-environment-for-PXE-booting]]
 
 ## Enablement
 
