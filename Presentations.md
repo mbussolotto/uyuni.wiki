@@ -1,3 +1,4 @@
+* Uyuni Community Hours 26.06.2020 - [Part 1 - What's new in Uyuni 2020.06](), [Part 2 - Deploying Uyuni with Ansible](https://www.slideshare.net/pgquiles/deploying-uyuni-with-ansible)
 * Uyuni Community Hours 29.05.2020 - [Slides](https://www.slideshare.net/pgquiles/uyuni-community-hours-29052020)
 * openSUSE Virtual Summit 2020: [Uyuni, the solution to manage your infrastructure](https://events.opensuse.org/conferences/oSvirtsmt/program/proposals/3059) - [Slides](https://www.slideshare.net/pgquiles/uyuni-the-solution-to-manage-your-infrastructure-233012001)
 * Config Management Camp 2020: 
