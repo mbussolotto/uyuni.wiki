@@ -1,6 +1,6 @@
 # Uyuni Community Hours
 
-## 20-06-2020
+## 26-06-2020
 * [Agenda and what's new in Uyuni 2020.06](https://www.slideshare.net/UyuniProject/20200626-uyuni-communit-hours-agenda-and-uyuni-202006-news)
 * [Deploying Uyuni with Ansible](https://www.slideshare.net/UyuniProject/deploying-uyuni-with-ansible-236713150), by Christian Stankowic.
 
