@@ -40,7 +40,8 @@ Welcome to the Uyuni wiki!
 
 # Documentation
 
-See the wiki in the `uyuni-docs` repository: https://github.com/uyuni-project/uyuni-docs/wiki
+- See the [wiki in the `uyuni-docs` repository](https://github.com/uyuni-project/uyuni-docs/wiki)
+- [[Roles and permissions|Roles-and-permissions]] in the `uyuni-project` organization
 
 # Release Engineering
 - [[Releasing Uyuni]]
