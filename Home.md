@@ -13,8 +13,9 @@ Welcome to the Uyuni wiki!
 
 ## Java IDEs
 
-* [[Eclipse-specific development instructions]]
-* [[IntelliJ IDEA-specific development instructions]]
+* [[VS Code specific development instructions]]
+* [[Eclipse specific development instructions]]
+* [[IntelliJ IDEA specific development instructions]]
 * [[Alternative Instructions|Development-Environment-Alternative-Instructions]] if you can't use sumaform
 
 ## Frontend
