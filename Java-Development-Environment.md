@@ -16,20 +16,13 @@ There are [instructions if you don't want to use Terraform](Development-Environm
         git clone git@github.com:uyuni-project/uyuni.git
         git checkout <development_branch_name>
 
-Where `<development_branch_name>` will be by default:
-
- * `master`: upstream Uyuni
-
-Or if you configured the SUSE Manager repository as an additional remote:
-
- * `Manager-4.1`: currently released major release, latest version (changes will go into the next maintenance update)
- * `Manager-4.0`: previous released major release, latest version (changes will go into the next maintenance update)
+Where `<development_branch_name>` will be `master` by default.
 
 To create a new topic branch and switch to it use the following command:
 
     git checkout -b master-<topic_name>
 
-Use `my-great-feature` as the topic name if you work on a feature, or `bsc1234567` as a reference for bugs.
+Use `my-great-feature` as the topic name if you work on a feature, or include a reference for bugs (like `bsc1234567`).
 ___
 
 ### Configure the development machine 
