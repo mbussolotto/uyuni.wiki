@@ -68,8 +68,6 @@ As a consequence of the evolution of the Uyuni WebUI and the different technolog
 
 ## Documentation
 
-You can read the documentation in English in the Uyuni website: https://www.uyuni-project.org/uyuni-docs/uyuni/index.html
-
 * [docs ROOT](https://l10n.opensuse.org/projects/uyuni/docs-root-master/): common elements to all documentation guides
 * [docs installation](https://l10n.opensuse.org/projects/uyuni/docs-installation-master/): Installation Guide. You should start here.
 * [docs upgrade](https://l10n.opensuse.org/projects/uyuni/docs-upgrade-master/): Upgrade Guide. Another must-have.
@@ -82,5 +80,9 @@ You can read the documentation in English in the Uyuni website: https://www.uyun
 * [docs quickstart-sap](https://l10n.opensuse.org/projects/uyuni/docs-quickstart-sap-master/): QuickStart Guide for SAP users. Short and provides useful information.
 * [docs large-deployments](https://l10n.opensuse.org/projects/uyuni/docs-large-deployments-master/): Large Deployments Guide
 * [docs architecture](https://l10n.opensuse.org/projects/uyuni/docs-architecture-master/): Architecture Guide. Do not translate, as it is still incomplete in English.
+
+You can read the documentation in English in the Uyuni website: https://www.uyuni-project.org/uyuni-docs/uyuni/index.html
+
+The Uyuni documentation is written in AsciiDoc format ([source files here](https://github.com/uyuni-project/uyuni-docs/tree/master/modules)). Since neither WebLate nor any other translation tool supports AsciiDoc natively, we convert it to gettext (.pot/.po), submit it to WebLate and then do the opposite. Translated AsciiDoc is generated at build time, it is not stored in the git repository.
 
 It is important to note all guides contain some screenshots. At this moment, WebLate cannot manage "translation" of screenshots (i. e. taking a screenshot of the screen in the target language and replacing the screenshot in English), so the only way to provide "translated" screenshots is to [create a pull request](https://docs.github.com/en/github/collaborating-with-issues-and-pull-requests/creating-a-pull-request) to the [uyuni-docs git repository in GitHub](https://github.com/uyuni-project/uyuni-docs/). This is the only case where translations are allowed outside WebLate.
