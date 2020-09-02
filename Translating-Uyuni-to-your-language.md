@@ -38,3 +38,45 @@ https://l10n.opensuse.org/translate/uyuni/
 Strings are pulled from git to WebLate, and pushed the other way around, every few hours in an automated process.
 
 To avoid breaking WebLate because of merge conflicts, translating directly in the git repositories (i. e. a pull request to a GitHub repository which modifies target-language translation files) is NOT allowed.
+
+# Translation components
+
+What I called "blocks" earlier is called "components" in WebLate terminology. Let's dig deeper into them.
+
+## WebUI
+
+As a consequence of the evolution of the Uyuni WebUI and the different technologies used, the strings in the WebUI are split into several WebLate components:
+
+* java
+* java database
+* java jsp
+* java nav
+* java template
+* web master
+
+## Command-line tools
+
+* backend
+* mgr-daemon
+* spacewalk-client-tools
+* yum-rhn-plugin
+* spacewalk-abrt
+
+## YaST module
+
+* susemanager
+
+## Documentation
+
+* docs ROOT
+* docs installation
+* docs upgrade
+* docs client-configuration
+* docs retail
+* docs salt
+* docs administration
+* docs reference
+* docs quickstart-public-cloud
+* docs quickstart-sap
+* docs large-deployments
+* docs architecture
