@@ -85,4 +85,10 @@ You can read the documentation in English in the Uyuni website: https://www.uyun
 
 The Uyuni documentation is written in AsciiDoc format ([source files here](https://github.com/uyuni-project/uyuni-docs/tree/master/modules)). Since neither WebLate nor any other translation tool supports AsciiDoc natively, we convert it to gettext (.pot/.po), submit it to WebLate and then do the opposite. Translated AsciiDoc is generated at build time, it is not stored in the git repository.
 
-It is important to note all guides contain some screenshots. At this moment, WebLate cannot manage "translation" of screenshots (i. e. taking a screenshot of the screen in the target language and replacing the screenshot in English), so the only way to provide "translated" screenshots is to [create a pull request](https://docs.github.com/en/github/collaborating-with-issues-and-pull-requests/creating-a-pull-request) to the [uyuni-docs git repository in GitHub](https://github.com/uyuni-project/uyuni-docs/). This is the only case where translations are allowed outside WebLate.
+### Screenshots
+
+It is important to note all guides contain some screenshots. 
+
+At this moment, WebLate cannot manage "translation" of screenshots (i. e. taking a screenshot of the screen in the target language and replacing the screenshot in English), so the only way to provide "translated" screenshots is to [create a pull request](https://docs.github.com/en/github/collaborating-with-issues-and-pull-requests/creating-a-pull-request) to the [uyuni-docs git repository in GitHub](https://github.com/uyuni-project/uyuni-docs/). 
+
+This is the only case where translations are allowed outside WebLate.
