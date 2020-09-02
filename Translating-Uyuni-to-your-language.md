@@ -37,7 +37,7 @@ https://l10n.opensuse.org/translate/uyuni/
 
 Strings are pulled from git to WebLate, and pushed the other way around, every few hours in an automated process.
 
-To avoid breaking WebLate because of merge conflicts, translating directly in the git repositories (i. e. a pull request to a GitHub repository which modifies target-language translation files) is NOT allowed.
+To avoid breaking WebLate because of merge conflicts, translating directly in the git repositories (i. e. a pull request to a GitHub repository which modifies target-language translation files) is NOT allowed. The only exception is translating screenshots, details in the documentation section below.
 
 # Translation components
 
@@ -64,19 +64,23 @@ As a consequence of the evolution of the Uyuni WebUI and the different technolog
 
 ## YaST module
 
-* [susemanager](https://l10n.opensuse.org/projects/uyuni/susemanager/)
+* [susemanager](https://l10n.opensuse.org/projects/uyuni/susemanager/): the YaST module to configure Uyuni after installation
 
 ## Documentation
 
-* [docs ROOT](https://l10n.opensuse.org/projects/uyuni/docs-root-master/)
-* [docs installation](https://l10n.opensuse.org/projects/uyuni/docs-installation-master/)
-* [docs upgrade](https://l10n.opensuse.org/projects/uyuni/docs-upgrade-master/)
-* [docs client-configuration](https://l10n.opensuse.org/projects/uyuni/docs-client-configuration-master/)
-* [docs retail](https://l10n.opensuse.org/projects/uyuni/docs-retail-master/)
-* [docs salt](https://l10n.opensuse.org/projects/uyuni/docs-salt-master/)
-* [docs administration](https://l10n.opensuse.org/projects/uyuni/docs-administration-master/)
-* [docs reference](https://l10n.opensuse.org/projects/uyuni/docs-reference-master/)
-* [docs quickstart-public-cloud](https://l10n.opensuse.org/projects/uyuni/docs-quickstart-public-cloud-master/)
-* [docs quickstart-sap](https://l10n.opensuse.org/projects/uyuni/docs-quickstart-sap-master/)
-* [docs large-deployments](https://l10n.opensuse.org/projects/uyuni/docs-large-deployments-master/)
-* [docs architecture](https://l10n.opensuse.org/projects/uyuni/docs-architecture-master/)
+You can read the documentation in English in the Uyuni website: https://www.uyuni-project.org/uyuni-docs/uyuni/index.html
+
+* [docs ROOT](https://l10n.opensuse.org/projects/uyuni/docs-root-master/): common elements to all documentation guides
+* [docs installation](https://l10n.opensuse.org/projects/uyuni/docs-installation-master/): Installation Guide. You should start here.
+* [docs upgrade](https://l10n.opensuse.org/projects/uyuni/docs-upgrade-master/): Upgrade Guide. Another must-have.
+* [docs client-configuration](https://l10n.opensuse.org/projects/uyuni/docs-client-configuration-master/): Client Configuration Guide. Another must-have.
+* [docs retail](https://l10n.opensuse.org/projects/uyuni/docs-retail-master/): Uyuni for Retail specific bits
+* [docs salt](https://l10n.opensuse.org/projects/uyuni/docs-salt-master/): Salt Guide.
+* [docs administration](https://l10n.opensuse.org/projects/uyuni/docs-administration-master/): Administration Guide. Huge.
+* [docs reference](https://l10n.opensuse.org/projects/uyuni/docs-reference-master/): Reference Guide. Huge.
+* [docs quickstart-public-cloud](https://l10n.opensuse.org/projects/uyuni/docs-quickstart-public-cloud-master/): QuickStart Guide for Public Cloud. Short and provides useful information. You should translate it after the Client Configuration Guide.
+* [docs quickstart-sap](https://l10n.opensuse.org/projects/uyuni/docs-quickstart-sap-master/): QuickStart Guide for SAP users. Short and provides useful information.
+* [docs large-deployments](https://l10n.opensuse.org/projects/uyuni/docs-large-deployments-master/): Large Deployments Guide
+* [docs architecture](https://l10n.opensuse.org/projects/uyuni/docs-architecture-master/): Architecture Guide. Do not translate, as it is still incomplete in English.
+
+It is important to note all guides contain some screenshots. At this moment, WebLate cannot manage "translation" of screenshots (i. e. taking a screenshot of the screen in the target language and replacing the screenshot in English), so the only way to provide "translated" screenshots is to [create a pull request](https://docs.github.com/en/github/collaborating-with-issues-and-pull-requests/creating-a-pull-request) to the [uyuni-docs git repository in GitHub](https://github.com/uyuni-project/uyuni-docs/). This is the only case where translations are allowed outside WebLate.
