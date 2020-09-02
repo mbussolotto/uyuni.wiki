@@ -56,11 +56,11 @@ As a consequence of the evolution of the Uyuni WebUI and the different technolog
 
 ## Command-line tools
 
-* [backend](https://l10n.opensuse.org/projects/uyuni/backend/)
-* [mgr-daemon](https://l10n.opensuse.org/projects/uyuni/mgr-daemon/)
-* [spacewalk-client-tools](https://l10n.opensuse.org/projects/uyuni/spacewalk-client-tools/)
-* [yum-rhn-plugin](https://l10n.opensuse.org/projects/uyuni/yum-rhn-plugin/)
-* [spacewalk-abrt](https://l10n.opensuse.org/projects/uyuni/spacewalk-abrt/)
+* [backend](https://l10n.opensuse.org/projects/uyuni/backend/): backend tools required by any Uyuni Server: spacewalk-repo-sync, mgr-inter-sync, Oracle ULN authenticator, diskchecker, taskomatic, etc.
+* [mgr-daemon](https://l10n.opensuse.org/projects/uyuni/mgr-daemon/): Uyuni Server-side of the traditional client tools
+* [spacewalk-client-tools](https://l10n.opensuse.org/projects/uyuni/spacewalk-client-tools/): client-side of the of the traditional client tools
+* [yum-rhn-plugin](https://l10n.opensuse.org/projects/uyuni/yum-rhn-plugin/): another piece of the traditional client tools, specific to yum-based distributions (RHEL, CentOS, Oracle Linux 6 and 7)
+* [spacewalk-abrt](https://l10n.opensuse.org/projects/uyuni/spacewalk-abrt/): crash reporter. Do not translate, this will probably be removed soon.
 
 ## YaST module
 
