@@ -13,7 +13,7 @@ A full translation of Uyuni comprises several "blocks":
 * Documentation
 * YaST module
 
-Each of those blocks, in turn, comprises several pieces. Details to follow.
+Each of those blocks, in turn, comprises several pieces.
 
 # Plan for translation
 
@@ -25,7 +25,7 @@ First of all, you should identify who your target user is:
 * The WebUI?
 * Or maybe he would feel comfortable with using the WebUI and command-line tools in English, and he only wants the documentation to be translation?
 
-Now that you know where to start, one piece of advice: prefer to translate full "blocks", i. e. do not translate a few pages of the WebUI, then some half the installation guide, then 30% of the core command-line tools "block". That kind of translation cannot be made available by default (and maybe not even shipped) because it's everything is incomplete.
+Now that you know where to start, one piece of advice: prefer to translate full "blocks", i. e. do not translate a few pages of the WebUI, then some half the installation guide, then 30% of the core command-line tools "block". That kind of translation cannot be made available by default (and maybe not even shipped) because it's everything is incomplete. On the other hand, if you only translate the Installation Guide, that's a perfectly shippable translation.
 
 # How to translate
 
@@ -47,36 +47,36 @@ What I called "blocks" earlier is called "components" in WebLate terminology. Le
 
 As a consequence of the evolution of the Uyuni WebUI and the different technologies used, the strings in the WebUI are split into several WebLate components:
 
-* java
-* java database
-* java jsp
-* java nav
-* java template
-* web master
+* [java](https://l10n.opensuse.org/projects/uyuni/java/)
+* [java database](https://l10n.opensuse.org/projects/uyuni/java-database/)
+* [java jsp](https://l10n.opensuse.org/projects/uyuni/java-jsp/)
+* [java nav](https://l10n.opensuse.org/projects/uyuni/java-nav/)
+* [java template](https://l10n.opensuse.org/projects/uyuni/java-template/)
+* [web master](https://l10n.opensuse.org/projects/uyuni/web/)
 
 ## Command-line tools
 
-* backend
-* mgr-daemon
-* spacewalk-client-tools
-* yum-rhn-plugin
-* spacewalk-abrt
+* [backend](https://l10n.opensuse.org/projects/uyuni/backend/)
+* [mgr-daemon](https://l10n.opensuse.org/projects/uyuni/mgr-daemon/)
+* [spacewalk-client-tools](https://l10n.opensuse.org/projects/uyuni/spacewalk-client-tools/)
+* [yum-rhn-plugin](https://l10n.opensuse.org/projects/uyuni/yum-rhn-plugin/)
+* [spacewalk-abrt](https://l10n.opensuse.org/projects/uyuni/spacewalk-abrt/)
 
 ## YaST module
 
-* susemanager
+* [susemanager](https://l10n.opensuse.org/projects/uyuni/susemanager/)
 
 ## Documentation
 
-* docs ROOT
-* docs installation
-* docs upgrade
-* docs client-configuration
-* docs retail
-* docs salt
-* docs administration
-* docs reference
-* docs quickstart-public-cloud
-* docs quickstart-sap
-* docs large-deployments
-* docs architecture
+* [docs ROOT](https://l10n.opensuse.org/projects/uyuni/docs-root-master/)
+* [docs installation](https://l10n.opensuse.org/projects/uyuni/docs-installation-master/)
+* [docs upgrade](https://l10n.opensuse.org/projects/uyuni/docs-upgrade-master/)
+* [docs client-configuration](https://l10n.opensuse.org/projects/uyuni/docs-client-configuration-master/)
+* [docs retail](https://l10n.opensuse.org/projects/uyuni/docs-retail-master/)
+* [docs salt](https://l10n.opensuse.org/projects/uyuni/docs-salt-master/)
+* [docs administration](https://l10n.opensuse.org/projects/uyuni/docs-administration-master/)
+* [docs reference](https://l10n.opensuse.org/projects/uyuni/docs-reference-master/)
+* [docs quickstart-public-cloud](https://l10n.opensuse.org/projects/uyuni/docs-quickstart-public-cloud-master/)
+* [docs quickstart-sap](https://l10n.opensuse.org/projects/uyuni/docs-quickstart-sap-master/)
+* [docs large-deployments](https://l10n.opensuse.org/projects/uyuni/docs-large-deployments-master/)
+* [docs architecture](https://l10n.opensuse.org/projects/uyuni/docs-architecture-master/)
