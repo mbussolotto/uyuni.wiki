@@ -30,9 +30,11 @@ Now that you know where to start, one piece of advice: prefer to translate full 
 # How to translate
 
 The source code of Uyuni is all hosted in git repositories, check this page for details:
+
 https://www.uyuni-project.org/pages/source-code.html
 
 To make things easy for translators, we are using the openSUSE WebLate instance to translate Uyuni:
+
 https://l10n.opensuse.org/translate/uyuni/
 
 Strings are pulled from git to WebLate, and pushed the other way around, every few hours in an automated process.
@@ -63,9 +65,11 @@ The [backend](https://l10n.opensuse.org/projects/uyuni/backend/) component in We
 #### Source
 
 Those tools implement i18n using gettext. The source code is here:
+
 https://github.com/uyuni-project/uyuni/blob/master/backend/
 
 and the gettext catalog file contains a reference to where each string comes from:
+
 https://github.com/uyuni-project/uyuni/blob/master/backend/po/spacewalk-backend-server.pot
 
 
@@ -76,9 +80,11 @@ The [mgr-daemon](https://l10n.opensuse.org/projects/uyuni/mgr-daemon/) component
 #### Source
 
 The source code is here:
+
 https://github.com/uyuni-project/uyuni/tree/master/client/rhel/mgr-daemon
 
 and the gettext catalog file contains a reference to where each string comes from:
+
 https://github.com/uyuni-project/uyuni/blob/master/client/rhel/mgr-daemon/po/rhnsd.pot
 
 
@@ -89,9 +95,11 @@ The [spacewalk-client-tools](https://l10n.opensuse.org/projects/uyuni/spacewalk-
 #### Source
 
 The source code is here:
+
 https://github.com/uyuni-project/uyuni/tree/master/client/rhel/spacewalk-client-tools
 
 and the gettext catalog file contains a reference to where each string comes from:
+
 https://github.com/uyuni-project/uyuni/blob/master/client/rhel/spacewalk-client-tools/po/rhn-client-tools.pot
 
 ### Yum plugin for RHN
@@ -101,9 +109,11 @@ The [yum-rhn-plugin](https://l10n.opensuse.org/projects/uyuni/yum-rhn-plugin/) c
 #### Source
 
 The source code is here:
+
 https://github.com/uyuni-project/uyuni/tree/master/client/rhel/yum-rhn-plugin
 
 and the gettext catalog file contains a reference to where each string comes from:
+
 https://github.com/uyuni-project/uyuni/blob/master/client/rhel/yum-rhn-plugin/po/yum-rhn-plugin.pot
 
 ### ABRT plugin
@@ -113,9 +123,11 @@ The [spacewalk-abrt](https://l10n.opensuse.org/projects/uyuni/spacewalk-abrt/) c
 Advice: do not translate this unless you are really bored, it will probably be removed soon.
 
 The source code is here:
+
 https://github.com/uyuni-project/uyuni/tree/master/client/tools/spacewalk-abrt
 
 and the gettext catalog file contains a reference to where each string comes from:
+
 https://github.com/uyuni-project/uyuni/blob/master/client/tools/spacewalk-abrt/po/spacewalk-abrt.pot
 
 
@@ -126,7 +138,13 @@ The [susemanager](https://l10n.opensuse.org/projects/uyuni/susemanager/) compone
 ### Source
 
 If you want to check where some string is used, you can find the code where these strings where extracted in the Ruby (.rb) files here: 
+
 https://github.com/uyuni-project/uyuni/tree/master/susemanager/yast
+
+and the gettext catalog file contains a reference to where each string comes from:
+
+https://github.com/uyuni-project/uyuni/blob/master/susemanager/po/susemanager.pot
+
 
 Look for strings enclosed in the usual "_" (underscore) gettext prefix, e. g. ```susemanager/yast/susemanager_db.rb```
 
@@ -169,3 +187,14 @@ It is important to note all guides contain some screenshots.
 At this moment, WebLate cannot manage "translation" of screenshots (i. e. taking a screenshot of the screen in the target language and replacing the screenshot in English), so the only way to provide "translated" screenshots is to [create a pull request](https://docs.github.com/en/github/collaborating-with-issues-and-pull-requests/creating-a-pull-request) to the [uyuni-docs git repository in GitHub](https://github.com/uyuni-project/uyuni-docs/). 
 
 This is the only case where translations are allowed outside WebLate.
+
+
+# Limitations
+
+As of this writing, the following parts of Uyuni are not enabled for translation:
+
+* [spacecmd](https://github.com/uyuni-project/uyuni/tree/master/spacecmd)
+* [dnf-plugin-spacewalk](https://github.com/uyuni-project/uyuni/tree/master/client/rhel/dnf-plugin-spacewalk)
+* None of the tools in the [utils](https://github.com/uyuni-project/uyuni/tree/master/utils) directory, even though we ship them in the `spacewalk-utils` and `spacewalk-utils-extra` packages
+
+Enabling them for translation is rather easy (a matter of adding wrapping the strings for gettext, adding a few lines of boilerplate code and a Makefile target to extract them). Contributions are welcome!
