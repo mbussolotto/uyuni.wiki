@@ -15,6 +15,8 @@ OpenWrt uses dnsmasq under the hood but the actual configuration is OpenWrt spec
 # service dnsmasq restart
 ```
 
+Make sure to have the `<uyuni_server_hostname>` in there otherwise PXE boot won't boot from the correct server.
+
 ### ISC DHCP configuration
 
 See https://documentation.suse.com/sles/15-SP1/html/SLES-all/cha-deployment-prep-pxe.html#sec-deployment-dhcp-server
@@ -34,3 +36,7 @@ dhcp-boot=pxelinux.0,<uyuni_server_hostname>,<uyuni_server_ip>
 
 * To prevent `pxe-default-profile` profile from shutting down at the end of the registration and to get a shell add the `spacewalk-finally=running` to the kernel parameters in the PXE boot menu.
 * To enable debugging in dracut scripts add `rd.debug` to the kernel parameters.
+* RHEL/Centos 8 installer (Anaconda) debugging tips:
+  * The installer starts Anaconda in a tmux session. The usual tmux shortcuts work. Window 2 is a shell.
+  * Logs are saved in `/tmp`
+  * Anaconda is written in Python.The usual Python debugging tricks work.
