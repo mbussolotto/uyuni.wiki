@@ -32,5 +32,5 @@ dhcp-boot=pxelinux.0,<uyuni_server_hostname>,<uyuni_server_ip>
 
 ## Debugging tips
 
-* To prevent the image from shutting down at the end of the registration and to get a shell add the `spacewalk-finally=running` to the kernel parameters in the PXE boot menu.
+* To prevent `pxe-default-profile` profile from shutting down at the end of the registration and to get a shell add the `spacewalk-finally=running` to the kernel parameters in the PXE boot menu.
 * To enable debugging in dracut scripts add `rd.debug` to the kernel parameters.
