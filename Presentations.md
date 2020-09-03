@@ -21,7 +21,11 @@
 * [Yomi - Installation of the operating system with SaltStack](https://cfp.cfgmgmtcamp.be/2020/talk/XPFAWX/) - [Slides](https://github.com/aplanas/yomi-presentations/raw/master/yomi-cfgmgmtcamp-old.odp)
 * [Manage Virtual Machines like Configuration with Salt](http://bosdonnat.fr/slides/cfgmgmtcamp2020/#/about)
 * [Running Ansible within Salt: Get the best from both worlds](https://cfp.cfgmgmtcamp.be/2020/talk/7EUV3A/) - [Slides](https://www.slideshare.net/meaksh/running-ansible-within-salt-get-the-best-from-both-worlds)
-* CentOS Dojo 2020: [Using Uyuni to manage CentOS](https://wiki.centos.org/Events/Dojo/Brussels2020) - [Slides](https://www.slideshare.net/pgquiles/uyuni-introduction-and-how-to-manage-centos), [Video](https://youtu.be/DPEc0X6NOVc)
+
+## CentOS Dojo 2020
+
+[Using Uyuni to manage CentOS](https://wiki.centos.org/Events/Dojo/Brussels2020) - [Slides](https://www.slideshare.net/UyuniProject/uyuni-introduction-and-how-to-manage-centos-238384934), [Video](https://youtu.be/DPEc0X6NOVc)
+
 ## OSMC 2019 | Open Source Monitoring Conference
 * [Automating the Configuration of Monitoring on large Infrastructures](https://youtu.be/4x6gg9IjNAc)
 openSUSE Asia 2019
