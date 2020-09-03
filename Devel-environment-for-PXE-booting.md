@@ -3,6 +3,7 @@ In order to test PXE booting in a development environment the following are need
 * The Uyuni server must be accessible from the LAN. If running in a VM it must use bridged networking.
 * The virtual machine that will be PXE booted must be configured to access the LAN using bridged networking
 * The LAN DHCP server must be configured to tell the PXE clients which server and image to load. The exact configuration depends on the DHCP server (see bellow)
+* RHEL/Centos/Oracle Linux clients requires at least 2GB of RAM, otherwise anaconda will fail with a message like `mount wrong fs type...`
 
 ### OpenWrt configuration
 
