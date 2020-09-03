@@ -66,6 +66,22 @@ As a consequence of the evolution of the Uyuni WebUI and the different technolog
 
 * [susemanager](https://l10n.opensuse.org/projects/uyuni/susemanager/): the YaST module to configure Uyuni after installation
 
+### Source
+
+If you want to check where some string is used, you can find the code where these strings where extracted in the Ruby (.rb) files here: 
+https://github.com/uyuni-project/uyuni/tree/master/susemanager/yast
+
+Look for strings enclosed in the usuall "_" (underscore) gettext prefix, e. g.
+
+```
+Popup.Error(
+Builtins.sformat(
+_("The password should have at least %1 characters."),
+7
+)
+)
+```
+
 ## Documentation
 
 * [docs ROOT](https://l10n.opensuse.org/projects/uyuni/docs-root-master/): common elements to all documentation guides
