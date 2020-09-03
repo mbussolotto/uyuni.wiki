@@ -56,11 +56,68 @@ As a consequence of the evolution of the Uyuni WebUI and the different technolog
 
 ## Command-line tools
 
-* [backend](https://l10n.opensuse.org/projects/uyuni/backend/): backend tools required by any Uyuni Server: spacewalk-repo-sync, mgr-inter-sync, Oracle ULN authenticator, diskchecker, taskomatic, etc.
-* [mgr-daemon](https://l10n.opensuse.org/projects/uyuni/mgr-daemon/): Uyuni Server-side of the traditional client tools
-* [spacewalk-client-tools](https://l10n.opensuse.org/projects/uyuni/spacewalk-client-tools/): client-side of the of the traditional client tools
-* [yum-rhn-plugin](https://l10n.opensuse.org/projects/uyuni/yum-rhn-plugin/): another piece of the traditional client tools, specific to yum-based distributions (RHEL, CentOS, Oracle Linux 6 and 7)
-* [spacewalk-abrt](https://l10n.opensuse.org/projects/uyuni/spacewalk-abrt/): crash reporter. Do not translate, this will probably be removed soon.
+### Backend
+
+The [backend](https://l10n.opensuse.org/projects/uyuni/backend/) component in WebLate contains the translations for the backend tools required by any Uyuni Server: spacewalk-repo-sync, mgr-inter-sync, Oracle ULN authenticator, diskchecker, taskomatic, etc.
+
+#### Source
+
+Those tools implement i18n using gettext. The source code is here:
+https://github.com/uyuni-project/uyuni/blob/master/backend/
+
+and the gettext catalog file contains a reference to where each string comes from:
+https://github.com/uyuni-project/uyuni/blob/master/backend/po/spacewalk-backend-server.pot
+
+
+### Uyuni Server daemon
+
+The [mgr-daemon](https://l10n.opensuse.org/projects/uyuni/mgr-daemon/) component contains the translations for the Server-side of of the traditional client tools.
+
+#### Source
+
+The source code is here:
+https://github.com/uyuni-project/uyuni/tree/master/client/rhel/mgr-daemon
+
+and the gettext catalog file contains a reference to where each string comes from:
+https://github.com/uyuni-project/uyuni/blob/master/client/rhel/mgr-daemon/po/rhnsd.pot
+
+
+## Traditional stack client tools
+
+The [spacewalk-client-tools](https://l10n.opensuse.org/projects/uyuni/spacewalk-client-tools/) component contains the translation for the client-side of the of the traditional client tools.
+
+#### Source
+
+The source code is here:
+https://github.com/uyuni-project/uyuni/tree/master/client/rhel/spacewalk-client-tools
+
+and the gettext catalog file contains a reference to where each string comes from:
+https://github.com/uyuni-project/uyuni/blob/master/client/rhel/spacewalk-client-tools/po/rhn-client-tools.pot
+
+### Yum plugin for RHN
+
+The [yum-rhn-plugin](https://l10n.opensuse.org/projects/uyuni/yum-rhn-plugin/) component contains the translations of another piece of the traditional client tools, specific to yum-based distributions (RHEL, CentOS, Oracle Linux 6 and 7), to connect to the RH CDN.
+
+#### Source
+
+The source code is here:
+https://github.com/uyuni-project/uyuni/tree/master/client/rhel/yum-rhn-plugin
+
+and the gettext catalog file contains a reference to where each string comes from:
+https://github.com/uyuni-project/uyuni/blob/master/client/rhel/yum-rhn-plugin/po/yum-rhn-plugin.pot
+
+### ABRT plugin
+
+The [spacewalk-abrt](https://l10n.opensuse.org/projects/uyuni/spacewalk-abrt/) component contains the translatios of the ABRT crash reporter. 
+
+Advice: do not translate this unless you are really bored, it will probably be removed soon.
+
+The source code is here:
+https://github.com/uyuni-project/uyuni/tree/master/client/tools/spacewalk-abrt
+
+and the gettext catalog file contains a reference to where each string comes from:
+https://github.com/uyuni-project/uyuni/blob/master/client/tools/spacewalk-abrt/po/spacewalk-abrt.pot
+
 
 ## YaST module
 
@@ -99,7 +156,11 @@ _("The password should have at least %1 characters."),
 
 You can read the documentation in English in the Uyuni website: https://www.uyuni-project.org/uyuni-docs/uyuni/index.html
 
-The Uyuni documentation is written in AsciiDoc format ([source files here](https://github.com/uyuni-project/uyuni-docs/tree/master/modules)). Since neither WebLate nor any other translation tool supports AsciiDoc natively, we convert it to gettext (.pot/.po), submit it to WebLate and then do the opposite. Translated AsciiDoc is generated at build time, it is not stored in the git repository.
+### Source
+
+The Uyuni documentation is written in AsciiDoc format ([source files here](https://github.com/uyuni-project/uyuni-docs/tree/master/modules)). 
+
+Since neither WebLate nor any other translation tool supports AsciiDoc natively, we convert it to gettext (.pot/.po), submit it to WebLate and then do the opposite. Translated AsciiDoc is generated at build time, it is not stored in the git repository.
 
 ### Screenshots
 
