@@ -121,14 +121,14 @@ https://github.com/uyuni-project/uyuni/blob/master/client/tools/spacewalk-abrt/p
 
 ## YaST module
 
-* [susemanager](https://l10n.opensuse.org/projects/uyuni/susemanager/): the YaST module to configure Uyuni after installation
+The [susemanager](https://l10n.opensuse.org/projects/uyuni/susemanager/) component contains the translatios for the YaST module to configure Uyuni after installation.
 
 ### Source
 
 If you want to check where some string is used, you can find the code where these strings where extracted in the Ruby (.rb) files here: 
 https://github.com/uyuni-project/uyuni/tree/master/susemanager/yast
 
-Look for strings enclosed in the usuall "_" (underscore) gettext prefix, e. g. ```susemanager/yast/susemanager_db.rb```
+Look for strings enclosed in the usual "_" (underscore) gettext prefix, e. g. ```susemanager/yast/susemanager_db.rb```
 
 ```
 Popup.Error(
