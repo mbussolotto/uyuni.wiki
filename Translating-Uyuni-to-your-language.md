@@ -71,7 +71,7 @@ As a consequence of the evolution of the Uyuni WebUI and the different technolog
 If you want to check where some string is used, you can find the code where these strings where extracted in the Ruby (.rb) files here: 
 https://github.com/uyuni-project/uyuni/tree/master/susemanager/yast
 
-Look for strings enclosed in the usuall "_" (underscore) gettext prefix, e. g.
+Look for strings enclosed in the usuall "_" (underscore) gettext prefix, e. g. ```susemanager/yast/susemanager_db.rb```
 
 ```
 Popup.Error(
