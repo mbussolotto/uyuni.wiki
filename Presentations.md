@@ -9,7 +9,7 @@
 * [Deploying Uyuni with Ansible](https://www.slideshare.net/UyuniProject/deploying-uyuni-with-ansible-236713150), by Christian Stankowic.
 
 ## 29.05.2020
-* [Slides](https://www.slideshare.net/pgquiles/uyuni-community-hours-29052020)
+* [Slides](https://www.slideshare.net/UyuniProject/uyuni-community-hours-29052020-238384886)
 
 # Events
 
