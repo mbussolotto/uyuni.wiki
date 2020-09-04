@@ -38,6 +38,7 @@ Welcome to the Uyuni wiki!
 ## Enablement
 
 * [[New operating system enablement]]
+* [CIS End of Support Software List](https://www.cisecurity.org/blog/end-of-support-software-report-list-2/)
 
 # Documentation
 
