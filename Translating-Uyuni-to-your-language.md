@@ -56,6 +56,67 @@ As a consequence of the evolution of the Uyuni WebUI and the different technolog
 * [java template](https://l10n.opensuse.org/projects/uyuni/java-template/)
 * [web master](https://l10n.opensuse.org/projects/uyuni/web/)
 
+### Java
+
+The [Java](https://l10n.opensuse.org/projects/uyuni/java/) component in WebLate contains the translations for the keys used in java classes, mainly struts actions and related helpers. These keys then will be reflected on the UI pages based on the result of the current action.
+
+#### Source
+
+XLIFF files are used in Uyuni java codebase. Classes where most of these keys will be used are here 
+
+https://github.com/uyuni-project/uyuni/tree/master/java/code/src/com/redhat/rhn/manager
+
+
+and the XLIFF source file contains a reference to where each string comes from:
+
+https://github.com/uyuni-project/uyuni/blob/master/java/code/src/com/redhat/rhn/frontend/strings/java/StringResource_en_US.xml
+
+### JSP
+
+The [Java-JSP](https://l10n.opensuse.org/projects/uyuni/java-jsp/) component in WebLate contains the translations for the keys used in JSPs. These keys then will be reflected on the UI pages based on the result of the current action.
+
+#### Source
+
+JSPs, where these keys are being used:
+
+https://github.com/uyuni-project/uyuni/tree/master/java/code/webapp/WEB-INF/pages
+
+
+and the XLIFF source file contains a reference to where each string comes from is
+
+https://github.com/uyuni-project/uyuni/tree/master/java/code/src/com/redhat/rhn/frontend/strings/jsp/StringResource_en_US.xml
+
+### Nav
+
+The [Java Nav](https://l10n.opensuse.org/projects/uyuni/java-nav/) component in WebLate contains the translations for the keys used in java classes that build the Navigation menus. 
+
+#### Source
+
+Classes where these keys are being used:
+
+https://github.com/uyuni-project/uyuni/tree/master/java/code/src/com/redhat/rhn/frontend/events
+
+
+and the XLIFF source file contains a reference to where each string comes from is
+
+https://github.com/uyuni-project/uyuni/tree/master/java/code/src/com/redhat/rhn/frontend/strings/nav/StringResource_en_US.xml
+
+### Template
+
+The [Java Template](https://l10n.opensuse.org/projects/uyuni/java-template/) component in WebLate contains the translations for the keys used in java classes that are used for backend events and actions. 
+
+#### Source
+
+Classes where these keys are being used:
+
+https://github.com/uyuni-project/uyuni/tree/master/java/code/src/com/redhat/rhn/frontend/events
+
+
+and the XLIFF source file contains a reference to where each string comes from is
+
+https://github.com/uyuni-project/uyuni/blob/master/java/code/src/com/redhat/rhn/frontend/strings/template/StringResource_en_US.xml
+
+
 ## Command-line tools
 
 ### Backend
