@@ -235,6 +235,22 @@ _("The password should have at least %1 characters."),
 
 You can read the documentation in English in the Uyuni website: https://www.uyuni-project.org/uyuni-docs/uyuni/index.html
 
+### Keywords
+
+The documentation uses a few keywords: `btn`, `menu`, etc. Be careful you do not translate that when translating the string, or you will break the output format (HTML and/or PDF).
+
+For example, this English text
+
+```
+From the menu:Uyuni Setup[Database Settings] screen, enter a database user and password and click btn:[Next] to continue.
+```
+
+would be translated to Spanish as
+
+```
+Desde la pantalla menu:Configuración de Uyuni[Configuración de base de datos], introduzca un usuario y contraseña de base de datos y clique btn:[Siguiente] para continuar.
+```
+
 ### Source
 
 The Uyuni documentation is written in AsciiDoc format ([source files here](https://github.com/uyuni-project/uyuni-docs/tree/master/modules)). 
