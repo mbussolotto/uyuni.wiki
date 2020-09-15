@@ -27,7 +27,9 @@ For packages that don't come from https://github.com/uyuni-project/uyuni:
 
 Run:
 
-`osc release systemsmanagement:Uyuni:Master:Patches`
+```
+osc release systemsmanagement:Uyuni:Master:Patches
+```
 
 This will get the packages into https://build.opensuse.org/project/show/systemsmanagement:Uyuni:Stable
 
