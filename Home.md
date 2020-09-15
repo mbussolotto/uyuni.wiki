@@ -51,7 +51,8 @@ Welcome to the Uyuni wiki!
 * [Uyuni project in WebLate](https://l10n.opensuse.org/projects/uyuni/)
 
 # Release Engineering
-- [[Releasing Uyuni]]
+- [[Releasing Uyuni versions]]
+- [[Releasing Uyuni patches]]
 
 # Promo
 - [[Presentations]]
