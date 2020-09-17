@@ -1,7 +1,7 @@
 # Translations for Developers
 
 This page has information how to handle translations in the code and how to add or change strings which
-should gets translated.
+should be translated.
 
 Uyuni uses weblate for translation. Have a look at [Translating Uyuni to your language](https://github.com/uyuni-project/uyuni/wiki/Translating-Uyuni-to-your-language) to find out how to translate Uyuni.
 
