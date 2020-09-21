@@ -34,6 +34,7 @@ Welcome to the Uyuni wiki!
 * [[Modularization Guidelines|Modularization]]
 * [[Proofs of Concept (PoC) repositories|PoC repositories]]
 * [[Devel environment for PXE booting|Devel-environment-for-PXE-booting]]
+* [[Perfromance and scalability questionnaire]]
 
 ## Enablement
 
