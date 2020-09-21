@@ -29,7 +29,6 @@ Welcome to the Uyuni wiki!
 * [[Quickstart on the Java Codebase|Quickstart-to-Spacewalk-Java-Codebase]]
 * [[Database Schema & Migration|Database-Schema-and-Migration]]
 * [[Development Gotchas|Development Gotchas]] - all those things you wanted to know earlier!
-* [[Translations|Translations]] - all about translating uyuni (Commandline Tools, Web UI and Manuals)
 * [[Postgres deadlocks... now what?]]
 * [[Modularization Guidelines|Modularization]]
 * [[Proofs of Concept (PoC) repositories|PoC repositories]]
