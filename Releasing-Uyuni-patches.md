@@ -19,9 +19,9 @@ For git packages from https://github.com/uyuni-project/uyuni:
 
 For packages that don't come from https://github.com/uyuni-project/uyuni:
 
-- If you don't have any package from https://github.com/uyuni-project/uyuni, wipe all packages from https://build.opensuse.org/project/show/systemsmanagement:Uyuni:Master:Patches
+- If you don't have any package from https://github.com/uyuni-project/uyuni, wipe all packages from https://build.opensuse.org/project/show/systemsmanagement:Uyuni:Master:Patches (otherwise you already wiped on the previous setup for git packages)
 - Branch the package from https://build.opensuse.org/project/show/systemsmanagement:Uyuni:Stable
-- Create a patchfile and a changelog entry.
+- Create a patchfile and a changelog entry and bump the package version. Or even better, get new sources and a new real release.
 
 ## Release
 
