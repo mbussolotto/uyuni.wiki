@@ -44,6 +44,19 @@ To resolve dependencies you need to have a login account in [SUSE OBS](https://b
 
     osc help
 
+In of any problem with the credentials, the file `~/.oscrc` can be created with the following content:
+
+    [general]
+    apiurl = https://api.opensuse.org
+
+    [https://api.opensuse.org]
+    user = username
+    pass = pasaword
+    email = mail@suse.com
+    aliases = obs
+
+
+
 Get the project dependencies from the internal Ivy repository:
 
     cd <path_to_spacewalk>/java
