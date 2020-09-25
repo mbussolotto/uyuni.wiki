@@ -1,5 +1,9 @@
 # Uyuni Community Hours
 
+## 25.09.220
+
+* [News on Uyuni 2020.09 and what's next](https://www.slideshare.net/UyuniProject/20200925-uyuni-communit-hours-202009-news-and-whats-next)
+
 ## 31.07.2020
 
 * [Agenda and what's new in Uyuni 2020.07](https://www.slideshare.net/UyuniProject/uyuni-community-hours-31072020)
