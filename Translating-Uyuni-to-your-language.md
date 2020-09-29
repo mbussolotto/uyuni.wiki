@@ -270,7 +270,6 @@ This is the only case where translations are allowed outside WebLate.
 
 As of this writing, the following parts of Uyuni are not enabled for translation:
 
-* [spacecmd](https://github.com/uyuni-project/uyuni/tree/master/spacecmd)
 * [dnf-plugin-spacewalk](https://github.com/uyuni-project/uyuni/tree/master/client/rhel/dnf-plugin-spacewalk)
 * None of the tools in the [utils](https://github.com/uyuni-project/uyuni/tree/master/utils) directory, even though we ship them in the `spacewalk-utils` and `spacewalk-utils-extra` packages
 
