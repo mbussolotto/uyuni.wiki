@@ -32,6 +32,23 @@ filename: "pxelinux.0"
 dhcp-boot=pxelinux.0,<uyuni_server_hostname>,<uyuni_server_ip>
 ```
 
+### libvirt configuration
+
+In the definition of the network used to run the Uyuni machines, add the following configuration:
+
+```
+<network>
+  <ip ...>
+    <dhcp>
+      ...
+      <bootp file='pxelinux.0' server='<uyuni_server_ip>'/>
+    </dhcp>
+  </ip>
+</network>
+```
+
+This is known to work on network with `nat` forwarding mode.
+
 ## Debugging tips
 
 * To prevent `pxe-default-profile` profile from shutting down at the end of the registration and to get a shell add the `spacewalk-finally=running` to the kernel parameters in the PXE boot menu.
