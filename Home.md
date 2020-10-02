@@ -25,6 +25,7 @@ Welcome to the Uyuni wiki!
 ## Codebase various
 
 * [[How to Merge properly at GitHub|How to Merge properly]]
+* [[Branch and merge best practices|Branch and merge best practices]]
 * [[Quickstart on the Codebase|Quickstart-to-Spacewalk-Codebase]]
 * [[Quickstart on the Java Codebase|Quickstart-to-Spacewalk-Java-Codebase]]
 * [[Database Schema & Migration|Database-Schema-and-Migration]]
