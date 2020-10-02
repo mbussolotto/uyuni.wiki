@@ -42,6 +42,12 @@ Welcome to the Uyuni wiki!
 * [[New operating system enablement]]
 * [CIS End of Support Software List](https://www.cisecurity.org/blog/end-of-support-software-report-list-2/)
 
+## Designer's UIX Setup Guides
+
+* [[Design guideline]]
+
+
+
 # Documentation
 
 - See the [wiki in the `uyuni-docs` repository](https://github.com/uyuni-project/uyuni-docs/wiki)
