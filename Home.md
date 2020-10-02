@@ -10,6 +10,7 @@ Welcome to the Uyuni wiki!
 ## Java
 
 * [[Java Development Environment|Java-Development-Environment]]
+* [[Taking and interpreting a JVM thread dump|Taking and interpreting a JVM thread dump]]
 
 ## Java IDEs
 
