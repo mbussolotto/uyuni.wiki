@@ -40,22 +40,6 @@ Install Java, ssh, rsync, ivy, ant, junit-ant and obs-to-maven. On openSUSE you 
 
 * For other systems, use your preferred package manager. Full list of [supported systems](https://build.opensuse.org/repositories/systemsmanagement:Uyuni:Utils/obs-to-maven).
 
-To resolve dependencies you need to have a login account in [SUSE OBS](https://build.suse.de/). After that run the following command to store the OBS credentials in your machine:
-
-    osc help
-
-In of any problem with the credentials, the file `~/.oscrc` can be created with the following content:
-
-    [general]
-    apiurl = https://api.opensuse.org
-
-    [https://api.opensuse.org]
-    user = username
-    pass = pasaword
-    email = mail@suse.com
-    aliases = obs
-
-
 
 Get the project dependencies from the internal Ivy repository:
 
