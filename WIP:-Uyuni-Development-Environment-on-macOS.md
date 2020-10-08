@@ -9,6 +9,7 @@ A fully native development environment on macOS is not possible as of this writi
 Remaining known showstoppers are:  
  - [libvirt #75: no functional network driver on macOS](https://gitlab.com/libvirt/libvirt/-/issues/75)
 
+The target audience is technical users who are broadly familiar with virtual machines, and are reasonably comfortable with a command line.  
 The below setup has been tested on macOS Catalina (10.15).  
 
 # Tooling & system configuration
