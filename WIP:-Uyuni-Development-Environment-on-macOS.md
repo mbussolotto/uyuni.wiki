@@ -9,18 +9,20 @@ A fully native development environment on macOS is not possible as of this writi
 Remaining known showstoppers are:  
  - [libvirt #75: no functional network driver on macOS](https://gitlab.com/libvirt/libvirt/-/issues/75)
 
-The target audience is technical users who are broadly familiar with virtual machines, and are reasonably comfortable with a command line.  
 The below setup has been tested on macOS Catalina (10.15).  
+The target audience is technical users who are broadly familiar with virtual machines, and are reasonably comfortable with a command line.  
 
 # Tooling & system configuration
+
+From the setup side, Xcode command line tools and [Homebrew](https://brew.sh/) are used for tooling dependencies, while [VirtualBox](https://www.virtualbox.org/) is used for virtualization. Alternative setups are also possible, but are not addressed in this guide.
 
 - Install Xcode command line tools
     - Open a terminal and run `$ xcode-select --install`. If the service times out, you can also download the tools from [the Apple Developer portal](https://developer.apple.com/download/more/?name=for%20Xcode).
     - Once done, run `$ sudo xcodebuild -license` to accept the license agreement neither one of us read.
 - Install VirtualBox
     - [Download VirtualBox](https://www.virtualbox.org/wiki/Downloads) and run the installer
-        - Since Oracle hasn't signed the binaries with an Apple Developer account, you'll need to run the installer twice, first time to failure, then System Preferences → Security & Privacy → General → Open Anyway, and then run the installer again
-    - Give VirtualBox security permissions
+        - Since Oracle hasn't signed the binaries with an Apple Developer account, you'll need to run the installer twice, first time to failure, then open System Preferences → Security & Privacy → General → Open Anyway, and then run the installer again
+    - Give VirtualBox escalated security permissions
         - System Preferences → Security & Privacy → Accessibility → Add and enable VirtualBox
         - System Preferences → Security & Privacy → Input Monitoring → Add and enable VirtualBox
         - System Preferences → Security & Privacy → Full Disk Access → Add and enable VirtualBox
@@ -40,21 +42,21 @@ The below setup has been tested on macOS Catalina (10.15).
 - Don't start the VM yet, open VM Settings
     - Audio → Disable Audio. **NB!** Leaving audio enabled **crashes** VirtualBox on macOS Catalina (10.15.6) since the driver has changed and VirtualBox hasn't been updated to reflect it.
     - System → Motherboard → Enable EFI
-    - System → Procesor → 2 or more cores if you have the system resources
+    - System → Procesor → Any number of cores depending on your spare system resources **//TODO:** What's a good recommendation here?
     - System → Processor → Enable PAE/NX
     - Storage → Controller: IDE → Empty
         - Select Optical drive: IDE Secondary Master
         - Click the blue disk icon to choose a disk file, insert the openSUSE image
     - Network → Adapter 1 → Attached to: Bridged Adapter
 - Enable nested virtualization
-    - Open a Terminal and run `VBoxManage modifyvm SUSE --nested-hw-virt on`
+    - Open a Terminal and run `$ VBoxManage modifyvm SUSE --nested-hw-virt on`
 - Start the VM
 
 **Handy tips**
-- For easier viewing, choose View → Scaled from the host menubar
+- For easier viewing, choose View → Scaled from the host menubar and resize the window as appropriate
 - VirtualBox captures your mouse and keyboard by default, the key to break out is left <kbd>CMD</kbd>
 
-If you have correctly inserted the iso, you'll be greeted with the openSUSE boot menu.
+If you have correctly inserted the disk image, you'll be greeted with the openSUSE boot menu.
 - Choose Installation
 - Follow the Green Next Button, most default settings suffice, but notably:  
     - Be sure you choose the correct keyboard layout depending on your keyboard
@@ -66,7 +68,7 @@ If you have correctly inserted the iso, you'll be greeted with the openSUSE boot
 If everything's correct, you'll now have a functional openSUSE virtual machine set up.  
 
 ## Take a snapshot of your virtual machine 
-It is a good idea to take a snapshot of your VM before proceeding with further configuration, and in general periodically when you're done with bigger changes.  
+It is a good idea to take a snapshot of your VM before proceeding with further configuration, and in general, periodically when you're done with bigger changes.  
 You can do this in the VirtualBox VM list via the three dash menu next to the VM name.  
 
 # Configuring the virtual machine
@@ -103,21 +105,22 @@ This will allow us to turn off other auth modes and only enable access based on 
 
 - **On the host**, confirm that you can SSH into the VM with the root user (not your regular user): `$ ssh root@<VM IP address>`  
     - If the above doesn't work, make sure networking is set up correctly and port 22 is open, for example via [nmap](https://superuser.com/q/863954/162197):
-        - `$ brew install nmap`
-        - `$ nmap -p 22 <VM's IP address>`
+        ```
+        $ brew install nmap
+        $ nmap -p 22 <VM's IP address>
+        ```
 - If successful, be sure to exit the SSH session: `$ exit`
 - If you don't have a personal SSH key, follow [this guide](https://docs.github.com/en/free-pro-team@latest/github/authenticating-to-github/generating-a-new-ssh-key-and-adding-it-to-the-ssh-agent) to create one **on the host**.  
-- **On the host**, copy your SSH key to the root user of the VM: `$ ssh-copy-id root@<VM's IP address>`
+- **From the host**, copy your SSH key to the root user of the VM: `$ ssh-copy-id root@<VM's IP address>`
 - To confirm everything works as expected, SSH into the machine again **from the host**, this time you shouldn't be prompted for a password: `$ ssh root@<VM IP address>`
 - If successful, exit the SSH session: `$ exit`
 
 **In the VM**, edit the SSH daemon config with your editor of choice, for example
-
-```sh
+```
 $ sudo vim /etc/ssh/sshd_config
 ```
 
-Find, uncomment, and set the following fields as below:
+Find, uncomment, and set the following configuration options as below:
 ```
 PermitRootLogin yes
 ChallengeResponseAuthentication no
@@ -128,10 +131,161 @@ UsePAM no
 This will allow us to log in as root with our key while disallowing logging in with a password.
 
 Save the file and restart the daemon:
-```sh
+```
 $ sudo systemctl restart sshd
 ```
 
 For sanity, this is a good moment to check you can still SSH into your VM from the host machine as before.  
 Also, a friendly reminder to take snapshots of your VM state.
+
+## Give the VM a fully qualified domain name (FQDN)
+
+**//TODO:** Add a description of why this is necessary  
+
+**In the VM**, set the system's hostname:
+```
+$ sudo sysctl kernel.hostname=server
+$ echo "server" | sudo tee /etc/hostname
+$ echo  ".tf.local" | sudo tee -a /etc/mdns.allow
+```
+
+Avahi should already be installed on your system, but if it isn't, install it
+```
+$ zypper install avahi
+```
+
+Edit the Avahi configuration
+```
+$ sudo vim /etc/avahi/avahi-daemon.conf
+```
+
+Uncomment and set the following fields as below:
+```
+host-name=server
+domain-name=tf.local 
+```
+
+Enable Avahi and restart it to reload the configuration
+```
+$ sudo systemctl enable avahi-daemon
+$ sudo systemctl restart avahi-daemon
+```
+
+Run a status check and confirm the host name is configured as expected (should be `server.tf.local`):
+```
+$ sudo systemctl status avahi-daemon
+● avahi-daemon.service - Avahi mDNS/DNS-SD Stack
+   Loaded: loaded (/usr/lib/systemd/system/avahi-daemon.service; enabled; vendor preset: enabled)
+   Active: active (running) since Wed 2020-10-07 14:43:03 CEST; 1 day 8h ago
+ Main PID: 5143 (avahi-daemon)
+   Status: "Server startup complete. Host name is server.tf.local. Local service cookie is 4268603158."
+    Tasks: 1
+   CGroup: /system.slice/avahi-daemon.service
+           └─5143 avahi-daemon: running [server.tf.local]
+```
+
+Confirm that everything works as expected by pinging the VM by its name **from the host**:
+```
+$ ping server.tf.local
+```
+
+If the daemon status is correct as shown above but you cannot ping the machine, firstly check whether you can ping the machine by the IP. If that doesn't work, make sure the VM network is set to Bridged Adapter and the firewall isn't blocking you. If you can ping the VM by IP but not by the hostname, try [flushing the DNS](https://osxdaily.com/2020/08/27/how-flush-dns-cache-macos-catalina-macos-big-sur/) on the host.
+
+If everything works as expected, take a snapshot of your VM since it's now ready for Salt & Sumaform.  
+
+## Make the VM a salt minion  
+
+[Salt](https://github.com/saltstack/salt) will allow the host machine to configure our virtual machine further over the SSH setup we've previously configured.  
+In the VM:  
+```
+$ sudo zypper install salt-minion
+```
+
+# Set up Sumaform on the host machine
+
+[Sumaform](https://github.com/uyuni-project/sumaform) is a collection of [Terraform](https://www.terraform.io/) configurations and scripts tailored for Uyuni and SUSE Manager.  
+On the host machine, download Terraform from Homebrew:
+```
+$ brew fetch terraform@0.12
+```
+
+Homebrew ships Terraform with extended functionality disabled, so we need to edit the formula definition before installing it.
+```
+$ brew edit terraform@0.12
+```
+
+Find the env definition for `CGO_ENABLED`, turn it on, and then save and close the file.
+```
+ENV["CGO_ENABLED"] = "1"
+```
+
+Add to your `.bashrc` or similar:
+```
+export GODEBUG=netdns=cgo
+```
+
+This turns on the [cgo resolver](https://golang.org/pkg/net/#hdr-Name_Resolution) which will allow Terraform to correctly resolve your VM's name.  
+
+Source your rc or relaunch your terminal session to ensure the environment is correct.  
+
+Build Terraform from source and link it to your path. Linking needs to be forced because it isn't the latest version of the package, but it's the one that's currently supported for our purposes.
+```
+$ brew install -s terraform@0.12
+$ brew link terraform@0.12 --force
+```
+
+In a location of your choice, clone Sumaform:
+```
+$ git clone git@github.com:uyuni-project/sumaform.git
+```
+
+Next, we're going to configure Sumaform to use the SSH connection we used earlier. For more examples and detailed explanations, see [the SSH backend guide](https://github.com/uyuni-project/sumaform/blob/master/backend_modules/ssh/README.md).
+```
+$ cd sumaform
+$ cp main.tf.ssh.example main.tf
+$ cd modules
+$ ln -sfn ../backend_modules/ssh backend
+```
+
+Editing `main.tf` in an editor of your choice, fill out `cc_username` and `cc_password` in the base module.  
+
+Configure the `server` module as below:
+```
+module "server" {
+  source = "./modules/server"
+  base_configuration = module.base.configuration
+
+  name = "server"
+  image = "opensuse152o"
+  product_version = "uyuni-master"
+  // see modules/suse_manager/variables.tf for possible values
+
+  // connect_to_additional_network = true
+  // if you want to use two networks
+
+  provider_settings = {
+    host = "server.tf.local"
+    port = "22"
+    user = "root"
+    password = ""
+  }
+}
+```
+
+In the repository root, run
+```
+$ terraform init
+```
+
+For any errors, the Sumaform repository has [a thorough troubleshooting guide](https://github.com/uyuni-project/sumaform/blob/master/TROUBLESHOOTING.md).  
+
+If init was successful, it's time to apply the changes. Before doing so, make sure you have made a recent snapshot of your VM.  
+For debugging purposes it may be handy to store the output [along with any errors](https://www.gnu.org/savannah-checkouts/gnu/bash/manual/bash.html#Pipelines) in a file as well.  
+```
+$ terraform apply |& tee /tmp/terraform_apply.log
+```
+
+
+
+
 
