@@ -285,6 +285,29 @@ For debugging purposes it may be handy to store the output [along with any error
 $ terraform apply |& tee /tmp/terraform_apply.log
 ```
 
+# Managing the virtual machine
+
+If you've successfully trot through the previous steps, your virtual machine is ready for regular use and doesn't need to be run in windowed mode anymore.  
+You can close the virtual machine window and save the VM state when prompted to do so.  
+
+VirtualBox comes with [handy command line tools](https://www.virtualbox.org/manual/ch08.html), but the docs are a fairly long read.  
+The following functions in your `.bashrc` or similar should cover most everyday needs:  
+```sh
+# List running VMs, will show VM name and GUID
+vm-running () {
+  VBoxManage list runningvms
+}
+
+# Start a VM by name or GUID, for example `$ vm-start SUSE`
+vm-start () {
+  VBoxManage startvm $1 --type headless
+}
+
+# Save the current state of a VM and then stop it by name or GUID, for example `$ vm-stop SUSE`
+vm-stop () {
+  VBoxManage controlvm $1 savestate
+}
+```
 
 
 
