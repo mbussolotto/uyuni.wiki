@@ -32,7 +32,7 @@ From the setup side, Xcode command line tools and [Homebrew](https://brew.sh/) a
 # Creating a virtual machine
 - Download [the openSUSE Leap DVD image](https://software.opensuse.org/distributions/leap)
 - Open VirtualBox and create a new VM via New → Expert mode
-    - name: SUSE
+    - name: server
     - type: Linux
     - version: openSUSE 64-bit
     - memory: 8GB should cover most test cases, at minimum 4GB, 1-2GB per extra client
@@ -49,7 +49,7 @@ From the setup side, Xcode command line tools and [Homebrew](https://brew.sh/) a
         - Click the blue disk icon to choose a disk file, insert the openSUSE image
     - Network → Adapter 1 → Attached to: Bridged Adapter
 - Enable nested virtualization
-    - Open a Terminal and run `$ VBoxManage modifyvm SUSE --nested-hw-virt on`
+    - Open a Terminal and run `$ VBoxManage modifyvm server --nested-hw-virt on`
 - Start the VM
 
 **Handy tips**
@@ -201,6 +201,51 @@ In the VM:
 $ sudo zypper install salt-minion
 ```
 
+# Multiple virtual machines
+
+In case you want a setup with more than one machine on it, for example including a client and a minion, this is a good point to do so.  
+Before proceeding, be sure to take a snapshot of your virtual machine.  
+
+Shut down the virtual machine, then in VirtualBox, right click the virtual machine and choose Clone.  
+In the corresponding modal, choose Expert Mode.  
+
+- name: Choose a descriptive name for the machine, for example client for a client etc.  
+- client type: Full Clone
+- MAC address policy: Generate new MAC addresses
+- keep disk names: No
+- keep hardware UUIDs: No
+
+Since this is a cloned machine, it's crucial that it has unique ids after the fact.  
+Before starting the machine, update the machine hardware as needed. The recommended setup is:
+- for a server: at least 2 processor cores, 4GB memory
+- for a client and a minion: at least 1 processor core, 1GB memory
+
+In order to distinguish the machine from the original source, it needs a new hostname. For clarity, it's recommended to use the same name as the machine name.  
+Start the machine, and open a terminal session.  
+
+```
+$ HOSTNAME=client
+$ sudo sysctl kernel.hostname=$HOSTNAME
+$ echo $HOSTNAME | sudo tee /etc/hostname
+$ sudo sed -i -E "s/host-name=.*/host-name=$HOSTNAME/" /etc/avahi/avahi-daemon.conf
+$ sudo systemctl restart avahi-daemon
+```
+
+Confirm the changes by running
+```
+$ sudo systemctl status avahi-daemon
+```
+
+You should also be able to ping the new machine **from the host**:
+```
+$ ping client.tf.local
+```
+
+If everything works as expected, take a snapshot of the machine. If not, see debugging states from the detailed setup instructions above.
+
+Repeat as necessary depending on how many virtual machines you need.  
+The default Sumaform setup uses three: one server, one client, one minion.
+
 # Set up Sumaform on the host machine
 
 [Sumaform](https://github.com/uyuni-project/sumaform) is a collection of [Terraform](https://www.terraform.io/) configurations and scripts tailored for Uyuni and SUSE Manager.  
@@ -298,12 +343,12 @@ vm-running () {
   VBoxManage list runningvms
 }
 
-# Start a VM by name or GUID, for example `$ vm-start SUSE`
+# Start a VM by name or GUID, for example `$ vm-start server`
 vm-start () {
   VBoxManage startvm $1 --type headless
 }
 
-# Save the current state of a VM and then stop it by name or GUID, for example `$ vm-stop SUSE`
+# Save the current state of a VM and then stop it by name or GUID, for example `$ vm-stop server`
 vm-stop () {
   VBoxManage controlvm $1 savestate
 }
