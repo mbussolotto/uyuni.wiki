@@ -79,6 +79,16 @@ You can do this in the VirtualBox VM list via the three dash menu next to the VM
 - Restart the VM
 - Choose Devices → Shared Clipboard → Bidirectional from the host menubar
 
+## Configure energy saving
+Instead of the virtual machine handling power saving, we want the host system to manage them fully.  
+To do this, open Energy Saving and for all power types:  
+- turn off screen energy saving
+- turn off session suspending
+- turn on button events handling
+- when power button is pressed: Shut Down
+
+This is also a prerequisite for scripting management of the machines in later steps.
+
 ## Set up an SSH server
 
 SSH will allow Terraform to control your virtual machine to automatically configure virtual infrastructure.  
@@ -250,10 +260,10 @@ The default Sumaform setup uses three: one server, one client, one minion.
 # Managing virtual machines
 
 If you've successfully trot through the previous steps, your virtual machines are ready for regular use and doesn't need to be run in windowed mode anymore.  
-You can close the virtual machine window and save the VM state when prompted to do so.  
 
 VirtualBox comes with [handy command line tools](https://www.virtualbox.org/manual/ch08.html), but the docs are a fairly long read.  
-The following functions in your `.bashrc` or similar should cover most everyday needs:  
+The following functions in your `.bashrc` or similar should cover most everyday needs. Note that the command to stop virtual machines relies on energy settings being correctly configured in previous steps.  
+
 ```sh
 # List running VMs, will show VM name and GUID
 vbox-running () {
@@ -272,7 +282,7 @@ vbox-start () {
 vbox-stop () {
   for item in "$@"
   do
-    VBoxManage controlvm $item savestate
+    VBoxManage controlvm $item acpipowerbutton
   done
 }
 ```
