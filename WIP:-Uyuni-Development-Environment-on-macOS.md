@@ -35,14 +35,14 @@ From the setup side, Xcode command line tools and [Homebrew](https://brew.sh/) a
     - name: server
     - type: Linux
     - version: openSUSE 64-bit
-    - memory: 8GB should cover most test cases, at minimum 4GB, 1-2GB per extra client
+    - memory: 4GB+
     - create a virtual hard disk now
         - VDI, dynamically allocated
         - 100GB **//TODO:** What's a reasonable size here?
 - Don't start the VM yet, open VM Settings
     - Audio → Disable Audio. **NB!** Leaving audio enabled **crashes** VirtualBox on macOS Catalina (10.15.6) since the driver has changed and VirtualBox hasn't been updated to reflect it.
     - System → Motherboard → Enable EFI
-    - System → Procesor → Any number of cores depending on your spare system resources **//TODO:** What's a good recommendation here?
+    - System → Procesor → 2+ cores
     - System → Processor → Enable PAE/NX
     - Storage → Controller: IDE → Empty
         - Select Optical drive: IDE Secondary Master
