@@ -221,7 +221,7 @@ Before starting the machine, update the machine hardware as needed. The recommen
 - for a client and a minion: at least 1 processor core, 1GB memory
 
 In order to distinguish the machine from the original source, it needs a new hostname. For clarity, it's recommended to use the same name as the machine name.  
-Start the machine, and open a terminal session.  
+Start the machine, and open a terminal session on it.  
 
 ```
 $ HOSTNAME=client
