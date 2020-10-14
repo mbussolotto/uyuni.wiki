@@ -231,7 +231,7 @@ $ sudo sed -i -E "s/host-name=.*/host-name=$HOSTNAME/" /etc/avahi/avahi-daemon.c
 $ sudo systemctl restart avahi-daemon
 ```
 
-Confirm the changes by running and checking the hostname is update accordingly.
+Confirm the hostname has been updated accordingly:
 ```
 $ sudo systemctl status avahi-daemon
 ```
