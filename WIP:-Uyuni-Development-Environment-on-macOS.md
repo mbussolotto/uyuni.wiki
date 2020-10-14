@@ -292,6 +292,8 @@ Using the above, you can start three virtual machines in headless mode in one li
 $ vbox-start server client minion
 ```
 
+Note that there will be a delay between the machine starting and the operating system booting to being fully functional to handle your requests.  
+
 # Set up Sumaform on the host machine
 
 [Sumaform](https://github.com/uyuni-project/sumaform) is a collection of [Terraform](https://www.terraform.io/) configurations and scripts tailored for Uyuni and SUSE Manager.  
