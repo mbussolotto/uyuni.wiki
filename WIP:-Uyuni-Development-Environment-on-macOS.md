@@ -368,12 +368,9 @@ $ terraform init
 
 For any errors, the Sumaform repository has [a thorough troubleshooting guide](https://github.com/uyuni-project/sumaform/blob/master/TROUBLESHOOTING.md).  
 
-If init was successful, it's time to apply the changes. Before doing so, make sure you have made a recent snapshot of your VMs.  
+If init was successful, ensure all the required virtual machines are running, then apply the changes. Before doing so, make sure you have made a recent snapshot of your VMs.  
+
 For debugging purposes it may be handy to store the output [along with any errors](https://www.gnu.org/savannah-checkouts/gnu/bash/manual/bash.html#Pipelines) in a file as well.  
 ```
 $ terraform apply |& tee /tmp/terraform_apply.log
 ```
-
-
-
-
