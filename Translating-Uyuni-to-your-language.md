@@ -260,6 +260,12 @@ Since neither WebLate nor any other translation tool supports AsciiDoc natively,
 ## Toolchain
 
 The uyuni-docs wiki contains explains in full detail how to set up the Antora + AsciiDoctor toolchain to build HTML and PDF documentation from sources.
+https://github.com/uyuni-project/uyuni-docs/wiki
+
+A virtual machine with all the tooling, a clone of the git repository in your home directory (make sure you `git pull` before you do anything!) and
+a browser (in case you want to translate in WebLate directly from the VM) is available here:
+https://github.com/uyuni-project/uyuni-docs-toolchain-vm/releases
+
 
 In order to build all the enabled translations, just run
 
