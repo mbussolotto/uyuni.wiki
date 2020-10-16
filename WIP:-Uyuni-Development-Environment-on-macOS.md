@@ -12,6 +12,15 @@ Remaining known showstoppers are:
 The below setup has been tested on macOS Catalina (10.15).  
 The target audience is technical users who are broadly familiar with virtual machines, and are reasonably comfortable with a command line.  
 
+# Hardware requirements
+
+Hardware requirements largely depend on how many machines you want to use in your development setup.  
+The recommended minimal values are:  
+- for a server: at least 2 processor cores, 4GB memory
+- for a client and a minion: at least 1 processor core, 1GB memory
+
+The default configuration uses three machines: one server, one client and one minion, which adds up to 4 cores and 6GB of memory at the least.
+
 # Tooling & system configuration
 
 From the setup side, Xcode command line tools and [Homebrew](https://brew.sh/) are used for tooling dependencies, while [VirtualBox](https://www.virtualbox.org/) is used for virtualization. Alternative setups are also possible, but are not addressed in this guide.
@@ -226,9 +235,7 @@ In the corresponding modal, choose Expert Mode.
 - keep hardware UUIDs: No
 
 Since this is a cloned machine, it's crucial that it has unique ids after the fact.  
-Before starting the machine, update the machine hardware as needed. The recommended setup is:
-- for a server: at least 2 processor cores, 4GB memory
-- for a client and a minion: at least 1 processor core, 1GB memory
+Before starting the machine, update the machine hardware as needed. See [hardware requirements](#hardware-requirements).
 
 In order to distinguish the machine from the original source, it needs a new hostname. For clarity, it's recommended to use the same name as the machine name.  
 Start the machine, and open a terminal session on it.  
