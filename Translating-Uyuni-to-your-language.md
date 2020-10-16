@@ -257,6 +257,30 @@ The Uyuni documentation is written in AsciiDoc format ([source files here](https
 
 Since neither WebLate nor any other translation tool supports AsciiDoc natively, we convert it to gettext (.pot/.po), submit it to WebLate and then do the opposite. Translated AsciiDoc is generated at build time, it is not stored in the git repository.
 
+## Toolchain
+
+The uyuni-docs wiki contains explains in full detail how to set up the Antora + AsciiDoctor toolchain to build HTML and PDF documentation from sources.
+
+In order to build all the enabled translations, just run
+
+```
+$ make antora-uyuni
+```
+
+If you want to build a single language, run the target with the langcode, e. g. for Spanish:
+
+```
+$ make antora-uyuni-es
+```
+
+To enable a new language:
+1. Create a new translation for those components in WebLate. This is truly the easiest way to start.
+2. Duplicate the `Makefile.es` file with the appropriate suffix for your language (e. g. `Makefile.jp`)
+3. Include it at the end of the `Makefile` file
+4. Add it to the `antora-suma` and `antora-uyuni` targets
+5. Replace and re-suffix as needed the LANGCODE_ES, LANGDIR_ES, HTML_BUILD_DIR_ES, etc at the top of your new `Makefile.jp`: the would now be LANGCODE_JP, LANGDIR_JP, HTML_BUILD_DIR_JP, etc.
+
+
 ### Screenshots
 
 It is important to note all guides contain some screenshots. 
