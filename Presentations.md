@@ -17,6 +17,11 @@
 
 # Events
 
+## openSUSE + LibreOffice Online Conference 2020
+
+* [Uyuni is now translatable](https://events.opensuse.org/conferences/oSLO/program/proposals/3160) - [Slides](https://www.slideshare.net/UyuniProject/uyuni-is-now-translatable)
+* [Uyuni, the solution to manage your Linux infrastructure](https://events.opensuse.org/conferences/oSLO/program/proposals/2966) - [Slides](https://www.slideshare.net/UyuniProject/uyuni-the-solution-to-manage-your-linux-infrastructure)
+
 ## openSUSE Virtual Summit 2020
 * [Uyuni, the solution to manage your infrastructure](https://events.opensuse.org/conferences/oSvirtsmt/program/proposals/3059) - [Slides](https://www.slideshare.net/UyuniProject/uyuni-the-solution-to-manage-your-it-infrastructure)
 
