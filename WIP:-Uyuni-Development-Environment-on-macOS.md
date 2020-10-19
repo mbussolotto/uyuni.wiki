@@ -56,7 +56,8 @@ From the setup side, Xcode command line tools and [Homebrew](https://brew.sh/) a
     - Storage → Controller: IDE → Empty
         - Select Optical drive: IDE Secondary Master
         - Click the blue disk icon to choose a disk file, insert the openSUSE image
-    - Network → Adapter 1 → Attached to: Bridged Adapter
+    - Network → Adapter 1 → Attached to: NAT
+        - We use NAT to allow the OS installer to connect to repositories etc. After the OS installation is complete, we'll switch to Bridged Adapter.
 - Enable nested virtualization
     - Open a Terminal and run `$ VBoxManage modifyvm server --nested-hw-virt on`
 - Start the VM
@@ -75,6 +76,8 @@ If you have correctly inserted the disk image, you'll be greeted with the openSU
 - Once the installation finishes and the system reboots, choose Boot from Hard Disk
 
 If everything's correct, you'll now have a functional openSUSE virtual machine set up.  
+As a final step, open the machine's settings in VirtualBox and change the networking configuration:
+- Network → Adapter 1 → Attached to: Bridged Network
 
 ## Take a snapshot of your virtual machine 
 It is a good idea to take a snapshot of your VM before proceeding with further configuration, and in general, periodically when you're done with bigger changes.  
@@ -98,25 +101,33 @@ To do this, open Energy Saving and for all power types:
 
 This is also a prerequisite for scripting management of the machines in later steps.
 
+## Open ports in your firewall
+
+Open YaST → Security and Users → Firewall → Zones → Public (this is the default zone).  
+From the list of services on the left, add to the allowed list on the right:
+
+- SSH (port 22)
+- DNS (port 53)
+- mDNS (port 5353)
+
+Press Accept to save your changes and close the settings.  
+If you want to use different ports for services, you can switch to the Ports tab and manually open ports as needed.  
+
 ## Set up an SSH server
 
-SSH will allow Terraform to control your virtual machine to automatically configure virtual infrastructure.  
+SSH will allow Terraform to control your virtual machine to reconfigure it as needed.  
 
 Before proceeding further, check whether you can ping your VM from your host system:
 - **in the VM**, note down its IP address by opening a terminal and running `$ ip address`
 - **on the host**, open a terminal, and run `$ ping <VM's IP address>`
 
 If you can not ping the VM, check that networking is configured as shown above, especially that the network is attached to the Bridge Adapter.  
-Once you can ping the VM:
+Once you can ping the VM, enable the SSH daemon and start it up:
 
-- Allow SSH through the firewall
-    - Open YaST → Security and Users → Firewall → Zones → Public (this is the default zone)
-    - In the list of services on the left, find SSH and add it to the allowed services list on the right
-    - Alternatively, you can switch to the Ports tab and manually open a TCP port if you want to use a different port than 22 for SSH
-    - Press Accept to save your changes and close the settings
-- Enable the SSH daemon and start it up
-    - `$ sudo systemctl enable sshd`
-    - `$ sudo systemctl start sshd`
+```
+$ sudo systemctl enable sshd
+$ sudo systemctl start sshd
+```
 
 ### Limit SSH access with a key
 
@@ -162,7 +173,7 @@ Also, a friendly reminder to take snapshots of your VM state.
 **//TODO:** Add a description of why this is necessary  
 
 **In the VM**, set the system's hostname:
-```
+```sh
 $ sudo sysctl kernel.hostname=server
 $ echo "server" | sudo tee /etc/hostname
 $ echo  ".tf.local" | sudo tee -a /etc/mdns.allow
@@ -182,6 +193,20 @@ Uncomment and set the following fields as below:
 ```
 host-name=server
 domain-name=tf.local 
+browse-domains=local, tf.local
+publish-workstation=yes
+publish-domain=yes
+```
+
+Edit the NSS configuration:
+```
+$ sudo vim /etc/nsswitch.conf
+```
+
+Uncomment and set the following fields as shown:
+```
+hosts: files mdns dns
+networks: files mdns dns
 ```
 
 Enable Avahi and restart it to reload the configuration
@@ -210,7 +235,7 @@ $ ping server.tf.local
 
 If the daemon status is correct as shown above but you cannot ping the machine, firstly check whether you can ping the machine by the IP. If that doesn't work, make sure the VM network is set to Bridged Adapter and the firewall isn't blocking you. If you can ping the VM by IP but not by the hostname, try [flushing the DNS](https://osxdaily.com/2020/08/27/how-flush-dns-cache-macos-catalina-macos-big-sur/) on the host. If you're having trouble connecting after waking the host from sleep, restarting the Avahi daemon may help.
 
-If everything works as expected, take a snapshot of your VM since it's now ready for Salt & Sumaform.  
+If everything works as expected, take a snapshot of your VM.  
 
 ## Make the VM a salt minion  
 
