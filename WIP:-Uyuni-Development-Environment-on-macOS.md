@@ -372,7 +372,7 @@ $ cd modules
 $ ln -sfn ../backend_modules/ssh backend
 ```
 
-Editing `main.tf` in an editor of your choice, fill out `cc_username` and `cc_password` in the base module.  
+Editing `main.tf` in an editor of your choice, fill in your SCC credentials in `cc_username` and `cc_password` in the base module.  
 
 Configure the `server` module as below:
 ```
