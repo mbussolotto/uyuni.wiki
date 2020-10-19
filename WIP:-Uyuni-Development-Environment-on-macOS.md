@@ -9,7 +9,7 @@ A fully native development environment on macOS is not possible as of this writi
 Remaining known showstoppers are:  
  - [libvirt #75: no functional network driver on macOS](https://gitlab.com/libvirt/libvirt/-/issues/75)
 
-As an alternative, nested virtualization is currently not supported:
+As a possible future alternative, nested virtualization is currently blocked by the following tickets:  
  - [VirtualBox #19245: nested virtualization greyed out](https://www.virtualbox.org/ticket/19245)
 
 The below setup has been tested on macOS Catalina (10.15).  
