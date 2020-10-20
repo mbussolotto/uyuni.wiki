@@ -199,6 +199,7 @@ domain-name=tf.local 
 browse-domains=local, tf.local
 publish-workstation=yes
 publish-domain=yes
+publish-hinfo=yes
 ```
 
 Edit the NSS configuration:
