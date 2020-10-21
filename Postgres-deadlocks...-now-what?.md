@@ -4,8 +4,6 @@ Trying to debug a deadlock issue? Make sure you positively know everything menti
 
 Not debugging deadlocks? It will probably happen to you at some point, so at least skim this article.
 
-[[images/bob_deadlock.jpg]]
-
 ## What is a deadlock?
 
 A **deadlock** is a situation in which a DBMS cannot execute all concurrent transactions running in a specific point in time. It must, and it will, automatically kill some of them in order to complete others.
