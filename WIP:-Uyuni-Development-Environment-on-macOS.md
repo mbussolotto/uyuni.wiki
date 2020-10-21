@@ -182,7 +182,7 @@ $ echo "server" | sudo tee /etc/hostname
 $ echo  ".tf.local" | sudo tee -a /etc/mdns.allow
 ```
 
-Avahi should already be installed on your system, but if it isn't, install it
+Install [Avahi](https://www.avahi.org/):
 ```
 $ zypper install avahi
 ```
@@ -216,7 +216,7 @@ networks: files mdns dns
 Enable Avahi and restart it to reload the configuration
 ```
 $ sudo systemctl enable avahi-daemon
-$ sudo systemctl restart avahi-daemon
+$ sudo systemctl start avahi-daemon
 ```
 
 Run a status check and confirm the host name is configured as expected (should be `server.tf.local`):
@@ -231,6 +231,8 @@ $ sudo systemctl status avahi-daemon
    CGroup: /system.slice/avahi-daemon.service
            └─5143 avahi-daemon: running [server.tf.local]
 ```
+
+**TODO:** Switch to bridged connection here?
 
 Confirm that everything works as expected by pinging the VM by its name **from the host**:
 ```
