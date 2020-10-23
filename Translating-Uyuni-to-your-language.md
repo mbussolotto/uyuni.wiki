@@ -15,6 +15,12 @@ A full translation of Uyuni comprises several "blocks":
 
 Each of those blocks, in turn, comprises several pieces.
 
+# Help
+
+The best place for translators to ask questions is the [uyuni-translation](https://lists.opensuse.org/uyuni-translation/) mailing list. Please note as of this writing, this mailing list only supports plain text e-mail (this will be solved soo).
+
+Next to that, Gitter, Uyuni Community Hours or any of the other official [contact methods](https://www.uyuni-project.org/pages/contact.html) are good.
+
 # Plan for translation
 
 It is important to note translating Uyuni is not an "all or nothing" effort: you may translate progressively.
