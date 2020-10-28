@@ -6,7 +6,7 @@ We work with [Pull Requests](https://docs.github.com/en/free-pro-team@latest/git
 
    If this is not your first contribution: Go to your local clone and make sure your master branch is synced against `upstream`.
 2. Create an new branch from master.
-3. Develop the feature or the bugfix on that branch: code *and* tests (where applicable).
+3. Develop the feature or the bugfix on that branch: code *and* tests *and* [changelogs](#changelogs) (last two where applicable).
 
    You can freely commit and push. Pushes will go to your forked repository at this stage.
 
@@ -38,5 +38,22 @@ To update such packages we use [OBS branches](https://openbuildservice.org/help/
 5. Commit your changes to your branched package (`osc ci -m "<message>")
 6. Create a SR (`osc sr` or do it from the web interface).
 
+# Changelogs
 
+The best person to write a changelog is the person who fixed the bug or implemented the feature.
 
+Every change (PR or direct change) should contain also changes to all the affected changelogs.
+
+## uyuni-project/uyuni
+
+1. Check what packages you changed. You can find the list of packages at `rel-eng/packages` that will tell you what paths each package uses.
+2. For each package, open its `.changes` file.
+3. Add your new entry on top. For example `- Fix taskomatic to avoid crashes when using Java 3000`. Do not add a header with the date, your name and your email.
+4. If the first line on the changes file is a separator (`-------------------------------------------------------------------`) make sure there's an empty line between the separator and your new entry.
+
+## Other repositories
+
+Check their contributing guides for details.
+
+just add one or more lines on top of the *.changes file without the date/email header.
+make the change of the changes file an extra commit. This will make it easier to cherry-pick or merge in other branches.
