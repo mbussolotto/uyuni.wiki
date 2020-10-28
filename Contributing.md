@@ -1,5 +1,3 @@
-If you want to make a contribution to Uyuni heres a quick guide with the steps that are needed.
-
 # Git
 
 We work with [Pull Requests](https://docs.github.com/en/free-pro-team@latest/github/collaborating-with-issues-and-pull-requests/about-pull-requests), so you need to be familiar with them and with the concept of [forking](https://docs.github.com/en/free-pro-team@latest/github/getting-started-with-github/fork-a-repo).
@@ -13,6 +11,8 @@ We work with [Pull Requests](https://docs.github.com/en/free-pro-team@latest/git
    You can freely commit and push. Pushes will go to your forked repository at this stage.
 
    Amend commits or squash them together when it makes sense.
+
+   **IMPORTANT:** In most cases, specially if you plan to submit to the [uyuni-project/uyuni](https://github.com/uyuni-project/uyuni), you will need to [add a changelog](#changelogs) to be used at the RPM/Deb packages.
 4. Create a Pull Request. For the [uyuni-project/uyuni](https://github.com/uyuni-project/uyuni) repository you will need to fill a template explaining the changes.
 
    Use the checkboxes and pay attention to the data requested (for example screenshots if it makes sense)
@@ -23,6 +23,20 @@ We work with [Pull Requests](https://docs.github.com/en/free-pro-team@latest/git
  
    **NOTE:** We plan to add automation to assign reviewers automatically.
 
-# OBS
+# Open Build Service (OBS)
 
-We work with OBS branches
+There are some packages that we do not maintain at git repositories, but directly at OBS.
+
+Some examples are the [patterns](https://build.opensuse.org/package/show/systemsmanagement:Uyuni:Master/patterns-uyuni) or the [product definitions](https://build.opensuse.org/package/show/systemsmanagement:Uyuni:Master/000product).
+
+To update such packages we use [OBS branches](https://openbuildservice.org/help/manuals/obs-user-guide/art.obs.bg.html#sec.obsbg.uc.branchprj).
+
+1. Branch the package
+2. Checkout the package to your computer.
+3. Change the package as needed (update sources, update patches, or update the SPEC, as applies)
+4. Use `osc vc` to add a new changelog entry. It has to be something useful for users.
+5. Commit your changes to your branched package (`osc ci -m "<message>")
+6. Create a SR (`osc sr` or do it from the web interface).
+
+
+
