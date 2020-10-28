@@ -1,4 +1,6 @@
-# Git
+# Code and documentation
+
+## Git
 
 We work with [Pull Requests](https://docs.github.com/en/free-pro-team@latest/github/collaborating-with-issues-and-pull-requests/about-pull-requests), so you need to be familiar with them and with the concept of [forking](https://docs.github.com/en/free-pro-team@latest/github/getting-started-with-github/fork-a-repo).
 
@@ -6,7 +8,7 @@ We work with [Pull Requests](https://docs.github.com/en/free-pro-team@latest/git
 
    If this is not your first contribution: Go to your local clone and make sure your master branch is synced against `upstream`.
 2. Create an new branch from master.
-3. Develop the feature or the bugfix on that branch: **code, tests and [changelogs](#changelogs)** (last two where applicable).
+3. Develop the feature or the bugfix on that branch: **code, tests and [changelogs](#git-changelogs)** (last two where applicable).
 
    You can freely commit and push. Pushes will go to your forked repository at this stage.
 
@@ -23,7 +25,7 @@ We work with [Pull Requests](https://docs.github.com/en/free-pro-team@latest/git
  
    **NOTE:** We plan to add automation to assign reviewers automatically.
 
-# Open Build Service (OBS)
+## Open Build Service (OBS)
 
 There are some packages that we do not maintain at git repositories, but directly at OBS.
 
@@ -38,13 +40,13 @@ To update such packages we use [OBS branches](https://openbuildservice.org/help/
 5. Commit your changes to your branched package (`osc ci -m "<message>")
 6. Create a SR (`osc sr` or do it from the web interface).
 
-# Changelogs
+## Git changelogs
 
 The best person to write a changelog is the person who fixed the bug or implemented the feature.
 
 Every change (PR or direct change) should contain also changes to all the affected changelogs, with some depending on the repository.
 
-## uyuni-project/uyuni
+### uyuni-project/uyuni
 
 Exceptions:
 
@@ -59,9 +61,19 @@ Procedure:
 4. If the first line on the changes file is a separator (`-------------------------------------------------------------------`) make sure there's an empty line between the separator and your new entry.
 5. Make sure you commit the changes to the changelogs.
 
-## Other repositories
+### Other repositories
 
 Check their contributing guides for details.
 
 just add one or more lines on top of the *.changes file without the date/email header.
 make the change of the changes file an extra commit. This will make it easier to cherry-pick or merge in other branches.
+
+# Help others
+
+You can help other people on the mailing lists, Gitter or by testing and reporting bugs.
+
+Check the [Contact Page](https://www.uyuni-project.org/pages/contact.html) for the details
+
+# Translations
+
+Check the [Translations section](https://github.com/uyuni-project/uyuni/wiki#translation)
