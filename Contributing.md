@@ -42,16 +42,16 @@ To update such packages we use [OBS branches](https://openbuildservice.org/help/
 
 ## Git changelogs
 
-The best person to write a changelog is the person who fixed the bug or implemented the feature.
+The best person to write a changelog is always the person who fixed the bug or implemented the feature.
 
-Every change (PR or direct change) should contain also changes to all the affected changelogs, with some depending on the repository.
+Every change must contain also changelog entries, with some exceptions depending on the repository.
 
-### uyuni-project/uyuni
+### uyuni-project/uyuni repository
 
 Exceptions:
 
-- You are fixing a test
-- You are changing something that doesn't affect a package
+- You are fixing a test.
+- You are changing something that doesn't affect a package.
 
 Procedure:
 
