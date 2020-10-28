@@ -6,7 +6,7 @@ We work with [Pull Requests](https://docs.github.com/en/free-pro-team@latest/git
 
    If this is not your first contribution: Go to your local clone and make sure your master branch is synced against `upstream`.
 2. Create an new branch from master.
-3. Develop the feature or the bugfix on that branch: code *and* tests *and* [changelogs](#changelogs) (last two where applicable).
+3. Develop the feature or the bugfix on that branch: **code, tests and [changelogs](#changelogs)** (last two where applicable).
 
    You can freely commit and push. Pushes will go to your forked repository at this stage.
 
