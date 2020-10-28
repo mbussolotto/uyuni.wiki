@@ -76,4 +76,4 @@ Check the [Contact Page](https://www.uyuni-project.org/pages/contact.html) for t
 
 # Translations
 
-Check the [Translations section](https://github.com/uyuni-project/uyuni/wiki#translation)
+Check the [[Translations|Translating-Uyuni-to-your-language]] section.
