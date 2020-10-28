@@ -13,9 +13,9 @@ We work with [Pull Requests](https://docs.github.com/en/free-pro-team@latest/git
    Amend commits or squash them together when it makes sense.
 
    **IMPORTANT:** In most cases, specially if you plan to submit to the [uyuni-project/uyuni](https://github.com/uyuni-project/uyuni), you will need to [add a changelog](#changelogs) to be used at the RPM/Deb packages.
-4. Create a Pull Request. For the [uyuni-project/uyuni](https://github.com/uyuni-project/uyuni) repository you will need to fill a template explaining the changes.
+4. [Create a Pull Request](https://docs.github.com/en/free-pro-team@latest/github/collaborating-with-issues-and-pull-requests/creating-a-pull-request-from-a-fork). 
 
-   Use the checkboxes and pay attention to the data requested (for example screenshots if it makes sense)
+   For the [uyuni-project/uyuni](https://github.com/uyuni-project/uyuni) repository you will need to fill a template explaining the changes.    Use the checkboxes and pay attention to the data requested (for example screenshots if it makes sense)
 5. If you are developing a new feature (or changing an existing one) that is covered by the [documentation](https://github.com/uyuni-project/uyuni-docs), you need to prepare Pull Request for this.
 
    Reference the Pull Requests for the documentation at the Pull Request for the code.
