@@ -42,14 +42,22 @@ To update such packages we use [OBS branches](https://openbuildservice.org/help/
 
 The best person to write a changelog is the person who fixed the bug or implemented the feature.
 
-Every change (PR or direct change) should contain also changes to all the affected changelogs.
+Every change (PR or direct change) should contain also changes to all the affected changelogs, with some depending on the repository.
 
 ## uyuni-project/uyuni
 
-1. Check what packages you changed. You can find the list of packages at `rel-eng/packages` that will tell you what paths each package uses.
+Exceptions:
+
+- You are fixing a test
+- You are changing something that doesn't affect a package
+
+Procedure:
+
+1. Check what packages your PR is changing. The easiest way is checking the folder `rel-eng/packages`. Each file there represent a package and contains the path used to build the package. Inside that path you will find a `<packagename>.changes` file.
 2. For each package, open its `.changes` file.
 3. Add your new entry on top. For example `- Fix taskomatic to avoid crashes when using Java 3000`. Do not add a header with the date, your name and your email.
 4. If the first line on the changes file is a separator (`-------------------------------------------------------------------`) make sure there's an empty line between the separator and your new entry.
+5. Make sure you commit the changes to the changelogs.
 
 ## Other repositories
 
