@@ -14,7 +14,7 @@ We work with [Pull Requests](https://docs.github.com/en/free-pro-team@latest/git
 
    Amend commits or squash them together when it makes sense.
 
-   **IMPORTANT:** In most cases, specially if you plan to submit to the [uyuni-project/uyuni](https://github.com/uyuni-project/uyuni), you will need to [add a changelog](#changelogs) to be used for the RPM/Deb packages.
+   **IMPORTANT:** In most cases, specially if you plan to submit to the [uyuni-project/uyuni](https://github.com/uyuni-project/uyuni), you  need to [add a changelog](#changelogs) to be used for the RPM/Deb packages.
 4. [Create a Pull Request](https://docs.github.com/en/free-pro-team@latest/github/collaborating-with-issues-and-pull-requests/creating-a-pull-request-from-a-fork). The base branch will always be `master`.
 
    For the [uyuni-project/uyuni](https://github.com/uyuni-project/uyuni) repository you will need to fill a template explaining the changes.    Use the checkboxes and pay attention to the data requested (for example screenshots if it makes sense)
@@ -44,7 +44,7 @@ To update such packages we use [OBS branches](https://openbuildservice.org/help/
 
 The best person to write a changelog is the person who fixed the bug or implemented the feature.
 
-Every change should contain changelog entries, with some exceptions depending on the repository.
+Every change must contain changelog entries, with some exceptions depending on the repository.
 
 ### uyuni-project/uyuni repository
 
