@@ -61,8 +61,6 @@ From the setup side, Xcode command line tools and [Homebrew](https://brew.sh/) a
         - Click the blue disk icon to choose a disk file, insert the openSUSE image
     - Network → Adapter 1 → Attached to: NAT
         - We use NAT to allow the OS installer to connect to repositories etc. After the OS installation is complete, we'll switch to Bridged Adapter.
-- Enable nested virtualization
-    - Open a Terminal and run `$ VBoxManage modifyvm server --nested-hw-virt on`
 - Start the VM
 
 **Handy tips**
@@ -90,6 +88,8 @@ You can do this in the VirtualBox VM list via the three dash menu next to the VM
 
 # Configuring the virtual machine
 
+Once your installation is successful, you'll be prompted with a login prompt, you can log in with the username and password you set during the installation.
+
 **Optional:** if you want to use copy-paste between the host and the VM:  
 - Choose Devices → Insert Guest Additions CD Image from the host menubar
 - In your VM, run `sudo /run/media/<your username>/VBox_GAs_<version number>/VBoxLinuxAdditions.run`. The version number may have been updated since this writeup, so use tab completion.  
@@ -98,31 +98,38 @@ You can do this in the VirtualBox VM list via the three dash menu next to the VM
 
 ## Open ports in your firewall
 
-Open YaST → Security and Users → Firewall → Zones → Public (this is the default zone).  
+Open YaST
+
+```
+$ sudo yast
+```
+
+Go to Security and Users → Firewall → Zones → Public (this is the default zone). You can use arrow keys, enter and tab to navigate between sections and menus in addition to F-key shortcuts outlined at the bottom of the layout.  
 From the list of services on the left, add to the allowed list on the right:
 
 - SSH (port 22)
 - DNS (port 53)
 - mDNS (port 5353)
 
-Press Accept to save your changes and close the settings.  
+Choose Accept to save your changes and quit YaST.  
 If you want to use different ports for services, you can switch to the Ports tab and manually open ports as needed.  
 
 ## Set up an SSH server
 
 SSH will allow Terraform to control your virtual machine to reconfigure it as needed.  
+Your installation should come with an SSH server already installed and running. To confirm this, run
+
+```
+$ systemctl status sshd
+```
+
+The status check should return that the SSH daemon is active. If it's inactive or no such daemon is found, see [this guide](https://en.opensuse.org/SDB:OpenSSH_basics).  
 
 Before proceeding further, check whether you can ping your VM from your host system:
 - **in the VM**, note down its IP address by opening a terminal and running `$ ip address`
 - **on the host**, open a terminal, and run `$ ping <VM's IP address>`
 
-If you can not ping the VM, check that networking is configured as shown above, especially that the network is attached to the Bridge Adapter.  
-Once you can ping the VM, enable the SSH daemon and start it up:
-
-```
-$ sudo systemctl enable sshd
-$ sudo systemctl start sshd
-```
+If you can not ping the VM, check that networking is configured as shown above, especially that the network is attached to the Bridged Adapter.  
 
 ### Limit SSH access with a key
 
@@ -138,11 +145,10 @@ This will allow us to turn off other auth modes and only enable access based on 
 - If you don't have a personal SSH key, follow [this guide](https://docs.github.com/en/free-pro-team@latest/github/authenticating-to-github/generating-a-new-ssh-key-and-adding-it-to-the-ssh-agent) to create one **on the host**.  
 - **From the host**, copy your SSH key to the root user of the VM: `$ ssh-copy-id root@<VM's IP address>`
 - To confirm everything works as expected, SSH into the machine again **from the host**, this time you shouldn't be prompted for a password: `$ ssh root@<VM IP address>`
-- If successful, exit the SSH session: `$ exit`
 
 **In the VM**, edit the SSH daemon config with your editor of choice, for example
 ```
-$ sudo vim /etc/ssh/sshd_config
+$ vim /etc/ssh/sshd_config
 ```
 
 Find, uncomment, and set the following configuration options as below:
@@ -157,7 +163,21 @@ This will allow us to log in as root with our key while disallowing logging in w
 
 Save the file and restart the daemon:
 ```
-$ sudo systemctl restart sshd
+$ systemctl restart sshd
+```
+
+Additionally, **in the VM**, confirm you're logged in as root, then generate an SSH key for the machine. Default location and any password of your choice suffice.
+
+```
+$ whoami
+root
+$ ssh-keygen
+```
+
+Once done, append the public key to the authorized keys list. This will come handy later when you have a number of cloned machines and they need to connect to one another.  
+
+```
+$ cat ~/.ssh/id_rsa.pub >> ~/.ssh/authorized_keys
 ```
 
 For sanity, this is a good moment to check you can still SSH into your VM from the host machine as before.  
