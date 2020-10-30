@@ -115,7 +115,7 @@ If you want to use different ports for services, you can switch to the Ports tab
 
 ## Give the VM a fully qualified domain name (FQDN)
 
-**//TODO:** Add a description of why this is necessary  
+> **//TODO:** Add a description of why this is necessary  
 
 **In the VM**, set the system's hostname:
 ```sh
@@ -195,7 +195,7 @@ $ systemctl status sshd
 The status check should return that the SSH daemon is active. If it's inactive or no such daemon is found, see [this guide](https://en.opensuse.org/SDB:OpenSSH_basics).  
 
 Before proceeding further, check whether you can ping your VM from your host system:
-- **in the VM**, note down its IP address by opening a terminal and running `$ ip address`
+- **in the VM**, note down its IP address: `$ ip address`
   - The VM will have a number of adapters, note down the IP that's in your local network, usually starting with 192.168.x.x.
 - **on the host**, open a terminal, and run `$ ping <VM's IP address>`
 
@@ -276,10 +276,18 @@ In the corresponding modal, choose Expert Mode.
 - keep hardware UUIDs: No
 
 Since this is a cloned machine, it's crucial that it has unique ids after the fact.  
-Before starting the machine, update the machine hardware as needed. See [hardware requirements](#hardware-requirements).
+Before starting the machine, update the machine hardware as needed. See [hardware requirements](#hardware-requirements).  
+
+> **//TODO:** There is a bug here. Generating new MAC addresses for the machine is required for it to be unique on the network, however, the freshly cloned machine can't find the interfaces. To repro, boot the clone and run `ip address`, both interfaces will be DOWN.  
+> Simply running `ifup <name>` fails with:
+>  ```
+>  wicked: skipping <name> interface: no configuration provided
+>  wicked: ifup: no matching interfaces
+>  ```
+> I don't know how to fix this problem and any help would be greatly appreciated.  
 
 In order to distinguish the machine from the original source, it needs a new hostname. For clarity, it's recommended to use the same name as the machine name.  
-Start the machine, and open a terminal session on it. For example, to rename the machine as a client:  
+For example, to rename the machine as a client:  
 
 ```
 $ HOSTNAME=client
