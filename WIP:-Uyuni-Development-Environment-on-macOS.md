@@ -60,7 +60,8 @@ From the setup side, Xcode command line tools and [Homebrew](https://brew.sh/) a
         - Select Optical drive: IDE Secondary Master
         - Click the blue disk icon to choose a disk file, insert the openSUSE image
     - Network → Adapter 1 → Attached to: NAT
-        - We use NAT to allow the OS installer to connect to repositories etc. After the OS installation is complete, we'll switch to Bridged Adapter.
+        - ~~We use NAT to allow the OS installer to connect to repositories etc. After the OS installation is complete, we'll switch to Bridged Adapter.~~
+    - Network → Adapter 2 → Attached to: Bridged Adapter
 - Start the VM
 
 **Handy tips**
@@ -79,7 +80,7 @@ If you have correctly inserted the disk image, you'll be greeted with the openSU
 
 If everything's correct, you'll now have a functional openSUSE virtual machine set up.  
 As a final step, open the machine's settings in VirtualBox:
-- Network → Adapter 1 → Attached to: Bridged Network
+- ~~Network → Adapter 1 → Attached to: Bridged Network~~
 - Storage → Controller: IDE → Remove the openSUSE image from the drive
 
 ## Take a snapshot of your virtual machine 
@@ -88,7 +89,7 @@ You can do this in the VirtualBox VM list via the three dash menu next to the VM
 
 # Configuring the virtual machine
 
-Once your installation is successful, you'll be prompted with a login prompt, you can log in with the username and password you set during the installation.
+Once your installation is successful, you'll be greeted by a login prompt, you can log in with the username and password you set during the installation.
 
 **Optional:** if you want to use copy-paste between the host and the VM:  
 - Choose Devices → Insert Guest Additions CD Image from the host menubar
@@ -113,75 +114,6 @@ From the list of services on the left, add to the allowed list on the right:
 
 Choose Accept to save your changes and quit YaST.  
 If you want to use different ports for services, you can switch to the Ports tab and manually open ports as needed.  
-
-## Set up an SSH server
-
-SSH will allow Terraform to control your virtual machine to reconfigure it as needed.  
-Your installation should come with an SSH server already installed and running. To confirm this, run
-
-```
-$ systemctl status sshd
-```
-
-The status check should return that the SSH daemon is active. If it's inactive or no such daemon is found, see [this guide](https://en.opensuse.org/SDB:OpenSSH_basics).  
-
-Before proceeding further, check whether you can ping your VM from your host system:
-- **in the VM**, note down its IP address by opening a terminal and running `$ ip address`
-- **on the host**, open a terminal, and run `$ ping <VM's IP address>`
-
-If you can not ping the VM, check that networking is configured as shown above, especially that the network is attached to the Bridged Adapter.  
-
-### Limit SSH access with a key
-
-This will allow us to turn off other auth modes and only enable access based on this key.
-
-- **On the host**, confirm that you can SSH into the VM with the root user (not your regular user): `$ ssh root@<VM IP address>`  
-    - If the above doesn't work, make sure networking is set up correctly and port 22 is open, for example via [nmap](https://superuser.com/q/863954/162197):
-        ```
-        $ brew install nmap
-        $ nmap -p 22 <VM's IP address>
-        ```
-- If successful, be sure to exit the SSH session: `$ exit`
-- If you don't have a personal SSH key, follow [this guide](https://docs.github.com/en/free-pro-team@latest/github/authenticating-to-github/generating-a-new-ssh-key-and-adding-it-to-the-ssh-agent) to create one **on the host**.  
-- **From the host**, copy your SSH key to the root user of the VM: `$ ssh-copy-id root@<VM's IP address>`
-- To confirm everything works as expected, SSH into the machine again **from the host**, this time you shouldn't be prompted for a password: `$ ssh root@<VM IP address>`
-
-**In the VM**, edit the SSH daemon config with your editor of choice, for example
-```
-$ vim /etc/ssh/sshd_config
-```
-
-Find, uncomment, and set the following configuration options as below:
-```
-PermitRootLogin yes
-ChallengeResponseAuthentication no
-PasswordAuthentication no
-UsePAM no
-```
-
-This will allow us to log in as root with our key while disallowing logging in with a password.
-
-Save the file and restart the daemon:
-```
-$ systemctl restart sshd
-```
-
-Additionally, **in the VM**, confirm you're logged in as root, then generate an SSH key for the machine. Default location and any password of your choice suffice.
-
-```
-$ whoami
-root
-$ ssh-keygen
-```
-
-Once done, append the public key to the authorized keys list. This will come handy later when you have a number of cloned machines and they need to connect to one another.  
-
-```
-$ cat ~/.ssh/id_rsa.pub >> ~/.ssh/authorized_keys
-```
-
-For sanity, this is a good moment to check you can still SSH into your VM from the host machine as before.  
-Also, a friendly reminder to take snapshots of your VM state.
 
 ## Give the VM a fully qualified domain name (FQDN)
 
@@ -209,9 +141,9 @@ Uncomment and set the following fields as below:
 host-name=server
 domain-name=tf.local 
 browse-domains=local, tf.local
+publish-hinfo=yes
 publish-workstation=yes
 publish-domain=yes
-publish-hinfo=yes
 ```
 
 Edit the NSS configuration:
@@ -233,7 +165,7 @@ $ sudo systemctl start avahi-daemon
 
 Run a status check and confirm the host name is configured as expected (should be `server.tf.local`):
 ```
-$ sudo systemctl status avahi-daemon
+$ systemctl status avahi-daemon
 ● avahi-daemon.service - Avahi mDNS/DNS-SD Stack
    Loaded: loaded (/usr/lib/systemd/system/avahi-daemon.service; enabled; vendor preset: enabled)
    Active: active (running) since Wed 2020-10-07 14:43:03 CEST; 1 day 8h ago
@@ -244,8 +176,6 @@ $ sudo systemctl status avahi-daemon
            └─5143 avahi-daemon: running [server.tf.local]
 ```
 
-**TODO:** Switch to bridged connection here?
-
 Confirm that everything works as expected by pinging the VM by its name **from the host**:
 ```
 $ ping server.tf.local
@@ -254,6 +184,76 @@ $ ping server.tf.local
 If the daemon status is correct as shown above but you cannot ping the machine, firstly check whether you can ping the machine by the IP. If that doesn't work, make sure the VM network is set to Bridged Adapter and the firewall isn't blocking you. If you can ping the VM by IP but not by the hostname, try [flushing the DNS](https://osxdaily.com/2020/08/27/how-flush-dns-cache-macos-catalina-macos-big-sur/) on the host. If you're having trouble connecting after waking the host from sleep, restarting the Avahi daemon may help.
 
 If everything works as expected, take a snapshot of your VM.  
+
+## Configure an SSH server
+
+SSH will allow Terraform to control your virtual machine to reconfigure it as needed.  
+Your installation should come with an SSH server already installed and running. To confirm this, run
+
+```
+$ systemctl status sshd
+```
+
+The status check should return that the SSH daemon is active. If it's inactive or no such daemon is found, see [this guide](https://en.opensuse.org/SDB:OpenSSH_basics).  
+
+Before proceeding further, check whether you can ping your VM from your host system:
+- **in the VM**, note down its IP address by opening a terminal and running `$ ip address`
+  - The VM will have a number of adapters, note down the IP that's in your local network, usually starting with 192.168.x.x.
+- **on the host**, open a terminal, and run `$ ping <VM's IP address>`
+
+If you can not ping the VM, check that networking is configured as shown above, especially that the network is attached to the Bridged Adapter.  
+
+### Limit SSH access with a key
+
+This will allow us to turn off other auth modes and only enable access based on this key.
+
+- **On the host**, confirm that you can SSH into the VM with the root user (not your regular user): `$ ssh root@<VM IP address>`  
+    - If the above doesn't work, make sure networking is set up correctly and port 22 is open, for example via [nmap](https://superuser.com/q/863954/162197):
+        ```
+        $ brew install nmap
+        $ nmap -p 22 <VM's IP address>
+        ```
+- If successful, be sure to exit the SSH session: `$ exit`
+- If you don't have a personal SSH key, follow [this guide](https://docs.github.com/en/free-pro-team@latest/github/authenticating-to-github/generating-a-new-ssh-key-and-adding-it-to-the-ssh-agent) to create one **on the host**.  
+- **From the host**, copy your SSH key to the root user of the VM: `$ ssh-copy-id root@<VM's IP address>`
+- To confirm everything works as expected, SSH into the machine again **from the host**, this time you shouldn't be prompted for a password: `$ ssh root@<VM IP address>`
+
+**In the VM**, edit the SSH daemon config with your editor of choice, for example
+```
+$ sudo vim /etc/ssh/sshd_config
+```
+
+Find, uncomment, and set the following configuration options as below:
+```
+PermitRootLogin yes
+ChallengeResponseAuthentication no
+PasswordAuthentication no
+UsePAM no
+```
+
+This will allow us to log in as root with our key while disallowing logging in with a password.
+
+Save the file and restart the daemon:
+```
+$ sudo systemctl restart sshd
+```
+
+Additionally, **in the VM**, confirm you're logged in as root, then generate an SSH key for the machine. Default location and any password of your choice suffice.
+
+```
+$ whoami
+root
+$ ssh-keygen
+```
+
+Once done, append the public key to the authorized keys list. This will come handy later when you have a number of cloned machines and they need to connect to one another.  
+
+```
+$ cat ~/.ssh/id_rsa.pub >> ~/.ssh/authorized_keys
+```
+
+For sanity, this is a good moment to check you can still SSH into your VM from the host machine as before.  
+Also, a friendly reminder to take snapshots of your VM state.
 
 ## Make the VM a salt minion  
 
@@ -281,7 +281,7 @@ Since this is a cloned machine, it's crucial that it has unique ids after the fa
 Before starting the machine, update the machine hardware as needed. See [hardware requirements](#hardware-requirements).
 
 In order to distinguish the machine from the original source, it needs a new hostname. For clarity, it's recommended to use the same name as the machine name.  
-Start the machine, and open a terminal session on it.  
+Start the machine, and open a terminal session on it. For example, to rename the machine as a client:  
 
 ```
 $ HOSTNAME=client
@@ -293,7 +293,7 @@ $ sudo systemctl restart avahi-daemon
 
 Confirm the hostname has been updated accordingly:
 ```
-$ sudo systemctl status avahi-daemon
+$ systemctl status avahi-daemon
 ```
 
 You should also be able to ping the new machine **from the host**:
