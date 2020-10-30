@@ -41,7 +41,9 @@
 
 ## OSMC 2019 | Open Source Monitoring Conference
 * [Automating the Configuration of Monitoring on large Infrastructures](https://youtu.be/4x6gg9IjNAc)
-openSUSE Asia 2019
+
+## openSUSE Asia 2019
 * [Getting started hacking Uyuni](http://bosdonnat.fr/slides/openSUSEAsiaSummit19/#/about)
+
 ## FOSDEM 2019
 * [Uyuni: A world-class open source frontend solution for managing your software-defined infrastructure with Salt](https://archive.fosdem.org/2019/schedule/event/uyuni_world_class_frontend/)
