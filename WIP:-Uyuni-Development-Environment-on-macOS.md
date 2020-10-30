@@ -60,7 +60,6 @@ From the setup side, Xcode command line tools and [Homebrew](https://brew.sh/) a
         - Select Optical drive: IDE Secondary Master
         - Click the blue disk icon to choose a disk file, insert the openSUSE image
     - Network → Adapter 1 → Attached to: NAT
-        - ~~We use NAT to allow the OS installer to connect to repositories etc. After the OS installation is complete, we'll switch to Bridged Adapter.~~
     - Network → Adapter 2 → Attached to: Bridged Adapter
 - Start the VM
 
@@ -79,8 +78,7 @@ If you have correctly inserted the disk image, you'll be greeted with the openSU
 - Once the installation finishes and the system reboots, choose Boot from Hard Disk
 
 If everything's correct, you'll now have a functional openSUSE virtual machine set up.  
-As a final step, open the machine's settings in VirtualBox:
-- ~~Network → Adapter 1 → Attached to: Bridged Network~~
+As a final step, open the machine's settings in VirtualBox:  
 - Storage → Controller: IDE → Remove the openSUSE image from the drive
 
 ## Take a snapshot of your virtual machine 
@@ -128,7 +126,7 @@ $ echo  ".tf.local" | sudo tee -a /etc/mdns.allow
 
 Install [Avahi](https://www.avahi.org/):
 ```
-$ zypper install avahi
+$ sudo zypper install avahi
 ```
 
 Edit the Avahi configuration
@@ -185,7 +183,7 @@ If the daemon status is correct as shown above but you cannot ping the machine, 
 
 If everything works as expected, take a snapshot of your VM.  
 
-## Configure an SSH server
+## Configure the SSH server
 
 SSH will allow Terraform to control your virtual machine to reconfigure it as needed.  
 Your installation should come with an SSH server already installed and running. To confirm this, run
