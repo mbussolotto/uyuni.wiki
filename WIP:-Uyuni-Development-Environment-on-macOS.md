@@ -285,6 +285,7 @@ Before starting the machine, update the machine hardware as needed. See [hardwar
 >  wicked: ifup: no matching interfaces
 >  ```
 > I don't know how to fix this problem and any help would be greatly appreciated.  
+> I tried inspecting Yast → System → Network Settings, but I'm not sure how to correctly configure things there.
 
 In order to distinguish the machine from the original source, it needs a new hostname. For clarity, it's recommended to use the same name as the machine name.  
 For example, to rename the machine as a client:  
