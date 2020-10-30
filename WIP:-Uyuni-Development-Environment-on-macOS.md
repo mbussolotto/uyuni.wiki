@@ -155,7 +155,7 @@ hosts: files mdns dns
 networks: files mdns dns
 ```
 
-Enable Avahi and restart it to reload the configuration
+Enable Avahi and start it up:
 ```
 $ sudo systemctl enable avahi-daemon
 $ sudo systemctl start avahi-daemon
