@@ -13,16 +13,16 @@ As a possible future alternative, nested virtualization is currently blocked by 
  - [VirtualBox #19245: nested virtualization greyed out](https://www.virtualbox.org/ticket/19245)
 
 The below setup has been tested on macOS Catalina (10.15).  
-The target audience is technical users who are broadly familiar with virtual machines, and are reasonably comfortable with a command line.  
+The target audience is technical users who are broadly familiar with virtual machines, and are comfortable with editing files on a command line.  
 
 # Hardware requirements
 
-Hardware requirements largely depend on how many machines you want to use in your development setup.  
+Hardware requirements largely depend on how many machines you want to use in your development setup. For a detailed overview, see [SUSE Manager Hardware Requirements](https://documentation.suse.com/external-tree/en-us/suma/4.1/suse-manager/installation/hardware-requirements.html).  
 The recommended minimal values are:  
 - for a server: at least 2 processor cores, 4GB memory
 - for a client and a minion: at least 1 processor core, 1GB memory
 
-The default configuration uses three machines: one server, one client and one minion, which adds up to 4 cores and 6GB of memory at the least.
+The default configuration uses three machines: one server, one client and one minion.
 
 # Tooling & system configuration
 
@@ -50,7 +50,7 @@ From the setup side, Xcode command line tools and [Homebrew](https://brew.sh/) a
     - memory: 4GB+
     - create a virtual hard disk now
         - VDI, dynamically allocated
-        - 100GB **//TODO:** What's a reasonable size here?
+        - 20GB+
 - Don't start the VM yet, open VM Settings
     - Audio → Disable Audio. **NB!** Leaving audio enabled **crashes** VirtualBox on macOS Catalina (10.15.6) since the driver has changed and VirtualBox hasn't been updated to reflect it.
     - System → Motherboard → Enable EFI
@@ -72,15 +72,17 @@ From the setup side, Xcode command line tools and [Homebrew](https://brew.sh/) a
 If you have correctly inserted the disk image, you'll be greeted with the openSUSE boot menu.
 - Choose Installation
 - Follow the Green Next Button, most default settings suffice, but notably:  
+    - For the system role, in the list of desktop environments, choose Server
     - Be sure you choose the correct keyboard layout depending on your keyboard
     - Be sure to note down and remember your user and password, you will need those later
-    - Any desktop environment is fine, you will not need it after the initial setup
 - Once you've confirmed the installation, grab a snack because the installation may take a while
+    - If you're having trouble connecting to repositories and are using a VPN, retry without the VPN  
 - Once the installation finishes and the system reboots, choose Boot from Hard Disk
 
 If everything's correct, you'll now have a functional openSUSE virtual machine set up.  
-As a final step, open the machine's settings in VirtualBox and change the networking configuration:
+As a final step, open the machine's settings in VirtualBox:
 - Network → Adapter 1 → Attached to: Bridged Network
+- Storage → Controller: IDE → Remove the openSUSE image from the drive
 
 ## Take a snapshot of your virtual machine 
 It is a good idea to take a snapshot of your VM before proceeding with further configuration, and in general, periodically when you're done with bigger changes.  
@@ -90,19 +92,9 @@ You can do this in the VirtualBox VM list via the three dash menu next to the VM
 
 **Optional:** if you want to use copy-paste between the host and the VM:  
 - Choose Devices → Insert Guest Additions CD Image from the host menubar
-- In your VM, open a terminal and run `sudo /run/media/<your username>/VBox_GAs_<version number>/VBoxLinuxAdditions.run`. The version number may have been updated since this writeup, so use tab completion.  
+- In your VM, run `sudo /run/media/<your username>/VBox_GAs_<version number>/VBoxLinuxAdditions.run`. The version number may have been updated since this writeup, so use tab completion.  
 - Restart the VM
 - Choose Devices → Shared Clipboard → Bidirectional from the host menubar
-
-## Configure energy saving
-Instead of the virtual machine handling power saving, we want the host system to manage them fully.  
-To do this, open Energy Saving and for all power types:  
-- turn off screen energy saving
-- turn off session suspending
-- turn on button events handling
-- when power button is pressed: Shut Down
-
-This is also a prerequisite for scripting management of the machines in later steps.
 
 ## Open ports in your firewall
 
