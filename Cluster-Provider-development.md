@@ -45,15 +45,14 @@ Example file structure for the `caasp` cluster provider:
 /usr/share/susemanager/cluster-providers/
 ├── metadata
 │   └── caasp
-│       ├── join_node.yml
-│       ├── metadata.yml
-│       ├── remove_node.yml
-│       └── upgrade_cluster.yml
+│       ├── metadata.yml         # <= cluster provider metadata
+│       ├── join_node.yml        # <= join_node formula form
+│       ├── remove_node.yml      # <= remove_node formula form
+│       └── upgrade_cluster.yml  # <= upgrade_cluster formula form
 └── states
-    └── caasp
-        ├── init_ssh_agent.sls
-        ├── kill_ssh_agent.sls
-        └── prepare_node.sls
+    └── caasp                    # <= specific states hooked before/after cluster operations
+        ├── init_ssh_agent.sls   
+        └── kill_ssh_agent.sls
 ```
 
 The metadata is a yaml file with the following format:
