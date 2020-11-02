@@ -194,28 +194,6 @@ $ systemctl status sshd
 
 The status check should return that the SSH daemon is active. If it's inactive or no such daemon is found, see [this guide](https://en.opensuse.org/SDB:OpenSSH_basics).  
 
-Before proceeding further, check whether you can ping your VM from your host system:
-- **in the VM**, note down its IP address: `$ ip address`
-  - The VM will have a number of adapters, note down the IP that's in your local network, usually starting with 192.168.x.x.
-- **on the host**, open a terminal, and run `$ ping <VM's IP address>`
-
-If you can not ping the VM, check that networking is configured as shown above, especially that the network is attached to the Bridged Adapter.  
-
-### Limit SSH access with a key
-
-This will allow us to turn off other auth modes and only enable access based on this key.
-
-- **On the host**, confirm that you can SSH into the VM with the root user (not your regular user): `$ ssh root@<VM IP address>`  
-    - If the above doesn't work, make sure networking is set up correctly and port 22 is open, for example via [nmap](https://superuser.com/q/863954/162197):
-        ```
-        $ brew install nmap
-        $ nmap -p 22 <VM's IP address>
-        ```
-- If successful, be sure to exit the SSH session: `$ exit`
-- If you don't have a personal SSH key, follow [this guide](https://docs.github.com/en/free-pro-team@latest/github/authenticating-to-github/generating-a-new-ssh-key-and-adding-it-to-the-ssh-agent) to create one **on the host**.  
-- **From the host**, copy your SSH key to the root user of the VM: `$ ssh-copy-id root@<VM's IP address>`
-- To confirm everything works as expected, SSH into the machine again **from the host**, this time you shouldn't be prompted for a password: `$ ssh root@<VM IP address>`
-
 **In the VM**, edit the SSH daemon config with your editor of choice, for example
 ```
 $ sudo vim /etc/ssh/sshd_config
@@ -224,54 +202,22 @@ $ sudo vim /etc/ssh/sshd_config
 Find, uncomment, and set the following configuration options as below:
 ```
 PermitRootLogin yes
-ChallengeResponseAuthentication no
-PasswordAuthentication no
-UsePAM yes
+PasswordAuthentication yes
 ```
 
-This will allow us to log in as root with our key while disallowing logging in with a password.  
+This will allow us to log in as root with the password configured earlier. After saving the file, restart the daemon:
 
-To use key based auth without manually entering the password, we can [use PAM](https://en.opensuse.org/SDB:OpenSSH_agent). **In the VM**, edit
-
-```
-$ sudo vim /etc/pam.d/sshd
-```
-
-Find and configure as below:
-```
- auth     sufficient     pam_ssh.so
- session  sufficient     pam_ssh.so
-```
-
-Additionally, **in the VM**, confirm you're logged in as root, then generate an SSH key for the machine. Default location and any password of your choice suffice.
-
-```
-$ whoami
-root
-$ ssh-keygen
-```
-
-Once done, append the public key to the authorized keys list. This will come handy later when you have a number of cloned machines and they need to connect to one another.  
-
-```
-$ cat ~/.ssh/id_rsa.pub >> ~/.ssh/authorized_keys
-```
-
-Also add the key to the ssh-agent:
-```
-$ whoami
-root
-$ eval `ssh-agent -s`
-$ ssh-add ~/.ssh/id_rsa
-```
-
-Once done, restart the daemon:
 ```
 $ sudo systemctl restart sshd
 ```
 
-For sanity, this is a good moment to check you can still SSH into your VM from the host machine as before.  
-Also, a friendly reminder to take snapshots of your VM state.
+To confirm everything works as exected, try SSHing into the machine **from the host**:
+
+```
+$ ssh root@server.tf.local
+```
+
+If everything works as expected, take a snapshot of your VM state.
 
 ## Make the VM a salt minion  
 
