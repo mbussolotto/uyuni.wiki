@@ -226,14 +226,21 @@ Find, uncomment, and set the following configuration options as below:
 PermitRootLogin yes
 ChallengeResponseAuthentication no
 PasswordAuthentication no
-UsePAM no
+UsePAM yes
 ```
 
-This will allow us to log in as root with our key while disallowing logging in with a password.
+This will allow us to log in as root with our key while disallowing logging in with a password.  
 
-Save the file and restart the daemon:
+To use key based auth without manually entering the password, we can [use PAM](https://en.opensuse.org/SDB:OpenSSH_agent). **In the VM**, edit
+
 ```
-$ sudo systemctl restart sshd
+$ sudo vim /etc/pam.d/sshd
+```
+
+Find and configure as below:
+```
+ auth     sufficient     pam_ssh.so
+ session  sufficient     pam_ssh.so
 ```
 
 Additionally, **in the VM**, confirm you're logged in as root, then generate an SSH key for the machine. Default location and any password of your choice suffice.
@@ -248,6 +255,19 @@ Once done, append the public key to the authorized keys list. This will come han
 
 ```
 $ cat ~/.ssh/id_rsa.pub >> ~/.ssh/authorized_keys
+```
+
+Also add the key to the ssh-agent:
+```
+$ whoami
+root
+$ eval `ssh-agent -s`
+$ ssh-add ~/.ssh/id_rsa
+```
+
+Once done, restart the daemon:
+```
+$ sudo systemctl restart sshd
 ```
 
 For sanity, this is a good moment to check you can still SSH into your VM from the host machine as before.  
@@ -278,14 +298,36 @@ In the corresponding modal, choose Expert Mode.
 Since this is a cloned machine, it's crucial that it has unique ids after the fact.  
 Before starting the machine, update the machine hardware as needed. See [hardware requirements](#hardware-requirements).  
 
-> **//TODO:** There is a bug here. Generating new MAC addresses for the machine is required for it to be unique on the network, however, the freshly cloned machine can't find the interfaces. To repro, boot the clone and run `ip address`, both interfaces will be DOWN.  
-> Simply running `ifup <name>` fails with:
->  ```
->  wicked: skipping <name> interface: no configuration provided
->  wicked: ifup: no matching interfaces
->  ```
-> I don't know how to fix this problem and any help would be greatly appreciated.  
-> I tried inspecting Yast → System → Network Settings, but I'm not sure how to correctly configure things there.
+## Network configuration
+
+Since the cloned machine has unique network interfaces, your network settings won't find the devices. This can be checked by running `ip link` and confirming the interfaces are marked as down.  
+
+To fix the issue, open YaST
+
+```
+$ sudo yast
+```
+
+Navigate to System → Network Settings. Under Overview, both ethernet controllers should have no IP address:
+
+```
+Name                                 │ IP Address     │ Device
+82540EM Gigavbit Ethernet Controller │ Not configured │ eth3
+82540EM Gigavbit Ethernet Controller │ Not configured │ eth2
+```
+
+For both controllers, highlight them in the list, then choose Edit.  
+Under General → Device Activation, choose At Boot Time.  
+Under Address, choose Dynamic Address.  
+To save your changes, choose Next, which will return you to the overview view.  
+
+After configuring both controllers, choose OK in the overview view to save your changes and exit. Quit YaST, and confirm the network interfaces are now up:  
+
+```
+$ ip link
+```
+
+## Update FQDN
 
 In order to distinguish the machine from the original source, it needs a new hostname. For clarity, it's recommended to use the same name as the machine name.  
 For example, to rename the machine as a client:  
