@@ -38,6 +38,7 @@ Welcome to the Uyuni wiki!
 * [[Proofs of Concept (PoC) repositories|PoC repositories]]
 * [[Devel environment for PXE booting|Devel-environment-for-PXE-booting]]
 * [[Performance and scalability questionnaire]]
+* [[Cluster Provider development|Cluster-Provider-development]]
 
 ## Enablement
 
