@@ -121,7 +121,7 @@ If you want to use different ports for services, you can switch to the Ports tab
 ```sh
 $ sudo sysctl kernel.hostname=server
 $ echo "server" | sudo tee /etc/hostname
-$ echo  ".tf.local" | sudo tee -a /etc/mdns.allow
+$ echo  ".local\n.tf.local" | sudo tee -a /etc/mdns.allow
 ```
 
 Install [Avahi](https://www.avahi.org/):
