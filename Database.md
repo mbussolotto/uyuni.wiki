@@ -299,3 +299,158 @@ On your host run: `unpigz <pg_dump.gz | nc -N server.tf.local 8123`
 (`unpigz` comes from the `pigz` package and decompresses gzipped files using multiple cores/threads. [More about pigz](https://zlib.net/pigz/))
 
 
+## HOWTO: Change the Database name
+
+1. stop services
+
+```spacewalk-service stop```
+
+2. access the database not from the one you want to rename
+
+```sudo -u postgres psql```
+
+3. list all databases available and check there is the one you want to rename
+
+```\list```
+
+4. rename the database
+
+```alter database FOO rename to BAR;```
+
+5. check that the database has been renamed
+
+```\list```
+
+6. logout from postgres
+
+```\q```
+
+7. change the database name in the rhn.conf file
+
+```vim /etc/rhn/rhn.conf```
+
+8. change the database name in pg_hba.conf
+
+```vim /var/lib/pgsql/data/pg_hba.conf```
+
+9. restart services
+
+```spacewalk-service start```
+
+
+## HOWTO Check VACUUM/ANALYZE status
+
+Postgres tables need to be periodically `VACUUM`ed (to reclaim space from `DELETE`d rows) and `ANALYZE`d (to update statistics that will be used by the query planner).
+
+Postgres >= 9 has a daemon called [autovacuum](http://www.postgresql.org/docs/9.1/static/routine-vacuuming.html#AUTOVACUUM) that automatically runs both in the background, when needed, enabled by default.
+
+Autovacuum has some tweakable settings:
+ * `naptime`: minimum time between a check and another;
+ * `max_workers`: number of concurrent instances;
+ * `threshold` and `scale_factor`: the deamon will run `VACUUM` only if the table changed row estimate is >= `threshold` + row count estimate * `scale_factor`;
+ * `analyze_threshold` and `analyze_scale_factor`: same, for `ANALYZE`.
+
+You can check those settings with the following commands (can be run with `spacewalk-sql -i`, defaults in comments):
+```sql
+SHOW autovacuum_naptime; -- 1min
+SHOW autovacuum_max_workers; -- 3
+SHOW autovacuum_analyze_threshold; -- 50
+SHOW autovacuum_analyze_scale_factor; -- 0.1
+```
+
+Those are typically reasonable but can be inadequate for very large tables depending on the access pattern (in that case, per table settings can be added).
+
+You can check the latest autovacuum date/time with the following query:
+
+```sql
+SELECT relname, last_analyze, last_autoanalyze FROM pg_stat_user_tables;
+```
+
+You can check the (in)accuracy of row count estimates with the following script:
+
+```sql
+CREATE FUNCTION count_rows(name) RETURNS INTEGER AS $$
+DECLARE
+  table_name ALIAS FOR $1;
+  result INTEGER;
+BEGIN
+    EXECUTE 'SELECT COUNT(*) FROM ' || table_name INTO result;
+    RETURN result;
+END;
+$$ LANGUAGE plpgsql;
+
+SELECT pg_stat_user_tables.relname,
+    count_rows(pg_stat_user_tables.relname) AS count,
+    reltuples AS estimated_count
+    FROM pg_stat_user_tables
+        JOIN pg_class ON
+            pg_stat_user_tables.relid = pg_class.oid
+    ORDER BY count DESC;
+```
+
+To go deeper, run the [postgres_autovacuum_stats.sh](attachments/postgres_autovacuum_stats.sh) script, which will return:
+ - the configured autovacuum threshold for each table
+ - whether that threshold was crossed (hence an autovacuum visit is expected soon)
+ - the timestamp of the last autovacuum visit
+ - the timestamp of the last (manual) vacuum
+ - the count of autovacuum visits
+ - the count of (manual) vacuum visits
+ - all of the above data for analyze/autoanalyze as well
+
+## HOWTO: Find all tables that can have dependent rows to be deleted
+
+Use the following script to find out all tables that have `FOREIGN KEY... ON DELETE NO ACTION` constraints on a table, run in `spacewalk-sql -i`:
+
+```sql
+    SELECT DISTINCT (to_table.relname)
+    FROM
+      pg_trigger
+        JOIN pg_class from_table
+          ON (pg_trigger.tgrelid = from_table.oid)
+        JOIN pg_class to_table
+          ON (pg_trigger.tgconstrrelid = to_table.oid)
+        JOIN pg_proc
+          ON (pg_trigger.tgfoid = pg_proc.oid)
+        JOIN pg_constraint
+          ON pg_trigger.tgconstraint = pg_constraint.oid
+    WHERE
+      pg_trigger.tgname ~ '^RI_' AND
+      pg_proc.proname like '%noaction_del%' AND 
+      from_table.relname = 'rhnserver';
+```
+
+Replace `'rhnserver'` with the table you are interested in.
+
+## HOWTO: Get a view on locks
+
+The [postgres_locks.sh](attachments/postgres_locks.sh) shell script will output:
+
+ - a table with a list of processes blocking one another like the following:
+
+```
+ blocked_pid | blocked_user | blocking_pid | blocking_user |               blocked_statement               | current_statement_in_blocking_process
+-------------+--------------+--------------+---------------+-----------------------------------------------+---------------------------------------
+        6049 | spacewalk    |         5997 | spacewalk     | update rhnchannelpackage set channel_id = 1 ; | delete from rhnchannelpackage;
+```
+
+ - the output of `ps` for all processes (you can look up by PIDs above)
+ - the output of `netstat` with process information (you can look up which sockets were used by the PIDs above, and from them the process originating the query, eg. Tomcat or Taskomatic). This works for TCP connections to the database
+ - the output of `ss` for Unix sockets
+
+
+## Guideline: Use a PL/SQL debugger
+
+Step-by-step debugging of PL/SQL stored procedures exists, but it needs a PostgreSQL plugin which is not packaged at the moment, and was last tested in 9.1, so there are no precise instructions at this time.
+
+At a high level:
+ - install the `postgresql-$VERSION-devel` package, gcc, make. Other libraries might be needed
+ - get the full Postgres sources, which are needed, from ftp://ftp.postgresql.org/pub/source
+ - compile Postgres itself
+ - clone git://git.postgresql.org/git/pldebugger.git in the `contrib/` directory
+ - compile pldebugger
+ - add `"shared_preload_libraries = '$libdir/plugin_debugger'` to `/var/lib/pgsql/data/postgresql.conf` in order to load the plugin
+ - restart Postgres
+ - run `CREATE EXTENSION pldbgapi;`
+
+At this point it is possible to connect a PostgreSQL client with debug support - for example [pgAdmin 4](https://www.pgadmin.org/docs/pgadmin4/development/debugger.html).
+
