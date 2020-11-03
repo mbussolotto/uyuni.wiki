@@ -287,7 +287,7 @@ Under General → Device Name, set `eth0`.
 Under General → Device Activation, choose At Boot Time.  
 To save your changes, choose Next, which will return you to the overview view.  
 
-After configuring, choose OK in the overview view to save your changes and exit. Quit YaST, and confirm the network interfaces are now up:  
+In the overview view choose OK to save your changes and exit. Quit YaST, and confirm the network interfaces are now up:  
 
 ```
 $ ip link
