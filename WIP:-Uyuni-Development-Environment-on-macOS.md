@@ -263,7 +263,7 @@ Before starting the machine, update the machine hardware as needed. See [hardwar
 
 ## Network configuration
 
-Since the cloned machine has unique network interfaces, your network settings won't find the devices. This can be checked by running `ip link` and confirming the interfaces are marked as down.  
+Since the cloned machine has unique network interfaces, your network settings won't find the devices. This can be checked by running `ip link` and confirming the interface is marked as down.  
 
 To fix the issue, open YaST
 
@@ -271,20 +271,23 @@ To fix the issue, open YaST
 $ sudo yast
 ```
 
-Navigate to System → Network Settings. Under Overview, both ethernet controllers should have no IP address:
+Navigate to System → Network Settings. Under Overview, the ethernet controller should have no IP address:
 
 ```
 Name                                 │ IP Address     │ Device
-82540EM Gigavbit Ethernet Controller │ Not configured │ eth3
-82540EM Gigavbit Ethernet Controller │ Not configured │ eth2
+82540EM Gigavbit Ethernet Controller │ Not configured │ eth1
+eth0                                 │ DHCP           │ eth0
 ```
 
-For both controllers, highlight them in the list, then choose Edit.  
-Under General → Device Activation, choose At Boot Time.  
+Highlight the unbound interface `eth0` in the list and choose Delete.
+
+Then highlight the ethernet controller in the list and choose Edit.  
 Under Address, choose Dynamic Address.  
+Under General → Device Name, set `eth0`.
+Under General → Device Activation, choose At Boot Time.  
 To save your changes, choose Next, which will return you to the overview view.  
 
-After configuring both controllers, choose OK in the overview view to save your changes and exit. Quit YaST, and confirm the network interfaces are now up:  
+After configuring, choose OK in the overview view to save your changes and exit. Quit YaST, and confirm the network interfaces are now up:  
 
 ```
 $ ip link
