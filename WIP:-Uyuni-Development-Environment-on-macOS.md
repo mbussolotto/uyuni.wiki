@@ -59,8 +59,7 @@ From the setup side, Xcode command line tools and [Homebrew](https://brew.sh/) a
     - Storage → Controller: IDE → Empty
         - Select Optical drive: IDE Secondary Master
         - Click the blue disk icon to choose a disk file, insert the openSUSE image
-    - Network → Adapter 1 → Attached to: NAT
-    - Network → Adapter 2 → Attached to: Bridged Adapter
+    - Network → Adapter 1 → Attached to: Bridged Adapter
 - Start the VM
 
 **Handy tips**
@@ -75,7 +74,6 @@ If you have correctly inserted the disk image, you'll be greeted with the openSU
     - Be sure to note down and remember your user and password, you will need those later
 - Once you've confirmed the installation, grab a snack because the installation may take a while
     - If you're having trouble connecting to repositories and are using a VPN, retry without the VPN  
-- Once the installation finishes and the system reboots, choose Boot from Hard Disk
 
 If everything's correct, you'll now have a functional openSUSE virtual machine set up.  
 As a final step, open the machine's settings in VirtualBox:  
@@ -121,7 +119,7 @@ If you want to use different ports for services, you can switch to the Ports tab
 ```sh
 $ sudo sysctl kernel.hostname=server
 $ echo "server" | sudo tee /etc/hostname
-$ echo  ".local\n.tf.local" | sudo tee -a /etc/mdns.allow
+$ echo -e ".local\n.tf.local" | sudo tee -a /etc/mdns.allow
 ```
 
 Install [Avahi](https://www.avahi.org/):
@@ -138,12 +136,11 @@ Uncomment and set the following fields as below:
 ```sh
 host-name=server
 domain-name=tf.local 
-browse-domains=local, tf.local
+browse-domains=local,tf.local
 
 use-ipv4=yes
 use-ipv6=no
-# These are intentionally empty, all local interfaces except loopback and point-to-point will be used
-allow-interfaces=
+allow-interfaces=eth0
 deny-interfaces=
 
 publish-hinfo=yes
@@ -162,7 +159,20 @@ hosts: files mdns dns
 networks: files mdns dns
 ```
 
-Enable Avahi and start it up:
+Open YaST
+
+```
+$ sudo yast
+```
+
+Navigate to System → Network Settings. Under Global Options, disable IPv6. Save the settings and exit YaST.  
+This change requires a system reboot:
+
+```
+$ sudo reboot
+```
+
+After the reboot, enable Avahi and start it up:
 ```
 $ sudo systemctl enable avahi-daemon
 $ sudo systemctl start avahi-daemon
