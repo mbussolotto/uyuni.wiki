@@ -25,15 +25,18 @@ Welcome to the Uyuni wiki!
 
   * [[Frontend Development Environment|Frontend-Development-Environment]]
 
+## Database
+* [[PostgreSQL tips and tricks|Database]] for developers
+* [[Database Schema & Migration|Database-Schema-and-Migration]]
+* [[Postgres deadlocks... now what?]]
+
 ## Codebase various
 
 * [[How to Merge properly at GitHub|How to Merge properly]]
 * [[Branch and merge best practices|Branch and merge best practices]]
 * [[Quickstart on the Codebase|Quickstart-to-Spacewalk-Codebase]]
 * [[Quickstart on the Java Codebase|Quickstart-to-Spacewalk-Java-Codebase]]
-* [[Database Schema & Migration|Database-Schema-and-Migration]]
 * [[Development Gotchas|Development Gotchas]] - all those things you wanted to know earlier!
-* [[Postgres deadlocks... now what?]]
 * [[Modularization Guidelines|Modularization]]
 * [[Proofs of Concept (PoC) repositories|PoC repositories]]
 * [[Devel environment for PXE booting|Devel-environment-for-PXE-booting]]
