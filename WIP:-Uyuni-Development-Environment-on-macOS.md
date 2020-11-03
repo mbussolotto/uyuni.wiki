@@ -135,10 +135,17 @@ $ sudo vim /etc/avahi/avahi-daemon.conf
 ```
 
 Uncomment and set the following fields as below:
-```
+```sh
 host-name=server
 domain-name=tf.local 
 browse-domains=local, tf.local
+
+use-ipv4=yes
+use-ipv6=no
+# These are intentionally empty, all local interfaces except loopback and point-to-point will be used
+allow-interfaces=
+deny-interfaces=
+
 publish-hinfo=yes
 publish-workstation=yes
 publish-domain=yes
