@@ -326,8 +326,7 @@ The default Sumaform setup uses three: one server, one client, one minion.
 
 If you've successfully trot through the previous steps, your virtual machines are ready for regular use and doesn't need to be run in windowed mode anymore.  
 
-VirtualBox comes with [handy command line tools](https://www.virtualbox.org/manual/ch08.html), but the docs are a fairly long read.  
-The following functions in your `.bashrc` or similar should cover most everyday needs. Note that the command to stop virtual machines relies on energy settings being correctly configured in previous steps.  
+VirtualBox comes with [handy command line tools](https://www.virtualbox.org/manual/ch08.html), but the docs are a fairly long read. The following functions in your `.bashrc` or similar should cover most everyday needs.  
 
 ```sh
 # List running VMs, will show VM name and GUID
@@ -335,7 +334,7 @@ vbox-running () {
   VBoxManage list runningvms
 }
 
-# Start VMs by name or GUID, for example `$ vm-start server`
+# Start a VM, takes a list of names or GUIDs, for example `$ vbox-start server`
 vbox-start () {
   for item in "$@"
   do
@@ -343,12 +342,29 @@ vbox-start () {
   done
 }
 
-# Save the current state of VMs and then stop by name or GUID, for example `$ vm-stop server`
-vbox-stop () {
+# Save the current state of a VM and then stop it, takes a list of names or GUIDs, for example `$ vbox-save-stop server`
+vbox-stop-save () {
+  for item in "$@"
+  do
+    VBoxManage controlvm $item savestate
+  done
+}
+
+# Send the ACPI power button signal to a VM, takes a list of names or GUIDs, for example `$ vbox-acpi-stop server`
+vbox-stop-acpi () {
   for item in "$@"
   do
     VBoxManage controlvm $item acpipowerbutton
   done
+}
+
+# Power off a VM without saving and cleaning up, takes a list of names or GUIDs, for example `$ vbox-hard-stop server`
+vbox-stop-hard () {
+  for item in "$@"
+  do
+    VBoxManage controlvm $item poweroff
+  done
+
 }
 ```
 
