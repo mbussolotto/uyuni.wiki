@@ -408,6 +408,8 @@ $ brew install -s terraform@0.12
 $ brew link terraform@0.12 --force
 ```
 
+## Configuring Sumaform
+
 In a location of your choice, clone Sumaform:
 ```
 $ git clone git@github.com:uyuni-project/sumaform.git
@@ -422,6 +424,7 @@ $ ln -sfn ../backend_modules/ssh backend
 ```
 
 Editing `main.tf` in an editor of your choice, fill in your SCC credentials in `cc_username` and `cc_password` in the base module.  
+If you only plan to use a fixed set of machines, you can fill in `images` in the base module to save space as well, for example `images = ["opensuse152o"]`
 
 Configure the `server` module as below:
 ```
@@ -432,16 +435,12 @@ module "server" {
   name = "server"
   image = "opensuse152o"
   product_version = "uyuni-master"
-  // see modules/suse_manager/variables.tf for possible values
-
-  // connect_to_additional_network = true
-  // if you want to use two networks
 
   provider_settings = {
     host = "server.tf.local"
     port = "22"
     user = "root"
-    password = ""
+    password = <YOUR_PASSWORD>
   }
 }
 ```
