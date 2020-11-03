@@ -437,6 +437,33 @@ The [postgres_locks.sh](attachments/postgres_locks.sh) shell script will output:
  - the output of `netstat` with process information (you can look up which sockets were used by the PIDs above, and from them the process originating the query, eg. Tomcat or Taskomatic). This works for TCP connections to the database
  - the output of `ss` for Unix sockets
 
+## HOWTO: diff databases data
+
+You might want to observe differences between two datbases sharing the same schema, for example before and after an operation. This is one way to get a list of any tables that changed.
+
+Collect a dump with full, individual `INSERT` lines from the first database:
+```sh
+mkdir /tmp/backup
+chown postgres:postgres /tmp/backup
+chmod 700 /tmp/backup
+su - postgres -c "pg_dump --data-only --inserts --rows-per-insert=1 --column-inserts `grep -oP "db_name ?= ?\K.*" /etc/rhn/rhn.conf` > /tmp/backup/before.sql"
+```
+
+Repeat the procedure with the second database:
+```sh
+mkdir /tmp/backup
+chown postgres:postgres /tmp/backup
+chmod 700 /tmp/backup
+su - postgres -c "pg_dump --data-only --inserts --rows-per-insert=1 --column-inserts `grep -oP "db_name ?= ?\K.*" /etc/rhn/rhn.conf` > /tmp/backup/after.sql"
+```
+
+Now collect `before.sql` and `after.sql`, they can be `diff`-ed as is or, in the steps below, used to capture only the list of changed tables:
+```sh
+sort before.sql >before_sorted.sql
+sort after.sql >after_sorted.sql
+diff before_sorted.sql after_sorted.sql > diff.sql
+cat diff.sql | grep -i "insert into" | awk '{print $4}' | sort -u > changed_table_list
+```
 
 ## Guideline: Use a PL/SQL debugger
 
