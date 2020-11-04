@@ -279,7 +279,7 @@ Name                                 │ IP Address     │ Device
 eth0                                 │ DHCP           │ eth0
 ```
 
-Highlight the interface with no controller `eth0` in the list and choose Delete.
+Highlight the `eth0` interface with no controller in the list and choose Delete.
 
 Then highlight the ethernet controller in the list and choose Edit.  
 Under Address, choose Dynamic Address.  
