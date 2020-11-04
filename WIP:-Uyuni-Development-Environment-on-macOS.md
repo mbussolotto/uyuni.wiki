@@ -41,6 +41,38 @@ From the setup side, Xcode command line tools and [Homebrew](https://brew.sh/) a
 - Download and install [the VirtualBox Extension Pack](https://www.virtualbox.org/wiki/Downloads)
 - Download and install [Homebrew](https://brew.sh/)
 
+## Java tooling
+
+Download and install [JDK 11](https://www.oracle.com/java/technologies/javase-jdk11-downloads.html).
+
+Install Ant, RPM and [`rpm2cpio`](https://formulae.brew.sh/formula/rpm2cpio):
+```
+$ brew install ant rpm rpm2cpio
+```
+
+In your `.bashrc` or equivalent, add or combine:  
+```
+export LDFLAGS="-L/usr/local/opt/libarchive/lib"
+export CPPFLAGS="-I/usr/local/opt/libarchive/include"
+export PKG_CONFIG_PATH="/usr/local/opt/libarchive/lib/pkgconfig"
+```
+
+In a location of your choice, clone [`obs-to-maven`](https://github.com/uyuni-project/obs-to-maven/):
+```
+$ git clone git@github.com:uyuni-project/obs-to-maven.git
+$ sudo chmod a+x obs-to-maven/obs-to-maven
+```
+
+In your `.bashrc` or equivalent, add it to `PATH`:  
+```
+export PATH="<path to parent directory>/obs-to-maven:$PATH"
+```
+
+Edit `obs-to-maven/obs-to-maven` and update the shebang to use Homebrew's Python and the related packages, note the addition of `local`:
+```
+#!/usr/local/bin/python3
+```
+
 # Creating a virtual machine
 - Download [the openSUSE Leap DVD image](https://software.opensuse.org/distributions/leap)
 - Open VirtualBox and create a new VM via New → Expert mode
