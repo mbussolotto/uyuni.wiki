@@ -502,3 +502,9 @@ For debugging purposes it may be handy to store the output [along with any error
 ```
 $ terraform apply |& tee /tmp/terraform_apply.log
 ```
+
+# Next steps
+
+After successfully terraforming, your system should now be ready for development.  
+Opening `server.tf.local` in your browser, you should see the product login page.  
+You can see [the Java development guide](https://github.com/uyuni-project/uyuni/wiki/Java-Development-Environment) for instructions on how to test and deploy changes.
