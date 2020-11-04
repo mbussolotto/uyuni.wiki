@@ -250,7 +250,7 @@ $ sudo zypper install salt-minion
 
 # Multiple virtual machines
 
-In case you want a setup with more than one machine on it, for example including a client and a minion, this is a good point to do so.  
+In case you want a setup with more than one machine, for example including a client and a minion, this is a good point to do so.  
 Before proceeding, be sure to take a snapshot of your virtual machine.  
 
 Shut down the virtual machine, then in VirtualBox, right click the virtual machine and choose Clone.  
