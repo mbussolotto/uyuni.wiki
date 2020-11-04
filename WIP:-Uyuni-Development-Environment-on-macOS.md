@@ -101,7 +101,9 @@ Open YaST
 $ sudo yast
 ```
 
-Go to Security and Users → Firewall → Zones → Public (this is the default zone). You can use arrow keys, enter and tab to navigate between sections and menus in addition to F-key shortcuts outlined at the bottom of the layout.  
+To navigate in YaST, use arrow keys and enter to navigate within a section, tab to navigate between sections and menus, space to choose checklist items, and F-key shortcuts outlined at the bottom of the layout.  
+
+Go to Security and Users → Firewall → Zones → Public (this is the default zone).  
 From the list of services on the left, add to the allowed list on the right:
 
 - SSH (port 22)
@@ -113,7 +115,7 @@ If you want to use different ports for services, you can switch to the Ports tab
 
 ## Give the VM a fully qualified domain name (FQDN)
 
-> **//TODO:** Add a description of why this is necessary  
+The server's FQDN is tied to the SSL certificate it uses to securely communicate with clients. Below we're going to configure the VM as `server.tf.local`, if you want to use a different setup, change the values accordingly.  
 
 **In the VM**, set the system's hostname:
 ```sh
@@ -211,30 +213,32 @@ $ systemctl status sshd
 
 The status check should return that the SSH daemon is active. If it's inactive or no such daemon is found, see [this guide](https://en.opensuse.org/SDB:OpenSSH_basics).  
 
-**In the VM**, edit the SSH daemon config with your editor of choice, for example
-```
-$ sudo vim /etc/ssh/sshd_config
-```
-
-Find, uncomment, and set the following configuration options as below:
-```
-PermitRootLogin yes
-PasswordAuthentication yes
-```
-
-This will allow us to log in as root with the password configured earlier. After saving the file, restart the daemon:
-
-```
-$ sudo systemctl restart sshd
-```
-
-To confirm everything works as exected, try SSHing into the machine **from the host**:
+The default server setup should already have all the correct configuration values set. To confirm this, try SSHing into the machine as root **from the host**:
 
 ```
 $ ssh root@server.tf.local
 ```
 
-If everything works as expected, take a snapshot of your VM state.
+If everything works as expected, take a snapshot of your VM state, and move to the next section.  
+
+If you can ping the machine but not SSH into it, edit the SSH daemon config **in the VM** with your editor of choice, for example
+
+```
+$ sudo vim /etc/ssh/sshd_config
+```
+
+Find, uncomment, and set the following configuration options as below:  
+
+```
+PermitRootLogin yes
+PasswordAuthentication yes
+```
+
+After saving the file, restart the daemon.
+
+```
+$ sudo systemctl restart sshd
+```
 
 ## Make the VM a salt minion  
 
