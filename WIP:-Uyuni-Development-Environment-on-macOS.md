@@ -13,7 +13,7 @@ As a possible future alternative, nested virtualization is currently blocked by 
  - [VirtualBox #19245: nested virtualization greyed out](https://www.virtualbox.org/ticket/19245)
 
 The below setup has been tested on macOS Catalina (10.15).  
-The target audience is technical users who are broadly familiar with virtual machines, and are comfortable with editing files on a command line.  
+ 
 
 # Hardware requirements
 
