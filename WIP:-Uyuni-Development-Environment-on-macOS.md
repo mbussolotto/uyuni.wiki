@@ -138,11 +138,12 @@ To navigate in YaST, use arrow keys and enter to navigate within a section, tab 
 Go to Security and Users → Firewall → Zones → Public (this is the default zone).  
 From the list of services on the left, add to the allowed list on the right:
 
-- SSH (port 22)
-- DNS (port 53)
-- mDNS (port 5353)
+- SSH (TCP port 22)
+- DNS (UDP port 53)
+- mDNS (UDP port 5353)
 
-Choose Accept to save your changes and quit YaST.  
+Choose Accept to save your changes and quit YaST.
+
 If you want to use different ports for services, you can switch to the Ports tab and manually open ports as needed.  
 
 ## Give the VM a fully qualified domain name (FQDN)
