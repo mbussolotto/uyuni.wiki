@@ -29,17 +29,20 @@ The default configuration uses three machines: one server, one client and one mi
 From the setup side, Xcode command line tools and [Homebrew](https://brew.sh/) are used for tooling dependencies, while [VirtualBox](https://www.virtualbox.org/) is used for virtualization. Alternative setups are also possible, but are not addressed in this guide.
 
 - Install Xcode command line tools
-    - Open a terminal and run `$ xcode-select --install`. If the service times out, you can also download the tools from [the Apple Developer portal](https://developer.apple.com/download/more/?name=for%20Xcode).
+    - Open Terminal and run `$ xcode-select --install`. If the service times out, you can also download the tools from [the Apple Developer portal](https://developer.apple.com/download/more/?name=for%20Xcode).
     - Once done, run `$ sudo xcodebuild -license` to accept the license agreement neither one of us read.
-- Install VirtualBox
-    - [Download VirtualBox](https://www.virtualbox.org/wiki/Downloads) and run the installer
+- Download and install [Homebrew](https://brew.sh/) and [Homebrew Cask](https://github.com/Homebrew/homebrew-cask)
+- Install VirtualBox, either:
+    - Manually: [Download VirtualBox](https://www.virtualbox.org/wiki/Downloads) and run the installer
         - Since Oracle hasn't signed the binaries with an Apple Developer account, you'll need to run the installer twice, first time to failure, then open System Preferences → Security & Privacy → General → Open Anyway, and then run the installer again
-    - Give VirtualBox escalated security permissions
-        - System Preferences → Security & Privacy → Accessibility → Add and enable VirtualBox
-        - System Preferences → Security & Privacy → Input Monitoring → Add and enable VirtualBox
-        - System Preferences → Security & Privacy → Full Disk Access → Add and enable VirtualBox
-- Download and install [the VirtualBox Extension Pack](https://www.virtualbox.org/wiki/Downloads)
-- Download and install [Homebrew](https://brew.sh/)
+    - via Homebrew Cask: https://formulae.brew.sh/cask/virtualbox
+
+After VirtualBox is installed:
+- Give VirtualBox escalated security permissions
+  - System Preferences → Security & Privacy → Accessibility → Add and enable VirtualBox
+  - System Preferences → Security & Privacy → Input Monitoring → Add and enable VirtualBox
+  - System Preferences → Security & Privacy → Full Disk Access → Add and enable VirtualBox
+- Download and install [the VirtualBox Extension Pack](https://www.virtualbox.org/wiki/Downloads), either manually or via [the Homebrew Cask formula](https://formulae.brew.sh/cask/virtualbox-extension-pack)
 
 ## Java tooling
 
@@ -57,7 +60,7 @@ export CPPFLAGS="-I/usr/local/opt/libarchive/include"
 export PKG_CONFIG_PATH="/usr/local/opt/libarchive/lib/pkgconfig"
 ```
 
-In a location of your choice, clone [`obs-to-maven`](https://github.com/uyuni-project/obs-to-maven/):
+In a location of your choice added to your $PATH (e.g. `~/bin`), clone [`obs-to-maven`](https://github.com/uyuni-project/obs-to-maven/):
 ```
 $ git clone git@github.com:uyuni-project/obs-to-maven.git
 $ sudo chmod a+x obs-to-maven/obs-to-maven
