@@ -18,8 +18,6 @@ OpenSUSE 15.0
 OpenSUSE 42.2
 > zypper ar -f https://download.opensuse.org/repositories/systemsmanagement:/Uyuni:/Utils/openSUSE_Leap_42.2/ tito
 
-And then install the `tito` package.
-
 OpenSUSE 42.3
 > zypper ar -f https://download.opensuse.org/repositories/systemsmanagement:/Uyuni:/Utils/openSUSE_Leap_42.3/ tito
 
@@ -34,4 +32,6 @@ SLE12 SP2
 
 SLE12 SP3
 > zypper ar -f https://download.opensuse.org/repositories/systemsmanagement:/Uyuni:/Utils/SLE_12_SP3/ tito
+
+And then install the `tito` package.
 
