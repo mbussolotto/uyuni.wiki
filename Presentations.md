@@ -21,6 +21,10 @@
 
 # Events
 
+## OpenFest 2020
+
+* [Uyuni: the solution to manage your Linux infrastructure](https://www.openfest.org/2020/en/full-schedule/#lecture-597) - [Slides](https://www.slideshare.net/UyuniProject/uyuni-the-solution-to-manage-your-linux-infrastructure-openfest-2020)
+
 ## openSUSE + LibreOffice Online Conference 2020
 * [Uyuni is now translatable](https://events.opensuse.org/conferences/oSLO/program/proposals/3160) - [Slides](https://www.slideshare.net/UyuniProject/uyuni-is-now-translatable)
 * [Uyuni, the solution to manage your Linux infrastructure](https://events.opensuse.org/conferences/oSLO/program/proposals/2966) - [Slides](https://www.slideshare.net/UyuniProject/uyuni-the-solution-to-manage-your-linux-infrastructure)
