@@ -48,16 +48,31 @@ After VirtualBox is installed:
 
 Download and install [JDK 11](https://www.oracle.com/java/technologies/javase-jdk11-downloads.html).
 
-Install Ant, RPM and [`rpm2cpio`](https://formulae.brew.sh/formula/rpm2cpio):
+Install Python, Ant, RPM and [`rpm2cpio`](https://formulae.brew.sh/formula/rpm2cpio):
 ```
-$ brew install ant rpm rpm2cpio
+$ brew install python ant rpm rpm2cpio
 ```
 
 In your `.bashrc` or equivalent, add or combine:  
 ```
+export PATH="/usr/local/bin:$PATH"
 export LDFLAGS="-L/usr/local/opt/libarchive/lib"
 export CPPFLAGS="-I/usr/local/opt/libarchive/include"
 export PKG_CONFIG_PATH="/usr/local/opt/libarchive/lib/pkgconfig"
+```
+
+Source your rc or relaunch your terminal session to ensure the environment is correct.  
+Confirm you're using the Brew version of pip3, the command should be found in `/usr/local/bin`, not `/usr/bin`. If the latter is found instead, `PATH` is incorrectly configured.
+
+```
+$ which pip3
+/usr/local/bin/pip3
+```
+
+Install yaml for Python:
+
+```
+$ pip3 install PyYAML
 ```
 
 In a location of your choice added to your $PATH (e.g. `~/bin`), clone [`obs-to-maven`](https://github.com/uyuni-project/obs-to-maven/):
@@ -66,7 +81,7 @@ $ git clone git@github.com:uyuni-project/obs-to-maven.git
 $ sudo chmod a+x obs-to-maven/obs-to-maven
 ```
 
-In your `.bashrc` or equivalent, add it to `PATH`:  
+Alternatively, in your `.bashrc` or equivalent, add it to `PATH`:  
 ```
 export PATH="<path to parent directory>/obs-to-maven:$PATH"
 ```
