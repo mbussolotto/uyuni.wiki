@@ -245,7 +245,7 @@ You can read the documentation in English in the Uyuni website: https://www.uyun
 
 The documentation uses a few keywords: `btn`, `menu`, etc. Be careful you do not translate that when translating the string, or you will break the output format (HTML and/or PDF).
 
-For example, this English text
+For example, this text in English:
 
 ```
 From the menu:Uyuni Setup[Database Settings] screen, enter a database user and password and click btn:[Next] to continue.
@@ -256,6 +256,19 @@ would be translated to Spanish as
 ```
 Desde la pantalla menu:Configuración de Uyuni[Configuración de base de datos], introduzca un usuario y contraseña de base de datos y clique btn:[Siguiente] para continuar.
 ```
+
+For cross-references (i. e. links to other pages), you should translate what's inside square brackets. E. g this text in English
+```
+xref:qs-publiccloud-overview.adoc[Quick Start: Public Cloud]
+```
+
+would be translated to Czech as
+
+```
+xref:qs-publiccloud-overview.adoc[Rychlý start: Veřejný cloud]
+```
+
+Be careful not to break markup: if you split btn, xref, etc then the outcome will be markup text (i. e. you will see "btn: [Siguiente]"), not the marked-up text (i. e. a button with the text "Siguiente").
 
 ### Source
 
