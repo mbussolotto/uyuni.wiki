@@ -1,6 +1,7 @@
 # TL;DR
 
-If you want to go directly to the point, check the "Uyuni is now translatable" slides and video here: https://github.com/uyuni-project/uyuni/wiki/Presentations#opensuse--libreoffice-online-conference-2020
+If you want to go directly to the point, check the "Uyuni is now translatable" slides and video presented at openSUSE + LibreOffice.org Online Conference 2020: 
+https://github.com/uyuni-project/uyuni/wiki/Presentations#opensuse--libreoffice-online-conference-2020
 
 # Introduction
 
