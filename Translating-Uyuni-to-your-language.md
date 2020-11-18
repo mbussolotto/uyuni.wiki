@@ -1,5 +1,7 @@
 # Introduction
 
+TL;DR: if you want to go directly to the point, check the "Uyuni is now translatable" slides and video here: https://github.com/uyuni-project/uyuni/wiki/Presentations#opensuse--libreoffice-online-conference-2020
+
 Uyuni is developed in English first and for a long time it has been available only in English. Since Uyuni is a fork of Spacewalk, it inherited partial translations but as they were not maintained, they were disabled.
 
 In mid-2020, SUSE started to reintroduce localization capabilities into Uyuni, per request of SUSE Manager customers.
