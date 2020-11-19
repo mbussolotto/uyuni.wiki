@@ -7,8 +7,8 @@ Node and npm have to be installed:
 http://download.opensuse.org/repositories/devel:/languages:/nodejs/openSUSE_Leap_15.1/
 
     npm install -g yarn
-    yarn add global webpack
-    yarn add global flow-bin@0.107.0
+    yarn global add webpack
+    yarn global add flow-bin@0.107.0
     cd web/html/src
     yarn install
 
