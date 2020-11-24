@@ -1,5 +1,7 @@
 # Code and documentation
 
+To know what piece of software is where, you can check https://www.uyuni-project.org/pages/source-code.html
+
 ## Git
 
 We work with [Pull Requests](https://docs.github.com/en/free-pro-team@latest/github/collaborating-with-issues-and-pull-requests/about-pull-requests), so you need to be familiar with them and with the concept of [forking](https://docs.github.com/en/free-pro-team@latest/github/getting-started-with-github/fork-a-repo).
