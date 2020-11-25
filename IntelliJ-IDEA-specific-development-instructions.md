@@ -84,7 +84,7 @@
 ## Further settings to avoid CheckStyle violations
 
 These are recommended IDE settings that help respecting style guidelines independent of the CheckStyle plugin:
- - enabling automatic import completion: click on *File* -> *Settings...* -> *Editor* -> *General* -> *Auto Import* -> *Insert imports on paste:* -> select *All*. On the same form, check *Add unambiguous imports on the fly* and *Optimize inputs on the fly (for current project)*
+ - enabling automatic import completion: click on *File* -> *Settings...* -> *Editor* -> *General* -> *Auto Import* -> *Insert imports on paste:* -> select *All*. On the same form, check *Add unambiguous imports on the fly* and *Optimize imports on the fly (for current project)*
  - disabling "star imports": click on *File* -> *Settings...* -> *Editor* -> *Code Style* -> *Java* -> *Imports* -> *Class count to use import with '&ast;'* -> 999 and *Names count to use static import with '&ast;'* -> 999
  - wrapping and braces: *Settings...* -> *Editor* -> *Code Style* -> *Java* -> *Wrapping and Braces*. Under *'try' statement* check *'catch' on new line* and *'finally' on new line*; under *'if' statement* check *'else' on new line*
 
