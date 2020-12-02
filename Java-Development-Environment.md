@@ -160,7 +160,7 @@ Cucumber tests (defined in [[their own GitHub project|https://github.com/SUSE/sp
 
 If you want to test them out yourself, read this documentations here:
 
-- https://github.com/uyuni-project/sumaform/blob/master/README_ADVANCED.md#cucumber-testsuite
+- https://github.com/uyuni-project/sumaform/blob/master/README_TESTING.md#cucumber-testsuite
 
 ### Optional: profiling
 
