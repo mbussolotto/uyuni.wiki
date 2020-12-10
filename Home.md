@@ -68,6 +68,7 @@ Welcome to the Uyuni wiki!
 # Pre-RFC
 Discussion topics that can become RFC in the future. 
 
+* [Uyuni Terraform Integration](https://github.com/uyuni-project/uyuni/wiki/uyuni-terraform-integration)
 
 # Release Engineering
 - [[Releasing Uyuni versions]]
