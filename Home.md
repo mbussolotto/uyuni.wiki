@@ -65,6 +65,10 @@ Welcome to the Uyuni wiki!
 * [[Translating Uyuni to your language|Translating-Uyuni-to-your-language]]: overview, parts, etc
 * [Uyuni project in WebLate](https://l10n.opensuse.org/projects/uyuni/)
 
+# Pre-RFC
+Discussion topics that can become RFC in the future. 
+
+
 # Release Engineering
 - [[Releasing Uyuni versions]]
 - [[Releasing Uyuni patches]]
