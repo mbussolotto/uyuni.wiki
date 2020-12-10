@@ -1,13 +1,3 @@
-# The SAP migrator 
-## Migrate SAP workload to Cloud
-
-* Contribute to SHAP’s Terraform modules
-  * Option 1: Implement automatic registration of VMs to a Uyuni Server (if it exists)
-  * Option 2: Automatically deploy a Uyuni Server as part of the infrastructure
-
-* Offer help/guidance in Blue Horizon development
-  * Planned features that may overlap with Uyuni’s scope (monitoring, security assessments, maintenance procedures...)
-
 # The Public Cloud inhabitant
 ## automatically register new VMs created by Terraform
 
@@ -15,8 +5,7 @@
 
 According to documentation, one should use cloud-init, which avoids configuring an ssh connection to the host.
 If cloud-init cannot be used for some reason, a remote execution provisioner should be used.
-Terraform even have a section talking about this: https://www.terraform.io/docs/provisioners/index.html#running-configuration-management-software
-
+Terraform even have a section talking about [best pratices](https://www.terraform.io/docs/provisioners/index.html#running-configuration-management-software)
 
 ### Uyuni terraform provider (NOT RECOMMENDED)
 
