@@ -48,6 +48,10 @@ Note: Anytime `user_data` will be updated to change the provisioning, terraform 
 
 If bootstrapping failed for some reason but machine created successfully, ideally there should be a way to onboard these machines. Or put it in other words, should we find a way to bootstrap an existing machine created with terraform? We can use the existing mechanism and do it by hand?
 
+Cloud-init ton aws examples:
+* https://registry.terraform.io/providers/hashicorp/template/latest/docs/data-sources/cloudinit_config
+* https://registry.terraform.io/providers/hashicorp/cloudinit/latest/docs/data-sources/cloudinit_config#example-usage
+
 #### remote-exec Provisioner (RECOMMENDED)
 https://www.terraform.io/docs/provisioners/remote-exec.html
 Remote call running in the recently created machine.  It will download the bootstrap script and register the machine in SUSE Manager.
@@ -94,3 +98,25 @@ This implementation can work will all existing tools (terraform, cloud formation
 #### Option 2
 
 Terraform remote exec provisioner running a remove script. It should be discarded in favor of option 1, since this is terraform specific. 
+
+# The Terraform (power) user
+
+## Sharing Terraform state
+
+### Option 1: implement endpoints for the http backend
+
+Docs: https://www.terraform.io/docs/backends/types/http.html
+
+Uyuni should implement all the needed API methods. Allows teams to share terraform state file. No direct support for terraform workspaces.
+
+### Option 2: implement an Uyuni backend
+
+Not too difficult to implement and would be straightforward to add workspace support. There is a chance we can tie workspaces with CLM environments.
+
+Only very basic security checks are possible. Nothing granular.
+
+### Option 3: implement the enhanced backend API
+
+High barrier of entry (~300 methods) and the only implementation available at this point is Terraform Cloud/Enterprise.
+Not sure if this could be an option.
+
