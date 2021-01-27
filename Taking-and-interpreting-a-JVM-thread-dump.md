@@ -31,3 +31,9 @@ do
     sleep 5
 done
 ```
+
+## How to analyze dumps
+
+One option can be intellij, which has a great feature for it.
+On intellij menu, go to `Analyze` -> `Stack Trace or Thread Dump`. This will open a window where one can past the thread dump data.
+If one does this with suma project opened in a branch with the same version where the thread dump was taken, it will provide links to classes inside the project. 
