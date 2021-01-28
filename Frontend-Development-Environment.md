@@ -80,7 +80,11 @@ When writing a component, ensure that every property flow type and component has
 
 ## yarn.lock conflicts - What should I do
 
-Conflicts on this file can be hard to solve manually. I suggest to solve it like this:
+Conflicts on this file can be hard to solve manually, luckily Yarn has an internal tool to figure out conflicts.  
+
+* run Yarn with no arguments: `yarn`
+
+If this doesn't resolve all of the conflicts, you can try the following:  
 
 * solve conflicts with theirs
 * run `yarn add` again with the new dependencies you added
