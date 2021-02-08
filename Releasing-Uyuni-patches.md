@@ -32,7 +32,7 @@ Run:
 osc release systemsmanagement:Uyuni:Master:Patches
 ```
 
-This will get the packages into https://build.opensuse.org/project/show/systemsmanagement:Uyuni:Stable
+This will get the packages into https://build.opensuse.org/project/show/systemsmanagement:Uyuni:Stable:Patches
 
 Announce the patch.
 
