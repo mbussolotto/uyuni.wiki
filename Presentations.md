@@ -1,5 +1,15 @@
 # Uyuni Community Hours
 
+## 29.01.2021
+
+* [What's new in Uyuni 2021.01]
+* [Ansible integration in Uyuni: PoC]
+* [Enhancements to RHEL8 module management]
+
+## 27.11.2020
+
+* [What's new in Uyuni 2020.11](https://www.slideshare.net/UyuniProject/uyuni-community-hours-27112020)
+
 ## 30.10.2020
 
 * [Uyuni 2020.next, translation status and what do YOU want](https://www.slideshare.net/UyuniProject/uyuni-community-hours-30102020)
