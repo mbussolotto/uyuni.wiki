@@ -2,9 +2,9 @@
 
 ## 29.01.2021
 
-* [What's new in Uyuni 2021.01]
-* [Ansible integration in Uyuni: PoC]
-* [Enhancements to RHEL8 module management]
+* [Agenda and What's new in Uyuni 2021.01](https://www.slideshare.net/UyuniProject/uyuni-community-hours-29012021)
+* [PoC: Ansible integration in Uyuni](https://www.slideshare.net/UyuniProject/poc-ansible-integration-in-uyuni)
+* [AppStream repositories with CLM filters](https://www.slideshare.net/UyuniProject/appstream-repositories-with-clm-filters)
 
 ## 27.11.2020
 
