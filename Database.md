@@ -180,8 +180,8 @@ SELECT
   wc.login,
   string_agg(g.name, ', ') AS groups
 FROM web_contact wc
-  JOIN rhnUserGroupMembers gm ON gm.user_id = wc.id
-  JOIN rhnUserGroup g ON g.id = gm.user_group_id
+  LEFT JOIN rhnUserGroupMembers gm ON gm.user_id = wc.id
+  LEFT JOIN rhnUserGroup g ON g.id = gm.user_group_id
 GROUP BY login
 ORDER BY login;
 \q
@@ -273,8 +273,8 @@ SELECT
   wc.login,
   string_agg(g.name, ', ') AS groups
 FROM web_contact wc
-  JOIN rhnUserGroupMembers gm ON gm.user_id = wc.id
-  JOIN rhnUserGroup g ON g.id = gm.user_group_id
+  LEFT JOIN rhnUserGroupMembers gm ON gm.user_id = wc.id
+  LEFT JOIN rhnUserGroup g ON g.id = gm.user_group_id
 GROUP BY login
 ORDER BY login;
 \q
