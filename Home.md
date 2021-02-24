@@ -7,6 +7,7 @@ Welcome to the Uyuni wiki!
 * [[Contributing to Uyuni|Contributing]]
 * [[Getting started hacking Uyuni (includes how to set up a development environment)|http://bosdonnat.fr/slides/openSUSEAsiaSummit19/]]
 * [[DNS and DHCP in libvirt without Avahi|Libvirt-DNS-and-DHCP-without-Avahi]]
+* [[Working with virtual host VMs|Nested-virtualization]]
 
 ## Java
 
