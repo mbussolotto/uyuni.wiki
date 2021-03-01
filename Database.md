@@ -281,7 +281,7 @@ ORDER BY login;
 
 exit
 
-# double check that database credentials are correct (in particular the username)
+# double check that database credentials are correct (in particular DB username and password)
 vim /etc/rhn/rhn.conf
 
 rcsalt-master start
