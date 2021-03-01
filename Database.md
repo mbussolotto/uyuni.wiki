@@ -25,9 +25,9 @@ Queries taking longer than 1 second will appear in logs with their durations. To
 tail -f /var/lib/pgsql/data/log/`ls -t /var/lib/pgsql/data/log/ | head -1`
 ```
 
-## HOWTO analyze a query plan with PEV
+## HOWTO analyze a query plan with PEV2
 
-A very nice tool to get a visual, browseable representation of a query plan is [PEV](https://github.com/AlexTatiyants/pev).
+A very nice tool to get a visual, browseable representation of a query plan is [PEV2](https://explain.dalibo.com).
 
 Easiest way to use it is:
 
@@ -47,7 +47,7 @@ psql --quiet --no-align --tuples-only --file=explain.sql > explain.json
 ```
  - drag `explain.json` into
  
-http://tatiyants.com/pev
+https://explain.dalibo.com
 
 
 ## HOWTO list database tables by disk size occupation
