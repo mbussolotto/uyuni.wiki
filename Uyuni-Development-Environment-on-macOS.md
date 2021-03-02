@@ -1,8 +1,3 @@
-**NB!** This guide is **work in progress**, do not try to follow it unless you like broken setups.
-
-***
-
-
 The general architecture for developing Uyuni on macOS consists of an Uyuni server in a virtual machine that's controlled by Terraform on the host. The rest of the tooling is set up natively.  
 
 A fully native development environment on macOS is not possible as of this writing.  
