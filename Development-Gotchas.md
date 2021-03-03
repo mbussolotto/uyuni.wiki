@@ -30,7 +30,7 @@ http://www.rgagnon.com/javadetails/java-debug-HttpURLConnection-problem.html
 Github actions are run non-interactively, which makes their troubleshooting harder.
 You typically change the code, push the change, watch it fail, read the logs, rinse and repeat.
 
-What could be useful in your situation, is to spin the `tmate` console ([full info](https://github.com/marketplace/actions/debugging-with-tmate)). TL;DR, just add this to your `steps`:
+What could be useful in your situation, is to spin the `tmate` console ([full info](https://github.com/marketplace/actions/debugging-with-tmate)). TL;DR, just add this to your `steps` (this one is adding the `Setup tmate session` just after the checkout action, which is most likely already present in your automation file):
 
 ```
     - uses: actions/checkout@v2
