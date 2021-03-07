@@ -1,6 +1,7 @@
 # Requirements
 
 - Python3
+- [python-libarchive module](https://pypi.org/project/python-libarchive/) for Python3 installed
 - An OBS account able to create projects at https://build.opensuse.org/project/show/systemsmanagement:Uyuni and submit packages to https://build.opensuse.org/project/show/systemsmanagement:Uyuni:Stable
 - The account configured at `~/.osrc`
 
@@ -10,18 +11,21 @@ Some days before the release:
 
 1. Warn everyone about the upcoming release (email to uyuni-devel mailing list, topic at IRC)
 2. Ask Doc team to submit the susemanager-docs_en package
+3. Increase WebUI version number in `web/conf/rhn_web.conf` (x.y.z+1)
+4. Push the changes using the Jenkins Job `manager-Head-2obs`
+5. Run `rel-eng/uyuni-check-version` to check what other packages need changes and adjust them.
 
 At the day you start the update:
 
 1. Get a green cucumber testsuite.
 2. Lock master branch at https://github.com/uyuni-project/uyuni/settings/branch_protection_rules/2243617 (add yourself to Restrict who can push to matching branches)
-3. Increase version number in `web/conf/rhn_web.conf` (x.y.z+1)
-4. Check if the schema directory exists with the correct versions (first `check schema/spacewalk/susemanager-schema.spec` and take note of the version in format X.Y.Z, then see if there is a directory `schema/spacewalk/upgrade/susemanager-schema-X.Y.Z-to-susemanager-schema-X.Y.Z+1` with contents). E.g.: if current version for package is 4.0.10, then there should be a folder `susemanager-schema-4.0.10-to-susemanager-schema-4.0.11`
+
+3. Check if the schema directory exists with the correct versions (first `check schema/spacewalk/susemanager-schema.spec` and take note of the version in format X.Y.Z, then see if there is a directory `schema/spacewalk/upgrade/susemanager-schema-X.Y.Z-to-susemanager-schema-X.Y.Z+1` with contents). E.g.: if current version for package is 4.0.10, then there should be a folder `susemanager-schema-4.0.10-to-susemanager-schema-4.0.11`
    If not:
    * Create a new directory for the database migration scripts in `schema/spacewalk/upgrade`
    * Create an empty file called `.gitkeep` in it (otherwise the empty directory couldn't be added to git)
    * Add the directory to git, commit, push back to the remote of current branch
-5. Now you can start listing which packages need tagging:
+4. Now you can start listing which packages need tagging:
    ```
    tito report --untagged-commits
    ```
@@ -40,22 +44,26 @@ At the day you start the update:
 
    2. Follow the tito instructions: push tags to remote
 
-6. Create a tag 'Uyuni-X.Y.Z' being 'X.Y.Z' the version you configured at `web/conf/rhn_web.conf`
-7. Reconfigure https://ci.suse.de/view/Manager/view/Manager-Head/job/manager-Head-2obs/ to use the new tag.
-8. Unlock the branch
-9. Go to https://build.opensuse.org/project/show/systemsmanagement:Uyuni:Master and https://build.opensuse.org/project/show/systemsmanagement:Uyuni:Master:Other and the client packages until everything is built.
-10. Promote the packages with the help of `release-uyuni` script. For example if you want a new version 4.0.1 for openSUSE Leap 42.3 run:
-
-    **NOTE:** I need to adapt the script, for now the releasing needs to be done manually. I will document it soon if I am not able to fix the script quickly.
+5. Create a tag 'Uyuni-X.Y.Z' being 'X.Y.Z' the version you configured at `web/conf/rhn_web.conf`
+6. Force a submission to OBS using https://ci.suse.de/view/Manager/view/Manager-Head/job/manager-Head-2obs/. Then disable the job.
+7. Go to https://build.opensuse.org/project/show/systemsmanagement:Uyuni:Master and https://build.opensuse.org/project/show/systemsmanagement:Uyuni:Master:Other and the client projects until everything is built.
+8. Promote the packages with the help of `release-uyuni` script. For example if you want a new version 2021.03 for openSUSE Leap 15.2 run:
 
     ```bash
-    ./release-uyuni -u 4.0.1 -l 42.3
+    ./release-uyuni -u 2021.03 -l 15-.2
     ```
 
     Wait until the script is complete, and check there are no errors.
 
-11. This will release the packages to `systemsmanagement:Uyuni:Stable` and `systemsmanagement:Uyuni:Snapshots:4.0.1` (notice the version will depend on the previous call to `release-uyuni`. Have a look at both projects to check that everything is fine.
-12. Promote client tools sets:
+    This will release the packages to `systemsmanagement:Uyuni:Stable` and `systemsmanagement:Uyuni:Snapshots:2021.03` (notice the version will depend on the previous call to `release-uyuni`. Have a look at both projects to check that everything is fine.
+
+    **NOTE:** I need to adapt the script, for now the releasing needs to be done manually:
+    1. Create the Snapshot project manually (for example `systemsmanagement:Uyuni:Snapshots:2021.03`, use a previous snapshot for reference)
+    2. Configure the meta information at `systemsmanagement:Uyuni:Stable` to promote to `systemsmanagement:Uyuni:Snapshots:2021.03`
+    3. Release to Stable with `osc release systemsmanagement:Uyuni:Master`, go the stable project and wait until the release is complete
+    4. Release the Snapshot with `osc release systemsmanagement:Uyuni:Stable`, go the snapshot project and wait until the release is complete
+
+9. Promote client tools:
     ```
 
     osc release systemsmanagement:Uyuni:Master:openSUSE_Leap_15-Uyuni-Client-Tools
@@ -70,5 +78,6 @@ At the day you start the update:
     osc release systemsmanagement:Uyuni:Master:Debian9-Uyuni-Client-Tools
     osc release systemsmanagement:Uyuni:Master:Debian10-Uyuni-Client-Tools
     ```
-13. Reconfigure https://ci.suse.de/view/Manager/view/Manager-Head/job/manager-Head-2obs/ to use `master` branch again.
-14. Announce the new release at twitter, IRC channel and uyuni-announce and uyuni-devel mailing lists.
+10. Wait until all client tools are released.
+11. Enable https://ci.suse.de/view/Manager/view/Manager-Head/job/manager-Head-2obs/ to use `master` branch again.
+12. Announce the new release at twitter, IRC channel and uyuni-announce and uyuni-devel mailing lists.
