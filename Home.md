@@ -77,3 +77,4 @@ Discussion topics that can become RFC in the future.
 
 # Promo
 - [[Presentations]]
+- [[Agenda for Uyuni Community Hours]]
