@@ -50,6 +50,10 @@ Welcome to the Uyuni wiki!
 * [[New operating system enablement]]
 * [CIS End of Support Software List](https://www.cisecurity.org/blog/end-of-support-software-report-list-2/)
 
+## Packaging
+
+* [[Packaging libopenscap for Ubuntu]]
+
 ## Designer's UIX Setup Guides
 
 * [[Design guideline]]
