@@ -80,5 +80,5 @@ Discussion topics that can become RFC in the future.
 - [[Releasing Uyuni patches]]
 
 # Promo
+- [[Uyuni Community Hours]]
 - [[Presentations]]
-- [[Agenda for Uyuni Community Hours]]
