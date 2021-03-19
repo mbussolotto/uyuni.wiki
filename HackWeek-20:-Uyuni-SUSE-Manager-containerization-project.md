@@ -12,7 +12,7 @@
 
 ## Current plans
 
-1. [ ] create a "fat" container with everything needed for a Proxy
+1. create a "fat" container with everything needed for a Proxy
   - [ ] start from https://github.com/SUSE/spacewalk/wiki/Proxy-container
   - [ ] find out which directories need to be mounted externally
     - [ ] surely: one for configuration/answer files/certs, one for the Squid cache, one for logs
@@ -24,20 +24,23 @@
   - [ ] ensure the Proxy works (manual test)
   - [ ] ensure the Proxy container can be killed and restarted. With the same mount points and parameters, it should come back to full functionality ("proto-HA")
 
-2. [ ] try to slim down the Proxy container
+2. try to slim down the Proxy container
   - [ ] remove traditional stack processes/packages, if possible
   - [ ] split out a first component (eg. salt-broker) into another container. In parallel:
     - [ ] try orchestration with Podman
     - [ ] try orchestration with k3s/Helm
   - [ ] try to skip packaging for one of the packages (eg. salt-broker) - sources straight from git to image
 
-4. [ ] create a "fat" container with everything needed for a Server
+3. create a "fat" container with everything needed for a Server
   - [ ] start from https://gitlab.suse.de/mbologna/sumadocker/-/tree/saltcontainer
   - [ ] find out which directories need to be mounted externally. Starting point: [HA paper](https://confluence.suse.com/download/attachments/553582603/SUSE_Manager_HA_Whitepaper.pdf?api=v2)
   - [ ] add a startup (Python?) script
   - [ ] try until it breaks
 
-5. [ ] try to slim down the Server container
+4. try to slim down the Server container
   - [ ] carve PostgreSQL out. Try Postgres-in-containers or outside of them
   - [ ] disable Cobbler. What needs to be done in order to make Cobbler "optional"?
   - [ ] disable or remove the traditional stack
+
+5. other research
+ - we will need a solution about commandline tools. Would it be possible to [create a UI around them like Rancher does](https://users.suse.com/~smoioli/HackWeek-20/commandline_tool_idea.gif)?
