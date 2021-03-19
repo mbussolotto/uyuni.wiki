@@ -5,3 +5,39 @@
 * [Official HackWeek page](https://hackweek.suse.com/projects/uyuni-slash-suse-manager-containerization-project) for announcements
 * A concluding [Lightning Talk Slot](https://mysuse.sharepoint.com/:x:/r/sites/HackWeek20/_layouts/15/guestaccess.aspx?e=2NO4oy&share=EeZaVYFePKhCgQENgbGkzZYBH2--w080UjO4K5WUd0ne8Q) was booked for a presentation of results
 
+## Conventions
+ * all development happens on [the Uyuni `containers` branch/PR](https://github.com/uyuni-project/uyuni/pull/3451)
+ * all new files are to be added in the `containers/` directory, for now
+ * we use Dockerfiles (built with `docker build` or `buildah`), locally for now
+
+## Current plans
+
+1. [ ] create a "fat" container with everything needed for a Proxy
+  - [ ] start from https://github.com/SUSE/spacewalk/wiki/Proxy-container
+  - [ ] find out which directories need to be mounted externally
+    - [ ] surely: one for configuration/answer files/certs, one for the Squid cache, one for logs
+    - [ ] we need to see if there are others and why
+    - [ ] for any directory we decide not to mount for a given reason, document it in the Dockerfile)
+  - [ ] find out how it is best to specify configuration parameters (environment variables? answer files?)
+  - [ ] pass the machine-id as parameter
+  - [ ] add a startup (Python?) script. Figure out registration to the Server, certs
+  - [ ] ensure the Proxy works (manual test)
+  - [ ] ensure the Proxy container can be killed and restarted. With the same mount points and parameters, it should come back to full functionality ("proto-HA")
+
+2. [ ] try to slim down the Proxy container
+  - [ ] remove traditional stack processes/packages, if possible
+  - [ ] split out a first component (eg. salt-broker) into another container. In parallel:
+    - [ ] try orchestration with Podman
+    - [ ] try orchestration with k3s/Helm
+  - [ ] try to skip packaging for one of the packages (eg. salt-broker) - sources straight from git to image
+
+4. [ ] create a "fat" container with everything needed for a Server
+  - [ ] start from https://gitlab.suse.de/mbologna/sumadocker/-/tree/saltcontainer
+  - [ ] find out which directories need to be mounted externally. Starting point: [HA paper](https://confluence.suse.com/download/attachments/553582603/SUSE_Manager_HA_Whitepaper.pdf?api=v2)
+  - [ ] add a startup (Python?) script
+  - [ ] try until it breaks
+
+5. [ ] try to slim down the Server container
+  - [ ] carve PostgreSQL out. Try Postgres-in-containers or outside of them
+  - [ ] disable Cobbler. What needs to be done in order to make Cobbler "optional"?
+  - [ ] disable or remove the traditional stack
