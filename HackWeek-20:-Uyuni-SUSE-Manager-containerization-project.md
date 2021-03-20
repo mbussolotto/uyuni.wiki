@@ -22,7 +22,7 @@
 1. create a "fat" container with everything needed for a Proxy
   - [ ] start from https://github.com/SUSE/spacewalk/wiki/Proxy-container
   - [ ] find out which directories need to be mounted externally
-    - [ ] surely: one for configuration/answer files/certs, one for the Squid cache, one for logs
+    - [ ] surely: one for configuration/answer files/certs, one for the Squid cache (`/var/cache/squid`), one for logs
     - [ ] we need to see if there are others and why
     - [ ] for any directory we decide not to mount for a given reason, document it in the Dockerfile)
   - [ ] find out how it is best to specify configuration parameters (environment variables? answer files?)
@@ -61,7 +61,13 @@
    - it requests, [via Salt events received by the `fetch-certificate` script](https://github.com/uyuni-project/uyuni/blob/containers/proxy/installer/fetch-certificate.py), the `/etc/sysconfig/rhn/systemid` file. `systemid` is generated on the [Server side by Java code](https://github.com/uyuni-project/uyuni/blob/containers/java/code/src/com/suse/manager/webui/services/impl/SaltService.java#L1240-L1245) and essentially contains the system ID (duh) and other basic system infos, with a signature ([example](https://gist.github.com/moio/2838535a5e825b204a49951acdaf4312)). Should be only useful for traditional clients 
    - [performs "proxy activation" via XMLRPC calls (rhn-proxy-activate script)](https://github.com/uyuni-project/uyuni/blob/containers/proxy/installer/rhn-proxy-activate.py)
    - installs [the spacewalk-proxy-management package](https://github.com/uyuni-project/uyuni/blob/containers/proxy/installer/configure-proxy.sh#L418)
-   - configures jabberd
+   - [configures jabberd](https://github.com/uyuni-project/uyuni/blob/containers/proxy/installer/configure-proxy.sh#L426-L432)
+   - [changes Squid config files](https://github.com/uyuni-project/uyuni/blob/containers/proxy/installer/configure-proxy.sh#L434-L457)
+   - [changes Cobbler config files](https://github.com/uyuni-project/uyuni/blob/containers/proxy/installer/configure-proxy.sh#L466)
+   - [optionally generates SSL certs](https://github.com/uyuni-project/uyuni/blob/containers/proxy/installer/configure-proxy.sh#L468-L603)
+   - [configures SSL certs for Apache and Jabberd](https://github.com/uyuni-project/uyuni/blob/containers/proxy/installer/configure-proxy.sh#L605-L617)
+   - [configures (and optionally generates) an SSH key for salt-ssh proxying. Configures sshd](https://github.com/uyuni-project/uyuni/blob/containers/proxy/installer/configure-proxy.sh#L620-L633) via the [mgr-proxy-ssh-push-init script](https://github.com/uyuni-project/uyuni/blob/master/proxy/proxy/mgr-proxy-ssh-push-init)
+   - uninteresting parts: optionally setting up a configuration channel for Proxy configuration, opening firewall ports, activating SLP, enabling services ([code](https://github.com/uyuni-project/uyuni/blob/containers/proxy/installer/configure-proxy.sh#L636-L734))
 
 ## Open Questions
  - does it make sense to send traceback emails? Specifically from the Proxy?
