@@ -54,7 +54,6 @@
 
 ## What did we learn?
  - Dockerfile [syntax](https://docs.docker.com/engine/reference/builder), [best practices](https://docs.docker.com/develop/develop-images/dockerfile_best-practices/)
- - []
 
 ## Ongoing Questions
  - what does [configure-proxy.sh](https://github.com/uyuni-project/uyuni/blob/containers/proxy/installer/configure-proxy.sh) do?
