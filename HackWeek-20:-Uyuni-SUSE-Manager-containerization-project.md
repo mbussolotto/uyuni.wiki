@@ -1,9 +1,15 @@
 ## Logistics
-
 * **This is the right place to record progress and plans**
 * [Rocket.Chat](https://chat.suse.de) for discussions
 * [Official HackWeek page](https://hackweek.suse.com/projects/uyuni-slash-suse-manager-containerization-project) for announcements
 * A concluding [Lightning Talk Slot](https://mysuse.sharepoint.com/:x:/r/sites/HackWeek20/_layouts/15/guestaccess.aspx?e=2NO4oy&share=EeZaVYFePKhCgQENgbGkzZYBH2--w080UjO4K5WUd0ne8Q) was booked for a presentation of results
+
+## Objectives
+1. have a lot of fun!
+2. learn about container building (buildah)
+3. learn about container orchestration (podman, k3s)
+4. learn about roadblocks in delivering Uyuni as containers
+
 
 ## Conventions
  * all development happens on [the Uyuni `containers` branch/PR](https://github.com/uyuni-project/uyuni/pull/3451)
@@ -11,7 +17,6 @@
  * we use Dockerfiles (built with `docker build` or `buildah`), locally for now
 
 ## Current plans
-
 1. create a "fat" container with everything needed for a Proxy
   - [ ] start from https://github.com/SUSE/spacewalk/wiki/Proxy-container
   - [ ] find out which directories need to be mounted externally
