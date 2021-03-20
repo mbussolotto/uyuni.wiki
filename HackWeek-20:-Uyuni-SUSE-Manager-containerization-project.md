@@ -16,6 +16,7 @@
  * all development happens on [the Uyuni `containers` branch/PR](https://github.com/uyuni-project/uyuni/pull/3451)
  * all new files are to be added in the `containers/` directory, for now
  * we use Dockerfiles (built with `docker build` or `buildah`), locally for now
+ * we explicitly do not care about traditional clients at least for now
 
 ## Current plans
 1. create a "fat" container with everything needed for a Proxy
@@ -26,7 +27,7 @@
     - [ ] for any directory we decide not to mount for a given reason, document it in the Dockerfile)
   - [ ] find out how it is best to specify configuration parameters (environment variables? answer files?)
   - [ ] pass the machine-id as parameter
-  - [ ] add a startup (Python?) script. Figure out registration to the Server, certs
+  - [ ] add a startup (Python?) script. Figure out registration to the Server, activation of Proxy functionality (`configure-proxy.sh`), certs
   - [ ] ensure the Proxy works (manual test)
   - [ ] ensure the Proxy container can be killed and restarted. With the same mount points and parameters, it should come back to full functionality ("proto-HA")
 
@@ -50,3 +51,17 @@
 
 5. other research
  - we will need a solution about commandline tools. Would it be possible to [create a UI around them like Rancher does](https://users.suse.com/~smoioli/HackWeek-20/commandline_tool_idea.gif)?
+
+## What did we learn?
+ - Dockerfile [syntax](https://docs.docker.com/engine/reference/builder), [best practices](https://docs.docker.com/develop/develop-images/dockerfile_best-practices/)
+ - []
+
+## Ongoing Questions
+ - what does [configure-proxy.sh](https://github.com/uyuni-project/uyuni/blob/containers/proxy/installer/configure-proxy.sh) do?
+   - it requests, [via Salt events received by the `fetch-certificate` script](https://github.com/uyuni-project/uyuni/blob/containers/proxy/installer/fetch-certificate.py), the `/etc/sysconfig/rhn/systemid` file. `systemid` is generated on the [Server side by Java code](https://github.com/uyuni-project/uyuni/blob/containers/java/code/src/com/suse/manager/webui/services/impl/SaltService.java#L1240-L1245) and essentially contains the system ID (duh) and other basic system infos, with a signature ([example](https://gist.github.com/moio/2838535a5e825b204a49951acdaf4312)). Should be only useful for traditional clients 
+   - [performs "proxy activation" via XMLRPC calls (rhn-proxy-activate script)](https://github.com/uyuni-project/uyuni/blob/containers/proxy/installer/rhn-proxy-activate.py)
+   - installs [the spacewalk-proxy-management package](https://github.com/uyuni-project/uyuni/blob/containers/proxy/installer/configure-proxy.sh#L418)
+   - configures jabberd
+
+## Open Questions
+ - does it make sense to send traceback emails? Specifically from the Proxy?
