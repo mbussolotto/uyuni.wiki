@@ -6,8 +6,9 @@
 
 ## Objectives
 1. have a lot of fun!
-2. learn about container building (buildah)
-3. learn about container orchestration (podman, k3s)
+2. learn about container building ([buildah](https://buildah.io/))
+3. learn about container orchestration ([podman](https://podman.io/) with [Docker Compose support](https://www.redhat.com/sysadmin/podman-docker-compose), [k3s](https://k3s.io/))
+3. learn about containerized application deployment ([helm](https://helm.sh/))
 4. learn about roadblocks in delivering Uyuni as containers
 
 
