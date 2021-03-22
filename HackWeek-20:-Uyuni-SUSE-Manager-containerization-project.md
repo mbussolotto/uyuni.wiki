@@ -20,42 +20,104 @@
 
 ## Current plans
 1. create a "fat" container with everything needed for a Proxy
-  - [ ] start from https://github.com/SUSE/spacewalk/wiki/Proxy-container
-  - [ ] find out which directories need to be mounted externally
-    - [ ] surely: one for configuration/answer files/certs, one for the Squid cache (`/var/cache/squid`), one for logs
-    - [ ] we need to see if there are others and why
-    - [ ] for any directory we decide not to mount for a given reason, document it in the Dockerfile)
-  - [ ] find out how it is best to specify configuration parameters (environment variables? answer files?)
-  - [ ] pass the machine-id as parameter
-  - [ ] add a startup (Python?) script. Figure out registration to the Server, activation of Proxy functionality (`configure-proxy.sh`), certs
-  - [ ] ensure the Proxy works (manual test)
-  - [ ] ensure the Proxy container can be killed and restarted. With the same mount points and parameters, it should come back to full functionality ("proto-HA")
+  - :green_circle: start from https://github.com/SUSE/spacewalk/wiki/Proxy-container
+  - :green_circle: find out which directories need to be mounted externally
+  - :green_circle: find out how it is best to specify configuration parameters (environment variables? answer files?)
+  - :green_circle: pass the machine-id as parameter
+  - :yellow_circle: add a startup (Salt) script. Figure out registration to the Server, activation of Proxy functionality (`configure-proxy.sh`), certs
+  - :yellow_circle: add a Server-side Python script to prepare configuration to onboard a Proxy
+  - :white_circle: ensure the Proxy works (manual test)
+  - :white_circle: ensure the Proxy container can be killed and restarted. With the same mount points and parameters, it should come back to full functionality ("proto-HA")
 
 2. try to slim down the Proxy container
-  - [ ] remove traditional stack processes/packages, if possible
-  - [ ] split out a first component (eg. salt-broker) into another container. In parallel:
-    - [ ] try orchestration with Podman
-    - [ ] try orchestration with k3s/Helm
-  - [ ] try to skip packaging for one of the packages (eg. salt-broker) - sources straight from git to image
+  - :white_circle: remove traditional stack processes/packages, if possible
+  - :white_circle: split out a first component (eg. salt-broker) into another container. In parallel:
+    - :white_circle: try orchestration with Podman
+    - :white_circle: try orchestration with k3s/Helm
+  - :white_circle: try to skip packaging for one of the packages (eg. salt-broker) - sources straight from git to image
 
 3. create a "fat" container with everything needed for a Server
-  - [ ] start from https://gitlab.suse.de/mbologna/sumadocker/-/tree/saltcontainer
-  - [ ] find out which directories need to be mounted externally. Starting point: [HA paper](https://confluence.suse.com/download/attachments/553582603/SUSE_Manager_HA_Whitepaper.pdf?api=v2)
-  - [ ] add a startup (Python?) script
-  - [ ] try until it breaks
+  - :white_circle: start from https://gitlab.suse.de/mbologna/sumadocker/-/tree/saltcontainer
+  - :white_circle: find out which directories need to be mounted externally. Starting point: [HA paper](https://confluence.suse.com/download/attachments/553582603/SUSE_Manager_HA_Whitepaper.pdf?api=v2)
+  - :white_circle: add a startup (Python?) script
+  - :white_circle: try until it breaks
 
 4. try to slim down the Server container
-  - [ ] carve PostgreSQL out. Try Postgres-in-containers or outside of them
-  - [ ] disable Cobbler. What needs to be done in order to make Cobbler "optional"?
-  - [ ] disable or remove the traditional stack
+  - :white_circle: carve PostgreSQL out. Try Postgres-in-containers or outside of them
+  - :white_circle: disable Cobbler. What needs to be done in order to make Cobbler "optional"?
+  - :white_circle: disable or remove the traditional stack
 
 5. other research
- - we will need a solution about commandline tools. Would it be possible to [create a UI around them like Rancher does](https://users.suse.com/~smoioli/HackWeek-20/commandline_tool_idea.gif)?
+ - :white_circle: we will need a solution about commandline tools. Would it be possible to [create a UI around them like Rancher does](https://users.suse.com/~smoioli/HackWeek-20/commandline_tool_idea.gif)?
 
 ## What did we learn?
  - Dockerfile [syntax](https://docs.docker.com/engine/reference/builder), [best practices](https://docs.docker.com/develop/develop-images/dockerfile_best-practices/)
  - K8s [init containers](https://kubernetes.io/docs/concepts/workloads/pods/init-containers/)
  - How to [preseed a minion with an accepted key](https://docs.saltproject.io/en/latest/topics/tutorials/preseed_key.html)
+
+### Important Proxy directories and files
+
+ - configuration files changed by `configure-proxy.sh`:
+```
+/etc/apache2/conf.d/cobbler-proxy.conf
+/etc/apache2/vhosts.d/ssl.conf
+
+/etc/jabberd/c2s.xml
+/etc/jabberd/router-users.xml
+/etc/jabberd/router.xml
+/etc/jabberd/s2s.xml
+/etc/jabberd/sm.xml
+
+/etc/squid/squid.conf
+
+/etc/ssh/sshd_config
+
+/etc/sysconfig/rhn/up2date
+/etc/rhn/rhn.conf
+```
+
+ - configuration files related to the `mgrsshtunnel` user:
+```
+/etc/group
+/etc/passwd
+/etc/shadow
+/var/spacewalk/mgrsshtunnel/
+```
+
+ - Key material
+```
+/etc/salt/pki/minion/minion.pem
+/etc/salt/pki/minion/minion.pub
+
+/etc/ssh/ssh_host_*_key.*
+
+/etc/apache2/ssl.crt/server.crt
+/etc/apache2/ssl.csr/server.csr
+/etc/apache2/ssl.key/server.key
+/etc/pki/spacewalk/jabberd/server.pem
+/etc/jabberd/server.pem
+
+/usr/share/rhn/RHN-ORG-TRUSTED-SSL-CERT
+
+/var/lib/ca-certificates/*
+
+/var/spacewalk/gpgdir
+```
+
+ - Identifiers
+```
+/etc/salt/minion_id
+/etc/machine-id
+/etc/sysconfig/rhn/systemid
+/var/lib/dbus/machine-id
+```
+ - "permanent" directories
+```
+/srv/www/htdocs/pub/
+/var/cache/squid/
+/var/log/
+```
+
 
 ## Ongoing Questions
  - what does [configure-proxy.sh](https://github.com/uyuni-project/uyuni/blob/containers/proxy/installer/configure-proxy.sh) do?
