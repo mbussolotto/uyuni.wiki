@@ -55,6 +55,7 @@
 ## What did we learn?
  - Dockerfile [syntax](https://docs.docker.com/engine/reference/builder), [best practices](https://docs.docker.com/develop/develop-images/dockerfile_best-practices/)
  - K8s [init containers](https://kubernetes.io/docs/concepts/workloads/pods/init-containers/)
+ - How to [preseed a minion with an accepted key](https://docs.saltproject.io/en/latest/topics/tutorials/preseed_key.html)
 
 ## Ongoing Questions
  - what does [configure-proxy.sh](https://github.com/uyuni-project/uyuni/blob/containers/proxy/installer/configure-proxy.sh) do?
