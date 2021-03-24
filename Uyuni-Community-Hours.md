@@ -13,6 +13,7 @@ Invitations are sent to the [announce](https://lists.opensuse.org/archives/list/
 * ~Uyuni 2021.03~
 * Retracted patches (Franky)
 * Give us a helping ARM! (Julio)
+* Amazon Linux and Alma Linux on Uyuni (Julio)
 * Uyuni in containers project (Silvio)
 * Salt LSP (Cédric + Dan)
 
