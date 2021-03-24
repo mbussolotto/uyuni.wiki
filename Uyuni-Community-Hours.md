@@ -10,7 +10,7 @@ Invitations are sent to the [announce](https://lists.opensuse.org/archives/list/
 
 # Agenda for 2021.03.26
 
-* Uyuni 2021.03
+* ~Uyuni 2021.03~
 * Retracted patches (Franky)
 * Give us a helping ARM! (Julio)
 * Uyuni in containers project (Silvio)
