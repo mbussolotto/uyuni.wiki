@@ -24,10 +24,10 @@
   - :green_circle: find out which directories need to be mounted externally
   - :green_circle: find out how it is best to specify configuration parameters (environment variables? answer files?)
   - :green_circle: pass the machine-id as parameter
-  - :yellow_circle: add a startup (Salt) script. Figure out registration to the Server, activation of Proxy functionality (`configure-proxy.sh`), certs
-  - :yellow_circle: add a Server-side Python script to prepare configuration to onboard a Proxy
-  - :white_circle: ensure the Proxy works (manual test)
-  - :white_circle: ensure the Proxy container can be killed and restarted. With the same mount points and parameters, it should come back to full functionality ("proto-HA")
+  - :green_circle: add a startup (Salt) script. Figure out registration to the Server, activation of Proxy functionality (`configure-proxy.sh`), certs
+  - :green_circle: add a Server-side Python script to prepare configuration to onboard a Proxy
+  - :green_circle: ensure the Proxy works (manual test)
+  - :yellow_circle: ensure the Proxy container can be killed and restarted. With the same mount points and parameters, it should come back to full functionality ("proto-HA")
 
 2. try to slim down the Proxy container
   - :white_circle: remove traditional stack processes/packages, if possible
