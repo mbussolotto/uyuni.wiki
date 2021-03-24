@@ -14,6 +14,7 @@ Invitations are sent to the [announce](https://lists.opensuse.org/archives/list/
 * Retracted patches (Franky)
 * Give us a helping ARM! (Julio)
 * Uyuni in containers project (Silvio)
+* Salt LSP (Cédric + Dan)
 
 # Agenda for 2021.04.30
 
