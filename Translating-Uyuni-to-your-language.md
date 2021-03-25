@@ -4,6 +4,8 @@ If you want to go directly to the point, check the "Uyuni is now translatable" [
 
 https://github.com/uyuni-project/uyuni/wiki/Presentations#opensuse--libreoffice-online-conference-2020
 
+An Uyuni instance for translators is available and redeployed daily. Send a mail to the [translators mailing list](https://lists.opensuse.org/archives/list/translation@lists.uyuni-project.org/) for access details.
+
 # Introduction
 
 Uyuni is developed in English first and for a long time it has been available only in English. Since Uyuni is a fork of Spacewalk, it inherited partial translations but as they were not maintained, they were disabled.
