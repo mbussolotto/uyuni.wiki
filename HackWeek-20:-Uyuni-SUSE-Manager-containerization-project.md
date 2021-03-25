@@ -38,6 +38,8 @@
 
 3. create a "fat" container with everything needed for a Server
   - :yellow_circle: start from https://gitlab.suse.de/mbologna/sumadocker/-/tree/saltcontainer
+    - uyuni server is starting. INstruction on how to deploy in podman are in: https://github.com/uyuni-project/uyuni/tree/containers/containers/srv/uyuni-container
+    - An initial attempt to deploy to a k3s cluster are in the file `uyuni.yaml`
   - :white_circle: find out which directories need to be mounted externally. Starting point: [HA paper](https://confluence.suse.com/download/attachments/553582603/SUSE_Manager_HA_Whitepaper.pdf?api=v2)
   - :yellow_circle: add a startup (Python?) script
   - :white_circle: try until it breaks
