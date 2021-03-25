@@ -37,9 +37,9 @@
   - :white_circle: try to skip packaging for one of the packages (eg. salt-broker) - sources straight from git to image
 
 3. create a "fat" container with everything needed for a Server
-  - :white_circle: start from https://gitlab.suse.de/mbologna/sumadocker/-/tree/saltcontainer
+  - :yellow_circle: start from https://gitlab.suse.de/mbologna/sumadocker/-/tree/saltcontainer
   - :white_circle: find out which directories need to be mounted externally. Starting point: [HA paper](https://confluence.suse.com/download/attachments/553582603/SUSE_Manager_HA_Whitepaper.pdf?api=v2)
-  - :white_circle: add a startup (Python?) script
+  - :yellow_circle: add a startup (Python?) script
   - :white_circle: try until it breaks
 
 4. try to slim down the Server container
