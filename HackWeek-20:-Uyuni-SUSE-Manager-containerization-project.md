@@ -115,6 +115,7 @@
 ```
 /srv/www/htdocs/pub/
 /var/cache/squid/
+/var/spool/rhn-proxy
 /var/log/
 ```
 
