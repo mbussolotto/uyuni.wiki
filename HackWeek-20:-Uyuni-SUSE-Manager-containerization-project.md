@@ -55,6 +55,7 @@
  - K8s [init containers](https://kubernetes.io/docs/concepts/workloads/pods/init-containers/)
  - How to [preseed a minion with an accepted key](https://docs.saltproject.io/en/latest/topics/tutorials/preseed_key.html)
  - For permanent storage use `volumes`. They are managed in docker/podman and get automatically the content of the directory in the image where it is mounted to. You need to update the owner of the mountpoint. Permission are taken from the original dir, but the ownership not.
+ - UID/GID are not static! To prevent having different in different containers or changing them after a rebuild we need to force the numbering. 
 
 ### Important Proxy directories and files
 
