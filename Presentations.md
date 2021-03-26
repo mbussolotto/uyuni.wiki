@@ -1,5 +1,10 @@
 # Uyuni Community Hours
 
+## 26.02.2021
+
+* [Agenda and What's new in Uyuni 2021.02](https://www.slideshare.net/UyuniProject/uyuni-community-hours-26022021)
+* uyuni-cli PoC
+
 ## 29.01.2021
 
 * [Agenda and What's new in Uyuni 2021.01](https://www.slideshare.net/UyuniProject/uyuni-community-hours-29012021)
