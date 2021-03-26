@@ -1,5 +1,11 @@
 # Uyuni Community Hours
 
+## 26.03.201
+
+* Agenda, Help us testing ARM and More Uyuni clients (Pau/Julio Hackweeh project
+* Uyuni in containers project
+* Salt SLP
+
 ## 26.02.2021
 
 * [Agenda and What's new in Uyuni 2021.02](https://www.slideshare.net/UyuniProject/uyuni-community-hours-26022021)
