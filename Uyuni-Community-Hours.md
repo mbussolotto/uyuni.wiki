@@ -12,8 +12,8 @@ Invitations are sent to the [announce](https://lists.opensuse.org/archives/list/
 
 * ~Uyuni 2021.03~
 * Give us a helping ARM! (Julio)
-* Amazon Linux and Alma Linux on Uyuni (Julio)
-* Alibaba Cloud Linux on Uyuni (Pau)
+* Amazon and Alma Linux as Uyuni Clients​ (Julio)
+* Alibaba Cloud Linux as Uyuni Clients (Pau)
 * Uyuni in containers project (Silvio)
 * Salt LSP (Cédric + Dan)
 
