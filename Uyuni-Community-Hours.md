@@ -11,7 +11,6 @@ Invitations are sent to the [announce](https://lists.opensuse.org/archives/list/
 # Agenda for 2021.03.26
 
 * ~Uyuni 2021.03~
-* Retracted patches (Franky)
 * Give us a helping ARM! (Julio)
 * Amazon Linux and Alma Linux on Uyuni (Julio)
 * Alibaba Cloud Linux on Uyuni (Pau)
@@ -19,6 +18,8 @@ Invitations are sent to the [announce](https://lists.opensuse.org/archives/list/
 * Salt LSP (Cédric + Dan)
 
 # Agenda for 2021.04.30
+
+* Retracted patches (Franky)
 
 # Agenda for 2021.05.28
 
