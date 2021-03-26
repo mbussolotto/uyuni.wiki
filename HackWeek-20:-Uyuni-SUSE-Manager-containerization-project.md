@@ -139,3 +139,7 @@
 
 ## Open Questions
  - does it make sense to send traceback emails? Specifically from the Proxy?
+
+## Summary
+
+A short summary can be found [here](https://github.com/uyuni-project/uyuni/wiki/HackWeek-20:-Uyuni-SUSE-Manager-containerization-project---Summary)
