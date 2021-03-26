@@ -31,9 +31,9 @@
 
 2. try to slim down the Proxy container
   - :white_circle: remove traditional stack processes/packages, if possible
-  - :white_circle: split out a first component (eg. salt-broker) into another container. In parallel:
-    - :white_circle: try orchestration with Podman
-    - :white_circle: try orchestration with k3s/Helm
+  - :green_circle: split out a first component (eg. salt-broker) into another container. In parallel:
+    - :green_circle: try orchestration with Podman
+    - :green_circle: try orchestration with k3s/Helm
   - :white_circle: try to skip packaging for one of the packages (eg. salt-broker) - sources straight from git to image
 
 3. create a "fat" container with everything needed for a Server
