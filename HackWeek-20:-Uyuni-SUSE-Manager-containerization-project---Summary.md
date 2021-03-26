@@ -18,8 +18,9 @@ and implementation doing things different.
 
 2. We have a lot of required dependencies which bring us more than we need.
 
-   Example: A Container for taskomatic. taskomatic is executing tasks and
-   sometimes scripts. We need dependencies to:
+   Example: A Container for taskomatic.
+
+   Taskomatic is executing tasks and sometimes scripts. We need dependencies to:
 
    - spacewalk-java : all the tomcat libs are used in taskomatic as well
    - all the external java lib dependencies
