@@ -4,7 +4,7 @@
 
 * [Agenda, Help us testing ARM and More Uyuni clients (Pau/Julio Hackweeh project)](https://www.slideshare.net/UyuniProject/uyuni-community-hours-26032021/UyuniProject/uyuni-community-hours-26032021)
 * Uyuni in containers project
-* [Language Server Protocol for Salt States](https://www.slideshare.net/UyuniProject/language-server-protocol-for-salt-states/UyuniProject/language-server-protocol-for-salt-states)
+* [Language Server Protocol for Salt States](https://www.slideshare.net/UyuniProject/language-server-protocol-for-salt-states-245133712)
 
 ## 26.02.2021
 
