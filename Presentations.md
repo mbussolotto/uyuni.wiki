@@ -1,6 +1,6 @@
 # Uyuni Community Hours
 
-## 26.03.201
+## 26.03.2021
 
 * [Agenda, Help us testing ARM and More Uyuni clients (Pau/Julio Hackweeh project)](https://www.slideshare.net/UyuniProject/uyuni-community-hours-26032021/UyuniProject/uyuni-community-hours-26032021)
 * Uyuni in containers project
