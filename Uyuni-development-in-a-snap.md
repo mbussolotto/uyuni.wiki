@@ -22,7 +22,7 @@ E. g. in my case that results in: https://build.opensuse.org/project/show/home:p
 
 If you will be modifying the client tools (either traditional stack or Salt stack), then do the same for the whatever client tools OBS project you will be modifying. E. g. for CentOS 7:
 1. Create fork of Uyuni Master CentOS 7 client tools in a new subproject of your project (e. g. home:pagarcia:hackweek20:CentOS7-Client-Tools):
-> for I in systemsmanagement:Uyuni:Master:CentOS7-Uyuni-Client-Tools; do \`osc branch --nodevelproject systemsmanagement:Uyuni:Master:CentOS7-Uyuni-Client-Tools home:pagarcia:hackweek20:CentOS7-Client-Tools\`; done
+> for I in ``osc ls systemsmanagement:Uyuni:Master:CentOS7-Uyuni-Client-Tools``; do osc branch --nodevelproject systemsmanagement:Uyuni:Master:CentOS7-Uyuni-Client-Tools home:pagarcia:hackweek20:CentOS7-Client-Tools; done
 2. To avoid submitting Salt to two places (home:pagarcia:hackwek20 -for the Server- and home:pagarcia:hackweek20:CentOS7-Client-Tools -for the client tools-), delete the salt package in home:pagarcia:hackweek20:CentOS7-Client-Tools and branch it from the Server OBS repo: `osc branch home:pagarcia:hackwek20 salt home:pagarcia:hackweek20:CentOS7-Client-Tools`
 3. Modify `/etc/rhn/spacewalk-common-channels.ini` to take the client tools from your OBS repository. Otherwise, you will noticed very weird interactions because Salt on the Uyuni Server side will contain the changes you made, but Salt on the client side will not.
 
