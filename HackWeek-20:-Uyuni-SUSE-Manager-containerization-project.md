@@ -11,7 +11,6 @@
 3. learn about containerized application deployment ([helm](https://helm.sh/))
 4. learn about roadblocks in delivering Uyuni as containers
 
-
 ## Conventions
  * all development happens on [the Uyuni `containers` branch/PR](https://github.com/uyuni-project/uyuni/pull/3451)
  * all new files are to be added in the `containers/` directory, for now
@@ -30,19 +29,19 @@
   - :green_circle: ensure the Proxy container can be killed and restarted. With the same mount points and parameters, it should come back to full functionality ("proto-HA")
 
 2. try to slim down the Proxy container
-  - :white_circle: remove traditional stack processes/packages, if possible
+  - :green_circle: remove traditional stack processes/packages, if possible
   - :green_circle: split out a first component (eg. salt-broker) into another container. In parallel:
     - :green_circle: try orchestration with Podman
     - :green_circle: try orchestration with k3s/Helm
   - :white_circle: try to skip packaging for one of the packages (eg. salt-broker) - sources straight from git to image
 
 3. create a "fat" container with everything needed for a Server
-  - :yellow_circle: start from https://gitlab.suse.de/mbologna/sumadocker/-/tree/saltcontainer
-    - uyuni server is starting. INstruction on how to deploy in podman are in: https://github.com/uyuni-project/uyuni/tree/containers/containers/srv/uyuni-container
+  - :green_circle: start from https://gitlab.suse.de/mbologna/sumadocker/-/tree/saltcontainer
+    - uyuni server is starting. Instructions on how to deploy in podman are in: https://github.com/uyuni-project/uyuni/tree/containers/containers/srv/uyuni-container
     - An initial attempt to deploy to a k3s cluster are in the file `uyuni.yaml`
   - :white_circle: find out which directories need to be mounted externally. Starting point: [HA paper](https://confluence.suse.com/download/attachments/553582603/SUSE_Manager_HA_Whitepaper.pdf?api=v2)
-  - :yellow_circle: add a startup (Python?) script
-  - :white_circle: try until it breaks
+  - :green_circle: add a startup (Python?) script
+  - :white_circle: test until it breaks!
 
 4. try to slim down the Server container
   - :white_circle: carve PostgreSQL out. Try Postgres-in-containers or outside of them
