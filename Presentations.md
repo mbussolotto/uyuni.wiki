@@ -6,6 +6,8 @@
 * Uyuni in containers project
 * [Language Server Protocol for Salt States](https://www.slideshare.net/UyuniProject/language-server-protocol-for-salt-states-245133712)
 
+Video recording in YouTube: https://youtu.be/eVeyY2k0YhU
+
 ## 26.02.2021
 
 * [Agenda and What's new in Uyuni 2021.02](https://www.slideshare.net/UyuniProject/uyuni-community-hours-26022021)
