@@ -10,6 +10,9 @@ Here is how to get started developing without sumaform, just by manually creatin
 
 2. Fork all of the packages of Uyuni master into your own OBS project: 
 <pre>for I in `osc ls systemsmanagement:Uyuni:Master`; do osc branch --nodevelproject systemsmanagement:Uyuni:Master $I home:pagarcia:hackweek20</pre>
+
+OBS typically updates the forks when there are changes in the original project (systemsmanagement:Uyuni:Master). We do not want that because it would smash the precious code we are going to write. We can avoid OBS smashing our code by using `--nodevelproject` parameter.
+
 E. g. in my case that results in: https://build.opensuse.org/project/show/home:pagarcia:hackweek20). 
 
 3. Copy the projectconfig and meta from https://build.opensuse.org/project/show/systemsmanagement:Uyuni:Master to your fork's to make sure everything builds.
