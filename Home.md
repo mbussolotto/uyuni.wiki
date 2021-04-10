@@ -45,6 +45,7 @@ Welcome to the Uyuni wiki!
 * [[Performance and scalability questionnaire]]
 * [[Cluster Provider Development|Cluster-Provider-development]]
 * [[Channel Subscribing Flow|Channel-subscribe-flow]]
+* [[Package Dependency Handling|Package-dependencies]]
 
 ## Enablement
 
