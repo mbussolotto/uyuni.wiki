@@ -23,7 +23,7 @@ That list includes most of the enterprise Linux distributions, which is what Uyu
 This section includes RPM or DEB-based Linux distros. These should be easy to support since Uyuni already knows the RPM and DEB format.
 
 * Univention Corporate Server (Debian-based)
-* Proxmox (Debian-based)
+* Proxmox (Debian-based) https://pve.proxmox.com/wiki/Package_Repositories
 * [McAfee Linux (CentOS-based)](https://www.mcafeelinux.org/)
 * Astra Linux CE (Debian-based)
 * Linux Mint (Ubuntu-based)
