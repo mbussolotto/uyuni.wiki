@@ -8,19 +8,17 @@ Link to meeting in [Microsoft Teams](https://teams.microsoft.com/l/meetup-join/1
 
 Invitations are sent to the [announce](https://lists.opensuse.org/archives/list/announce@lists.uyuni-project.org/), [users](https://lists.opensuse.org/archives/list/users@lists.uyuni-project.org/) and [devel](https://lists.opensuse.org/archives/list/devel@lists.uyuni-project.org/) mailing lists.
 
-# Agenda for 2021.03.26
+# Agenda for 2021.04.30
 
-* ~Uyuni 2021.03~
+* TBD
+
+
+# PAST EDITIONS
+
+## Agenda for 2021.03.26
+
 * Give us a helping ARM! (Julio)
 * Amazon Linux 2 and Alma Linux 8 as Uyuni Clients​ (Julio)
 * Alibaba Cloud Linux 2 as Uyuni Clients (Pau)
 * Uyuni in containers project (Silvio)
 * Salt LSP (Cédric + Dan)
-
-# Agenda for 2021.04.30
-
-* Retracted patches (Franky)
-
-# Agenda for 2021.05.28
-
-# Agenda for 2021.06.25
