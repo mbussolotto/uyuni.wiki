@@ -10,8 +10,10 @@ Invitations are sent to the [announce](https://lists.opensuse.org/archives/list/
 
 # Agenda for 2021.04.30
 
-* TBD
+* Where do my states come from? (Can)
+* (more to be added)
 
+Meeting link: [Microsoft Teams](https://teams.microsoft.com/l/meetup-join/19%3ameeting_MzYzMzY2MDQtNjQwYS00MDIwLWIxNzEtYTE5MDEzM2RmMTYw%40thread.v2/0?context=%7b%22Tid%22%3a%22f7a17af6-1c5c-4a36-aa8b-f5be247aa4ba%22%2c%22Oid%22%3a%2283d1ce03-a2c8-4530-8955-02fbc59cb7d6%22%7d)
 
 # PAST EDITIONS
 
@@ -22,3 +24,5 @@ Invitations are sent to the [announce](https://lists.opensuse.org/archives/list/
 * Alibaba Cloud Linux 2 as Uyuni Clients (Pau)
 * Uyuni in containers project (Silvio)
 * Salt LSP (Cédric + Dan)
+
+Recording: [YouTube](https://www.youtube.com/watch?v=eVeyY2k0YhU)
