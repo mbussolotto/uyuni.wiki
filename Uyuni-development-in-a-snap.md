@@ -4,6 +4,18 @@ While we generally advise developers to use sumaform to create development infra
 
 Here is how to get started developing without sumaform, just by manually creating your infrastructure. It's written in an informal tone because it was originally written in answer to a user in Gitter.
 
+# TL;DR
+
+What we are going to do is the following:
+
+1. Install Uyuni Stable to make sure all the dependencies, database, etc are set up correctly
+2. Deploy a development version of Uyuni **on top** of Uyuni Stable
+
+The reason to "prepare" the system first with Uyuni Stable is some of the pattern packages are not built by default for Uyuni development versions. Instead of trying to get those packages built, it's just easier to do this in two setps.
+
+Whenever you make changes in the code and want to try them, you can go directly to step 2 (deploy Uyuni development version), you only need step 1 (deploy Uyuni Stable) once.
+
+
 # How to manually set up your development infrastructure
 
 1. Install Uyuni Server Stable (2021.02 as of now)
