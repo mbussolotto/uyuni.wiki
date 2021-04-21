@@ -21,7 +21,7 @@ Whenever you make changes in the code and want to try them, you can go directly 
 1. Install Uyuni Server Stable (2021.02 as of now)
 
 2. Fork all of the packages of Uyuni master into your own OBS project: 
-<pre>for I in `osc ls systemsmanagement:Uyuni:Master`; do osc branch --nodevelproject systemsmanagement:Uyuni:Master $I home:pagarcia:hackweek20</pre>
+<pre>for I in `osc ls systemsmanagement:Uyuni:Master`; do osc branch --nodevelproject systemsmanagement:Uyuni:Master $I home:pagarcia:hackweek20; done</pre>
 
 OBS typically updates the forks when there are changes in the original project (systemsmanagement:Uyuni:Master). We do not want that because it would smash the precious code we are going to write. We can avoid OBS smashing our code by using `--nodevelproject` parameter.
 
