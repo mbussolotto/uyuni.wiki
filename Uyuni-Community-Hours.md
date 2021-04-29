@@ -10,7 +10,7 @@ Invitations are sent to the [announce](https://lists.opensuse.org/archives/list/
 
 # Agenda for 2021.04.30
 
-* Uyuni 2021.04
+* Uyuni 2021.04 (Julio)
 * Where do my states come from? (Can)
 * Retracted patches (Franky)
 * Calendar widget for maintenance windows (Pascal)
