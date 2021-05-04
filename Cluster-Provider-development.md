@@ -135,10 +135,10 @@ ui:
 
 The cluster provider must be packages as an `rpm`. See the `uyuni-cluster-provider-caasp` package as an example on how to do the packaging.
 
+## More details
 
+Look at the following Uyuni RFCs for full details:
 
-
-
-
-
-
+* [RFC#71: Cluster awareness](https://github.com/uyuni-project/uyuni-rfc/blob/master/accepted/00071-cluster_awareness.md) 
+* [RFC#67: CaaSP - Auto-disable skuba-update upon system bootstrap](https://github.com/uyuni-project/uyuni-rfc/blob/master/accepted/00067-caasp-disable-skuba-update.md)
+* [RFC#64: CaaSP nodes operation locking](https://github.com/uyuni-project/uyuni-rfc/blob/master/accepted/00064-caasp-nodes.md)
