@@ -8,7 +8,7 @@ Link to meeting in [Microsoft Teams](https://teams.microsoft.com/l/meetup-join/1
 
 Invitations are sent to the [announce](https://lists.opensuse.org/archives/list/announce@lists.uyuni-project.org/), [users](https://lists.opensuse.org/archives/list/users@lists.uyuni-project.org/) and [devel](https://lists.opensuse.org/archives/list/devel@lists.uyuni-project.org/) mailing lists.
 
-# Agenda for 201.05.28
+# Agenda for 2021.05.28
 
 * Uyuni 2021.05 (Julio)
 * Ansible integration (Pablo)
