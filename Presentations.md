@@ -1,5 +1,14 @@
 # Uyuni Community Hours
 
+## 30.04.2021
+
+* Uyuni 2021.04 (Julio)
+* Calendar widget for maintenance windows (Pascal)
+* Where do my states come from? (Can)
+* Retracted patches (Franky)
+
+Video recording in YouTube: https://youtu.be/TWVzzBSfFko
+
 ## 26.03.2021
 
 * [Agenda, Help us testing ARM and More Uyuni clients (Pau/Julio Hackweeh project)](https://www.slideshare.net/UyuniProject/uyuni-community-hours-26032021/UyuniProject/uyuni-community-hours-26032021)
