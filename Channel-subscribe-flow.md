@@ -2,7 +2,7 @@
 
 1. Schedule a `SubscribeChannelsAction` from the UI
 2. Taskomatic (`MinionActionExecutor`) will pick up the action at the scheduled time
-3. For each minion, generate new inactive channel access tokens (with the `valid` flag set to `false`) and persist these tokens into the db.
+3. For each minion, generate new inactive channel access tokens (with the `valid` flag set to `false`) and persist these tokens into the db. (`SaltServerActionService.subscribeChanelsAction`)
 4. Call `state.apply channels` and pass the new access tokens in the pillar data. This will create/update the zypper `.repo` files on the minion
 5. Commit immediately after calling `state.apply channels` to make sure the return event will find the tokens in the db
 6. The minion returns the result of applying the `channels` state. This is handled by Tomcat
