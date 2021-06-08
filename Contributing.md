@@ -57,10 +57,10 @@ Exceptions:
 
 Procedure:
 
-1. Check what packages your PR is changing. The easiest way is checking the folder `rel-eng/packages`. Each file there represent a package and contains the path used to build the package. Inside that path you will find a `<packagename>.changes` file.
+1. Check what packages your PR is changing. The easiest way is checking the folder `rel-eng/packages`. Each file there represent a package and contains the current version of the package, and the path for the package. Inside that path you will find a `<packagename>.changes` file. If you don't know what packages you are changing, you can also look at the files you changed, and go up in the directory structure until you find a `.changes` file.
 2. For each package, open its `.changes` file.
-3. Add your new entry on top. For example `- Fix taskomatic to avoid crashes when using Java 3000`. Do not add a header with the date, your name and your email.
-4. If the first line on the changes file is a separator (`-------------------------------------------------------------------`) make sure there's an empty line between the separator and your new entry.
+3. If the first line on the changes file is a separator (`-------------------------------------------------------------------`) make sure there's add an empty line on top
+4. Add your new entry on top. For example `- Fix taskomatic to avoid crashes when using Java 3000`. Do not add a header with the date, your name and your email.
 5. Make sure you commit the changes to the changelogs.
 
 ### Other repositories
