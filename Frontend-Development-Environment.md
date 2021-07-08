@@ -2,7 +2,7 @@
 
 Node and npm have to be installed:
 
-    zypper in nodejs8 
+    zypper in nodejs8 # nodejs10 works too
 
 http://download.opensuse.org/repositories/devel:/languages:/nodejs/openSUSE_Leap_15.1/
 
