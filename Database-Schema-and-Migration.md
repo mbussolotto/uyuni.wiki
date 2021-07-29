@@ -16,15 +16,12 @@ Following sections provide guidelines for each of these tasks.
 
 The spacewalk schema is located under spacewalk/schema/spacewalk in the source tree.
 
-There are 3 directories:
+There are 2 directories:
 
 * common
 * postgres
-* oracle
 
-All definitions that work on both databases are under common/. Those that can't be made in a compatible way (eg. complex stored procedures), go into postgres/ or oracle/. Triggers are DB specific.
-
-The table definitions that are under common, have to be in oracle format (eg. datatypes), as there is an automatic script that generates the postgres version out of it.
+Historically, we had plain SQL files that worked on both PostgreSQL and Oracle under under common/, and PosgtreSQL specifics in postgres/. At this point we only support Postgres, so those two will eventually be merged. For the time being please try to stick to standard SQL and put files in common/, when that is not possible use postgres/.
 
 Under each directory you will find 3 subdirectories:
 
@@ -40,18 +37,6 @@ Under spacewalk/schema/spacewalk/upgrade you will find upgrade paths for differe
 This path includes all the migration scripts which are executed in order to alter the schema into desired state for existing databases.
 Migration scripts can be seen as DML diffs for any schema change.
 For every change made in the schema, proper migration scripts must be added to the upgrade path under the correct (next) version (e.g. `susemanager-schema-4.0.12-to-susemanager-schema-4.0.13`).
-
-Oracle/Postgres conversion works in a similar way as schema definitions.
-The conversion from Oracle to Postgres is not run in **1.7**, so you will have to duplicate them for both databases.
-For **2.1** and later the conversion is done. You only need the duplication if the syntax is too different like for trigger or some _alter table_ statements.
-
-The scripts here are numbered and can contain a suffix .oracle or .postgres if they are specific to one database (eg. 001-add-rhnFooTable.sql.oracle).
-
-The postgres version has to contain a line like:
-
-    -- oracle equivalent source sha1 b14267384bc104605623a41b755e68e0103b5aa8
-
-Which is used by the build system to detect schemas where one was updated but not the other.
 
 # SUSE Manager schema maintenance process
 
@@ -70,16 +55,13 @@ First we create a migration directory which later needs to be renamed with the c
    $> mkdir susemanager-schema-next
 </pre>
 
-For development of Uyuni 4.0.13 we have the **susemanager-schema-4.0.12-to-susemanager-schema-4.0.13**
-directory.
-
 After every merge we need to do the following:
 
 * look for new upstream migrations in spacewalk-schema-&lt;oldversion&gt;-to-spacewalk-schema-&lt;nextversion&gt;
-* if the migration comes from SUSE Manager, because we 'upstreamed' a feature nothing is todo, otherwise:
+* if the migration comes from SUSE Manager, because we 'upstreamed' a feature, nothing needs to be done, otherwise:
 * copy new scripts to susemanager-schema-next
 * change the prefix number to keep the correct order
-* check, if we did changes on this table,package,procedure,function,whatever which need to be keept. If yes:
+* check, if we did changes on this table,package,procedure,function,whatever which need to be kept. If yes:
 * merge our changes into the update script
 
 ## List of Uyuni specific changes
