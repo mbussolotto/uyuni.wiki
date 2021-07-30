@@ -8,30 +8,39 @@ Link to meeting in [Microsoft Teams](https://teams.microsoft.com/l/meetup-join/1
 
 Invitations are sent to the [announce](https://lists.opensuse.org/archives/list/announce@lists.uyuni-project.org/), [users](https://lists.opensuse.org/archives/list/users@lists.uyuni-project.org/) and [devel](https://lists.opensuse.org/archives/list/devel@lists.uyuni-project.org/) mailing lists.
 
-# Agenda for 2021.08.30
+# Next edition
+
+## Agenda for 2021.08.27
+- 
+
+# Past editions
+
+## Agenda for 2021.07.30
 * Uyuni 2021.08 (Julio)
 * Ansible client bootstrapping and test mode (Franky and Can)
 * SCAP Audit UI changes (Pablo)
 * Inter-Server Synchronization version 2​ (Ricardo)
 * Pacemaker support for KVM and Xen virtual machines (Cedric)
 
-# PAST EDITIONS
+Recording: [YouTube](https://www.youtube.com/watch?v=yc527F7FqE0)
 
-# Agenda for 2021.06.25
+## Agenda for 2021.06.25
 
 * Uyuni 2021.06 (Julio)
 * Live patching filter templates (Can)
 
-# Agenda for 2021.05.28
+Recording: [YouTube](https://www.youtube.com/watch?v=kjDXrm2zRU4)
+
+## Agenda for 2021.05.28
 
 * Uyuni 2021.05 (Julio)
 * Ansible integration (Pablo)
 * Contrib repository (Jochen)
 * (more to be added)
 
-Meeting link: [Microsoft Teams](https://teams.microsoft.com/l/meetup-join/19%3ameeting_NDZmYWUyZWItMzhhOC00NWEzLWIxZWYtZDQ2MjA2MDNjZDA3%40thread.v2/0?context=%7b%22Tid%22%3a%22f7a17af6-1c5c-4a36-aa8b-f5be247aa4ba%22%2c%22Oid%22%3a%2283d1ce03-a2c8-4530-8955-02fbc59cb7d6%22%7d)
+Recording: [YouTube](https://www.youtube.com/watch?v=aqjMeS9ZViU)
 
-# Agenda for 2021.04.30
+## Agenda for 2021.04.30
 
 * Uyuni 2021.04 (Julio)
 * Calendar widget for maintenance windows (Pascal)
