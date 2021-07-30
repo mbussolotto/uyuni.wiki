@@ -8,7 +8,7 @@ Link to meeting in [Microsoft Teams](https://teams.microsoft.com/l/meetup-join/1
 
 Invitations are sent to the [announce](https://lists.opensuse.org/archives/list/announce@lists.uyuni-project.org/), [users](https://lists.opensuse.org/archives/list/users@lists.uyuni-project.org/) and [devel](https://lists.opensuse.org/archives/list/devel@lists.uyuni-project.org/) mailing lists.
 
-# Agenda for 2021.07.30
+# Agenda for 2021.08.30
 * Uyuni 2021.06 (Julio)
 * Ansible client bootstrapping and test mode (Franky and Can)
 * SCAP Audit UI changes (Pablo)
