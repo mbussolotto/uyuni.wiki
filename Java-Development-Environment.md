@@ -119,12 +119,18 @@ Some hints for docker:
 
 Instructions to run tests:
 
-* configure an `rhn.conf` file in `buildconf/test`. JUnit-specific minimal samples are provided for Oracle and Postgres in the same directory;
-* copy `spacewalk/spacewalk/config/usr/share/rhn/config-defaults` to `/usr/share/rhn/config-defaults`
-* create a directory `/var/log/rhn/`.
-* create a directory `/srv/susemanager` with correct privileges in order to let the user, the one who runs the tests, can write temporary files there.
+* configure an `rhn.conf` file in `buildconf/test`. JUnit-specific minimal samples are provided for Oracle and Postgres in the same directory.
+* create the directory `/usr/share/rhn/config-defaults`.
+* create the directory `/var/log/rhn/`.
+* create the directory `/srv/susemanager` with correct privileges in order to let the user, the one who runs the tests, can write temporary files there.
 * optionally, decide a subset of tests to include, a subset of tests to exclude, or both using globs in `buildconf/manager-test-excludes` and `buildconf/manager-test-includes`. By default all tests are included, except those that are broken beyond repair;
 * run `ant -f manager-build.xml test`.
+
+#### Troubleshooting
+
+1. `java.nio.file.attribute.UserPrincipalNotFoundException`  
+   Apply the following [patch](https://github.com/cbbayburt/uyuni/commit/43d05ed928c59c7a4de406a4336e44dfe22eaf98).
+1. Investigate logs in `/var/log/rhn/`.
 
 ### Optional: General Logging
 
