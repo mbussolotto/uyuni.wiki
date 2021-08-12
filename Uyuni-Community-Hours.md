@@ -11,7 +11,8 @@ Invitations are sent to the [announce](https://lists.opensuse.org/archives/list/
 # Next edition
 
 ## Agenda for 2021.08.27
-- 
+- Logs for Salt SSH minions (Julio)
+- Ansible client bootstrapping (Franky)
 
 # Past editions
 
