@@ -4,7 +4,7 @@ Uyuni Community Hours are held every last Friday of the month, at 4pm CET.
 
 The latest developments around Uyuni are presented and the community can ask question, provide feedback, request or suggest features or enhancements, etc to the Product Owner and members of the development team.
 
-Link to meeting in [Microsoft Teams](https://teams.microsoft.com/l/meetup-join/19%3Ameeting_MTI5ZGEyNzItNDY4MC00MDFkLTg0MTctODIwZmJmOWRiNzhm%40thread.v2/0?context=%7B%22Tid%22%3A%22f7a17af6-1c5c-4a36-aa8b-f5be247aa4ba%22%2C%22Oid%22%3A%22507f0242-e013-433a-9b6d-8f1969247649%22%2C%22MessageId%22%3A%220%22%7D)
+Link to meeting in [Microsoft Teams](https://teams.microsoft.com/l/meetup-join/19%3Ameeting_ZjZlMWI0OTctNGMxZi00YjdjLTgyOGItYmJhZTYzNDJkOTMx%40thread.v2/0?context=%7B%22Tid%22%3A%22f7a17af6-1c5c-4a36-aa8b-f5be247aa4ba%22%2C%22Oid%22%3A%22ef7551ee-a699-477f-9a10-57e435249cdd%22%2C%22MessageId%22%3A%220%22%7D)
 
 Invitations are sent to the [announce](https://lists.opensuse.org/archives/list/announce@lists.uyuni-project.org/), [users](https://lists.opensuse.org/archives/list/users@lists.uyuni-project.org/) and [devel](https://lists.opensuse.org/archives/list/devel@lists.uyuni-project.org/) mailing lists.
 
