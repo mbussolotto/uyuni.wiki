@@ -19,6 +19,7 @@ Invitations are sent to the [announce](https://lists.opensuse.org/archives/list/
 - Logs for Salt SSH minions (Julio)
 - Application Streams tab for modular channels (Michele Bussolotto)
 
+Recording: [YouTube](https://youtu.be/yc527F7FqE0)
 
 ## Agenda for 2021.07.30
 * Uyuni 2021.08 (Julio)
