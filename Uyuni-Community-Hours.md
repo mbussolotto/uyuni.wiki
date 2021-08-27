@@ -10,11 +10,15 @@ Invitations are sent to the [announce](https://lists.opensuse.org/archives/list/
 
 # Next edition
 
+## Agenda for 2021.09.24
+- Ansible client bootstrapping (Franky and Can)
+
+# Past editions
+
 ## Agenda for 2021.08.27
 - Logs for Salt SSH minions (Julio)
 - Application Streams tab for modular channels (Michele Bussolotto)
 
-# Past editions
 
 ## Agenda for 2021.07.30
 * Uyuni 2021.08 (Julio)
