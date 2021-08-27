@@ -12,7 +12,6 @@ Invitations are sent to the [announce](https://lists.opensuse.org/archives/list/
 
 ## Agenda for 2021.08.27
 - Logs for Salt SSH minions (Julio)
-- Ansible client bootstrapping (Franky)
 - Application Streams tab for modular channels (Michele Bussolotto)
 
 # Past editions
