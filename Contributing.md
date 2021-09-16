@@ -16,6 +16,7 @@ In particular:
 - All entries must start with a dash (-). You can add second-level using asterisks (*). Third-level or deeper bullet points are not defined, but in any case do NOT use asterisks for it.
 - If you add product names, use the right capitalization and format.
 - Use the rigth indentation for each line.
+- If you bump the package version because of changes from upstream, make sure the list of changes is on a second-level list
 
 Very important: the chagelogs must understandable for users, and relevant for them.
 
@@ -48,6 +49,12 @@ Use `*` instead of `+` for the second level list.
 * SLE Micro 5.2
 ```
 Wrong indentation
+```
+- Update to grafana 5.1.6
+- Refresh branding
+- Change authentication method to use LDAP by default
+```
+Changes for 5.1.6 should be on a second level list.
 
 ## Submitting to Git
 
