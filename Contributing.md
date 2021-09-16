@@ -32,7 +32,7 @@ What's that PR about?
 ```
 - Enable OpenSuSE 15.3 as a supported client
 ```
-Name is `openSUSE`
+Name is `openSUSE Leap`
 ```
 - cobbler20-setup was removed
 ```
