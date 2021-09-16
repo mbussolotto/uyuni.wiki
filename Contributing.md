@@ -2,7 +2,13 @@
 
 To know what piece of software is where, you can check https://www.uyuni-project.org/pages/source-code.html
 
-## Git
+## Changelogs
+
+All changelog entries must follow https://en.opensuse.org/openSUSE:Creating_a_changes_file_(RPM) (keep in mind packages at Git does not require your name and date, as explained below).
+
+
+
+## Submitting to Git
 
 We work with [Pull Requests](https://docs.github.com/en/free-pro-team@latest/github/collaborating-with-issues-and-pull-requests/about-pull-requests), so you need to be familiar with them and with the concept of [forking](https://docs.github.com/en/free-pro-team@latest/github/getting-started-with-github/fork-a-repo).
 
@@ -27,7 +33,7 @@ We work with [Pull Requests](https://docs.github.com/en/free-pro-team@latest/git
  
    **NOTE:** We plan to add automation to assign reviewers automatically.
 
-## Open Build Service (OBS)
+## Submitting to Open Build Service (OBS)
 
 There are some packages that we do not maintain in git repositories, but directly on OBS.
 
@@ -38,7 +44,7 @@ To update such packages we use [OBS branches](https://openbuildservice.org/help/
 1. Branch the package
 2. Checkout the package to your local computer.
 3. Change the package as needed (update sources, update patches, or update the SPEC, as applies)
-4. Use `osc vc` to add a new changelog entry. It has to be something useful for users.
+4. Use `osc vc` to add changelog entries. Remember the guidelines above.
 5. Commit your changes to your branched package (`osc ci -m "<message>")
 6. Create a SR (`osc sr` or do it from the web interface).
 
