@@ -79,7 +79,7 @@ We work with [Pull Requests](https://docs.github.com/en/free-pro-team@latest/git
  
    **NOTE:** We plan to add automation to assign reviewers automatically.
    
-### Changelog rules for Gitter
+### Changelog rules for packages at Git
 
 ##### uyuni-project/uyuni repository
 
