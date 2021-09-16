@@ -39,13 +39,13 @@ Name is `openSUSE Leap`
 Why?
 ```
 - Enable support for the following products:
-  + openSUSE 15.3
+  + openSUSE Leap 15.3
   + SLE Micro 5.2
 ```
 Use `*` instead of `+` for the second level list.
 ```
 - Enable support for the following products:
-* openSUSE 15.3
+* openSUSE Leap 15.3
 * SLE Micro 5.2
 ```
 Wrong indentation
