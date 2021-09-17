@@ -18,43 +18,50 @@ In particular:
 - Use the rigth indentation for each line.
 - If you bump the package version because of changes from upstream, make sure the list of changes is on a second-level list
 
-Very important: the chagelogs must understandable for users, and relevant for them.
+Very important: the changelogs must be understandable for users, and relevant for them.
 
 Some examples of wrong changelog entries:
 ```
 - Fixed a crash
 ```
 What crash?
+
 ```
 - Port PR #1165 from upstream
 ```
 What's that PR about?
+
 ```
 - Enable OpenSuSE 15.3 as a supported client
 ```
 Name is `openSUSE Leap`
+
 ```
 - cobbler20-setup was removed
 ```
 Why?
+
 ```
 - Enable support for the following products:
   + openSUSE Leap 15.3
   + SLE Micro 5.2
 ```
 Use `*` instead of `+` for the second level list.
+
 ```
 - Enable support for the following products:
 * openSUSE Leap 15.3
 * SLE Micro 5.2
 ```
 Wrong indentation
+
 ```
 - Update to grafana 5.1.6
 - Refresh branding
 - Change authentication method to use LDAP by default
 ```
 Changes for 5.1.6 should be on a second level list.
+
 
 ## Submitting to Git
 
@@ -64,7 +71,7 @@ We work with [Pull Requests](https://docs.github.com/en/free-pro-team@latest/git
 
    If this is not your first contribution: Go to your local clone and make sure your master branch is synced against `upstream`.
    
-2. Create an new branch from master.
+2. Create a new branch from master.
 
 3. Develop the feature or the bugfix on that branch: **code, tests and [changelogs](#git-changelogs)** (last two where applicable).
 
