@@ -11,6 +11,7 @@ Invitations are sent to the [announce](https://lists.opensuse.org/archives/list/
 # Next edition
 
 ## Agenda for 2021.09.24
+- Uyuni 2021.09 (Julio)
 - Ansible client bootstrapping (Franky and Can)
 
 # Past editions
