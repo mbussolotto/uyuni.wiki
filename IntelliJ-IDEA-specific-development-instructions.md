@@ -16,6 +16,9 @@
 
  - configure import organization rules consistent with the project:
    - click on *File* -> *Settings...* -> *Editor* -> *Code Style* -> *Java* -> *Imports*
+
+Either click on the cog icon > *Import Scheme* > *IntelliJ IDEA code style XML* and select the `<repo_root>/java/conf/intellij-codestyle.xml` file, or do the following changes:
+
      - check *Use single class import*
      - check *Layout static imports separately*
      - edit the *Import Layout* list to contain:
