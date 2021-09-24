@@ -23,6 +23,8 @@
        - *`<blank line>`*
        - *import com.redhat.rhn.**
        - *`<blank line>`*
+       - *import com.suse.**
+       - *`<blank line>`*
        - *import com.**
        - *`<blank line>`*
        - *import org.**
