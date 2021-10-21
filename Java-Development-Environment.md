@@ -162,7 +162,7 @@ You can also make DWR marshal Java exceptions to Javascript for easier debugging
 
 ### Optional: run Cucumber tests locally
 
-Cucumber tests (defined in [[their own GitHub project|https://github.com/SUSE/spacewalk-testsuite-base]]) are automatically triggered every few hours. A mail gets sent to the mailing list when those break.
+Cucumber tests (defined in [[testsuite directory|https://github.com/uyuni-project/uyuni/tree/master/testsuite]]) are automatically triggered every few hours. A mail gets sent to the mailing list when those break.
 
 If you want to test them out yourself, read this documentations here:
 
