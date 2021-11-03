@@ -10,11 +10,15 @@ Invitations are sent to the [announce](https://lists.opensuse.org/archives/list/
 
 # Next edition
 
+## Agenda for 2021.11.26
+- Uyuni 2021.11 (Julio)
+- 
+
+# Past editions
+
 ## Agenda for 2021.10.29
 - Prometheus Uyuni service discovery upstreamed (Witek)
 - Plans and progress for the Salt bundle (Viktor)
-
-# Past editions
 
 ## Agenda for 2021.09.24
 - Uyuni 2021.09 (Julio)
