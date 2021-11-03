@@ -20,9 +20,13 @@ Invitations are sent to the [announce](https://lists.opensuse.org/archives/list/
 - Prometheus Uyuni service discovery upstreamed (Witek)
 - Plans and progress for the Salt bundle (Viktor)
 
+Recording: [YouTube]()
+
 ## Agenda for 2021.09.24
 - Uyuni 2021.09 (Julio)
 - Ansible client bootstrapping (Franky and Can)
+
+Recording: [YouTube](https://www.youtube.com/watch?v=JqQRmU4Tt2s)
 
 ## Agenda for 2021.08.27
 - Logs for Salt SSH minions (Julio)
