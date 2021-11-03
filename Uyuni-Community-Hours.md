@@ -20,7 +20,7 @@ Invitations are sent to the [announce](https://lists.opensuse.org/archives/list/
 - Prometheus Uyuni service discovery upstreamed (Witek)
 - Plans and progress for the Salt bundle (Viktor)
 
-Recording: [YouTube]()
+Recording: [YouTube](https://www.youtube.com/watch?v=4UKp23qmJ3U)
 
 ## Agenda for 2021.09.24
 - Uyuni 2021.09 (Julio)
