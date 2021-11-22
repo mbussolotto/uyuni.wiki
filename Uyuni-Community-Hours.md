@@ -11,7 +11,9 @@ Invitations are sent to the [announce](https://lists.opensuse.org/archives/list/
 # Next edition
 
 ## Agenda for 2021.11.26
-- Uyuni 2021.11 (Julio)
+- Uyuni 2021.11/2021.12 (Julio)
+- Link to vendor security advisory in Patch details page (Thomas)
+- PAYG client support (Ricardo)
 - 
 
 # Past editions
