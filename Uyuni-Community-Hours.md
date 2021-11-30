@@ -10,13 +10,18 @@ Invitations are sent to the [announce](https://lists.opensuse.org/archives/list/
 
 # Next edition
 
-## Agenda for 2021.11.26
-- Uyuni 2021.11/2021.12 (Julio)
-- Link to vendor security advisory in Patch details page (Thomas)
-- PAYG client support (Ricardo)
+## Agenda for 2022.01.31
+- Uyuni 2022.01/2022.02
 - 
 
 # Past editions
+
+## Agenda for 2021.11.26
+- Uyuni 2021.12 (Julio)
+- Link to vendor security advisory in Patch details page (Thomas)
+- PAYG client support (Ricardo)
+
+Recording: [YouTube](https://www.youtube.com/watch?v=DbGM4YJYqUk)
 
 ## Agenda for 2021.10.29
 - Prometheus Uyuni service discovery upstreamed (Witek)
