@@ -87,7 +87,7 @@ Edit `obs-to-maven/obs-to-maven` and update the shebang to use Homebrew's Python
 ```
 
 # Creating a virtual machine
-- Download [the openSUSE Leap DVD image](https://software.opensuse.org/distributions/leap)
+- Download [the openSUSE Leap 15.3 DVD image](https://software.opensuse.org/distributions/leap)
 - Open VirtualBox and create a new VM via New → Expert mode
     - name: server
     - type: Linux
@@ -430,17 +430,7 @@ Note that there will be a delay between the machine starting and the operating s
 [Sumaform](https://github.com/uyuni-project/sumaform) is a collection of [Terraform](https://www.terraform.io/) configurations and scripts tailored for Uyuni and SUSE Manager.  
 On the host machine, download Terraform from Homebrew:
 ```
-$ brew fetch terraform@0.12
-```
-
-Homebrew ships Terraform with extended functionality disabled, so we need to edit the formula definition before installing it.
-```
-$ brew edit terraform@0.12
-```
-
-Find the env definition for `CGO_ENABLED`, turn it on, and then save and close the file.
-```
-ENV["CGO_ENABLED"] = "1"
+$ brew fetch terraform@1.0
 ```
 
 Add to your `.bashrc` or similar:
@@ -452,10 +442,10 @@ This turns on the [cgo resolver](https://golang.org/pkg/net/#hdr-Name_Resolution
 
 Source your rc or relaunch your terminal session to ensure the environment is correct.  
 
-Build Terraform from source and link it to your path. Linking needs to be forced because it isn't the latest version of the package, but it's the one that's currently supported for our purposes.
+Build Terraform from source and link it to your path.  
 ```
-$ brew install -s terraform@0.12
-$ brew link terraform@0.12 --force
+$ brew install -s terraform@1.0
+$ brew link terraform@1.0
 ```
 
 ## Configuring Sumaform
@@ -474,7 +464,7 @@ $ ln -sfn ../backend_modules/ssh backend
 ```
 
 Editing `main.tf` in an editor of your choice, fill in your SCC credentials in `cc_username` and `cc_password` in the base module.  
-If you only plan to use a fixed set of machines, you can fill in `images` in the base module to save space as well, for example `images = ["opensuse152o"]`
+If you only plan to use a fixed set of machines, you can fill in `images` in the base module to save space as well, for example `images = ["opensuse153o"]`
 
 Configure the `server` module as below:
 ```
