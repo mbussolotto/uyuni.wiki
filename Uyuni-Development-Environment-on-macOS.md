@@ -428,12 +428,8 @@ Note that there will be a delay between the machine starting and the operating s
 # Set up Sumaform on the host machine
 
 [Sumaform](https://github.com/uyuni-project/sumaform) is a collection of [Terraform](https://www.terraform.io/) configurations and scripts tailored for Uyuni and SUSE Manager.  
-On the host machine, download Terraform from Homebrew:
-```
-$ brew fetch terraform@1.0
-```
 
-Add to your `.bashrc` or similar:
+On the host machine, add to your `.bashrc` or similar:
 ```
 export GODEBUG=netdns=cgo
 ```
@@ -442,10 +438,11 @@ This turns on the [cgo resolver](https://golang.org/pkg/net/#hdr-Name_Resolution
 
 Source your rc or relaunch your terminal session to ensure the environment is correct.  
 
-Build Terraform from source and link it to your path.  
+Install [tfenv](https://github.com/tfutils/tfenv) from Homebrew, then install Terraform 1.0.10:
 ```
-$ brew install -s terraform@1.0
-$ brew link terraform@1.0
+$ brew install tfenv
+$ tfenv install 1.0.10
+$ tfenv use 1.0.10
 ```
 
 ## Configuring Sumaform
