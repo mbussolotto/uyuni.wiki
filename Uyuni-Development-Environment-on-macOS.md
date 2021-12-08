@@ -87,7 +87,7 @@ Edit `obs-to-maven/obs-to-maven` and update the shebang to use Homebrew's Python
 ```
 
 # Creating a virtual machine
-- Download [the openSUSE Leap 15.3 DVD image](https://software.opensuse.org/distributions/leap)
+- Download [the openSUSE Leap DVD image](https://software.opensuse.org/distributions/leap)
 - Open VirtualBox and create a new VM via New → Expert mode
     - name: server
     - type: Linux
