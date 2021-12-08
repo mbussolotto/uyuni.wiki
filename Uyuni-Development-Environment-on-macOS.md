@@ -104,7 +104,9 @@ Edit `obs-to-maven/obs-to-maven` and update the shebang to use Homebrew's Python
     - Storage → Controller: IDE → Empty
         - Select Optical drive: IDE Secondary Master
         - Click the blue disk icon to choose a disk file, insert the openSUSE image
-    - Network → Adapter 1 → Attached to: Bridged Adapter
+    - Network → Adapter 1
+        - Attached to: NAT
+        - Advanced → Adapter Type: Paravirtualized Network
 - Start the VM
 
 **Handy tips**
