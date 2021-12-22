@@ -124,7 +124,7 @@ Instructions to run tests:
 * create the directory `/var/log/rhn/`.
 * create the directory `/srv/susemanager` with correct privileges in order to let the user, the one who runs the tests, can write temporary files there.
 * optionally, decide a subset of tests to include, a subset of tests to exclude, or both using globs in `buildconf/manager-test-excludes` and `buildconf/manager-test-includes`. By default all tests are included, except those that are broken beyond repair;
-* run `ant -f manager-build.xml test-resport` inside java folder.
+* run `ant -f manager-build.xml test-report` inside java folder.
 * analyze results: enter in folder `java/test-results/html` and run the command `python3 -m http.server 8000`. Now you can open `http://localhost:8000` in browser.
 
 #### Troubleshooting
