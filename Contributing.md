@@ -15,7 +15,7 @@ In particular:
 - Limit your maximum line length to 67 characters.
 - All entries must start with a dash (-). You can add second-level using asterisks (*). Third-level or deeper bullet points are not defined, but in any case do NOT use asterisks for it.
 - If you add product names, use the right capitalization and format.
-- Use the rigth indentation for each line.
+- Use the right indentation for each line.
 - If you bump the package version because of changes from upstream, make sure the list of changes is on a second-level list
 
 Very important: the changelogs must be understandable for users, and relevant for them.
