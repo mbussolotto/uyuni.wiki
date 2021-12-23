@@ -11,7 +11,7 @@ What we are going to do is the following:
 1. Install Uyuni Stable to make sure all the dependencies, database, etc are set up correctly
 2. Deploy a development version of Uyuni **on top** of Uyuni Stable
 
-The reason to "prepare" the system first with Uyuni Stable is some of the pattern packages are not built by default for Uyuni development versions. Instead of trying to get those packages built, it's just easier to do this in two setps.
+The reason to "prepare" the system first with Uyuni Stable is some of the pattern packages are not built by default for Uyuni development versions. Instead of trying to get those packages built, it's just easier to do this in two steps.
 
 Whenever you make changes in the code and want to try them, you can go directly to step 2 (deploy Uyuni development version), you only need step 1 (deploy Uyuni Stable) once.
 
