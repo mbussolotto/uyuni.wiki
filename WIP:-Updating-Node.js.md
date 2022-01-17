@@ -6,3 +6,4 @@ Here's the checklist to update Node:
  - [ ] Update `engines.node` in [`susemanager-frontend/package.json`](https://github.com/uyuni-project/uyuni/blob/master/susemanager-frontend/package.json)
  - [ ] Update `node-version` in [all workflows in `.github/workflows` that require it](https://github.com/uyuni-project/uyuni/search?q=node-version)
  - [ ] Update Almalinux project config in [the project configuration in `systemsmanagement:Uyuni:Master`](https://build.opensuse.org/projects/systemsmanagement:Uyuni:Master/prjconf)
+ - [ ] Backport the changes where necessary
