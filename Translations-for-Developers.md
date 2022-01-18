@@ -16,7 +16,7 @@ Uyuni uses 2 different translation formats due to historical reasons:
 ### XLIFF Format
 
 The XLIFF translations are read from XML files.
-When you add a new string or want to change an existing string, please adapt only the `en_US` file.
+When you add a new string or want to change an existing string, please **adapt only the `en_US` file**.
 US english is our reference for all translations.
 
 All uyuni XLIFF translation files can be found in [java/code/src/com/redhat/rhn/frontend/strings/](https://github.com/uyuni-project/uyuni/tree/master/java/code/src/com/redhat/rhn/frontend/strings) in 5 different subdirectories:
@@ -36,5 +36,5 @@ Adding or changing strings is just an operation inside of the code directly.
 
 The keyword which is typically used is `_()` or `N_()`
 
-Do not change `.po` or `.pot` files manually. There are tools which do it and together with weblate special procedures must be used.
+**Do not change `.po` or `.pot` files manually**. There are tools which do it and together with weblate special procedures must be used.
 This will be done by the uyuni development team.
