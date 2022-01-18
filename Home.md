@@ -72,6 +72,7 @@ Welcome to the Uyuni wiki!
 
 * [[Translating Uyuni to your language|Translating-Uyuni-to-your-language]]: overview, parts, etc
 * [Uyuni project in WebLate](https://l10n.opensuse.org/projects/uyuni/)
+* [What Developers need to know about translations](https://github.com/uyuni-project/uyuni/wiki/Translations-for-Developers): What you need to know if you want to code and need to provide new translations or change existing translation strings
 
 # Pre-RFC
 Discussion topics that can become RFC in the future. 
