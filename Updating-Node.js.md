@@ -1,4 +1,4 @@
-[Node.js](https://nodejs.org/en/) is a build-time dependency for Uyuni's frontend. Node should be kept up-to-date with a stable version that's in long-term support (LTS), please see [Node's lifecycle](https://nodejs.org/en/about/releases/).  
+[Node.js](https://nodejs.org/en/) is a build-time dependency for Uyuni's frontend. Node should be kept up-to-date with a stable version that's in [long-term support (LTS)](https://nodejs.org/en/about/releases/).  
 
 Node follows a release cycle where even-numbered releases are stable and odd-numbered releases are unstable or experimental.  
 
