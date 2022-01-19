@@ -1,5 +1,9 @@
 [Node.js](https://nodejs.org/en/) is a build-time dependency for Uyuni's frontend. Node should be kept up-to-date with a stable version that's in long-term support (LTS), please see [Node's lifecycle](https://nodejs.org/en/about/releases/).  
 
+Node follows a release cycle where even-numbered releases are stable and odd numbered releases are unstable or experimental.  
+
+Shortly, **DO** update to Node 10.x, 12.x, 14.x etc. Do **NOT** update to 11.x, 13.x, 15.x etc.
+
 Here's the checklist to update Node:
 
  - [ ] Confirm that `nodejs-default` ([available in `nodejs-common`](https://build.opensuse.org/package/show/devel:languages:nodejs/nodejs-common)) includes at least the version you want to update to (should be no-op since `nodejs-default` tracks the LTS lifecycle)
