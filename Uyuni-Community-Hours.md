@@ -12,7 +12,7 @@ Invitations are sent to the [announce](https://lists.opensuse.org/archives/list/
 
 ## Agenda for 2022.01.31
 - Uyuni 2022.01/2022.02 (Julio)
-- Changing the proxy used for clients from the WebUI(Vladimir)
+- Changing the proxy used for clients from the WebUI (Vladimir)
 - ...
 
 # Past editions
