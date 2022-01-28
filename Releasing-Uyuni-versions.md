@@ -76,6 +76,7 @@ At the day you start the update:
     osc release systemsmanagement:Uyuni:Master:Ubuntu2004-Uyuni-Client-Tools
     osc release systemsmanagement:Uyuni:Master:Debian9-Uyuni-Client-Tools
     osc release systemsmanagement:Uyuni:Master:Debian10-Uyuni-Client-Tools
+    osc release systemsmanagement:Uyuni:Master:Debian11-Uyuni-Client-Tools
     ```
 10. Wait until all client tools are released.
 11. Enable https://ci.suse.de/view/Manager/view/Manager-Head/job/manager-Head-2obs/ to use `master` branch again.
