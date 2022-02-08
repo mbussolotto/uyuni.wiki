@@ -17,7 +17,8 @@ http://download.opensuse.org/repositories/devel:/languages:/nodejs/openSUSE_Leap
 Frontend proxy server that will serve all the local javascript files and proxy the rest for a chosen backend server.
 
     cd web/html/src
-    yarn proxy --server "https://server.tf.local"           (Don't forget about the https://)
+    # Don't forget about the https://
+    yarn proxy https://server.tf.local
 
 
 ## Frontend Server - React hot reload
