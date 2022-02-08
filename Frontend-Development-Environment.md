@@ -2,7 +2,10 @@
 
 Node and npm have to be installed:
 
-    zypper in nodejs8 # nodejs10 works too
+    zypper in nodejs14
+
+_Note: multiple node versions can be managed with [nvm](https://github.com/nvm-sh/nvm#intro). After having installed `nodejs14` the version used can be changed by_ `nvm use 14`
+
 
 http://download.opensuse.org/repositories/devel:/languages:/nodejs/openSUSE_Leap_15.1/
 
