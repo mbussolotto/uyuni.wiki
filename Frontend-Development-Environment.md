@@ -10,8 +10,6 @@ _Note: multiple node versions can be managed with [nvm](https://github.com/nvm-s
 http://download.opensuse.org/repositories/devel:/languages:/nodejs/openSUSE_Leap_15.1/
 
     npm install -g yarn
-    yarn global add webpack
-    yarn global add flow-bin@0.107.0
     cd web/html/src
     yarn install
 
