@@ -23,6 +23,9 @@ Welcome to the Uyuni wiki!
 * [[IntelliJ IDEA specific development instructions]]
 * [[Alternative Instructions|Development-Environment-Alternative-Instructions]] if you can't use sumaform
 
+## Ruby IDEs
+
+* [[RubyMine specific development instructions]]
 ## Frontend
 
   * [[Frontend Development Environment|Frontend-Development-Environment]]
