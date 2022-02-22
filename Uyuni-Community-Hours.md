@@ -11,6 +11,7 @@ Invitations are sent to the [announce](https://lists.opensuse.org/archives/list/
 # Next edition
 
 ## Agenda for 2022.02.25
+- Uyuni 2022.02 (Julio)
 - 
 
 # Past editions
