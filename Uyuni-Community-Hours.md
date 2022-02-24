@@ -13,7 +13,8 @@ Invitations are sent to the [announce](https://lists.opensuse.org/archives/list/
 ## Agenda for 2022.02.25
 - Uyuni 2022.02 (Julio)
 - Updates to Prometheus and the Prometheus Exporter (Witek)
-- 
+- ReportDB (Thomas)
+- Ubuntu patches with installation support (Kevin)
 
 # Past editions
 
