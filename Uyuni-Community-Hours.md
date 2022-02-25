@@ -20,7 +20,7 @@ Invitations are sent to the [announce](https://lists.opensuse.org/archives/list/
 - Report Database (Thomas)
 - Ubuntu patches with installation support (Kevin)
 
-Recording: Pending
+Recording: [YouTube](https://www.youtube.com/watch?v=D1J-FNyRyLk)
 
 ## Agenda for 2022.01.28
 - Uyuni 2022.01 (Julio)
