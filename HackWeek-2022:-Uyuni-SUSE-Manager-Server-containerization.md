@@ -1,3 +1,7 @@
+
+![logo-k3s-uyuni](https://user-images.githubusercontent.com/250541/159484715-a90579fb-5ad7-4ce1-968e-bf354d5d393b.svg)
+
+
 ## Logistics
 * **This is the right place to record progress and plans**
 * Slack for discussions
