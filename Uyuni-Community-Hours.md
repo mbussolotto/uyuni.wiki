@@ -14,6 +14,7 @@ Invitations are sent to the [announce](https://lists.opensuse.org/archives/list/
 - Surprise event
 - Uyuni 2022.03 (Julio)
 - Salt SSH with Salt Bundle (Victor)
+- Uyuni Proxy as containers (Cedric)
 
 # Past editions
 
