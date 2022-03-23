@@ -13,7 +13,7 @@ Invitations are sent to the [announce](https://lists.opensuse.org/archives/list/
 ## Agenda for 2022.03.25
 - Surprise event
 - Uyuni 2022.03 (Julio)
-- 
+- Salt SSH with Salt Bundle (Victor)
 
 # Past editions
 
