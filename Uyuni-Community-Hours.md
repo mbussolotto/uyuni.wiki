@@ -10,13 +10,19 @@ Invitations are sent to the [announce](https://lists.opensuse.org/archives/list/
 
 # Next edition
 
+## Agenda for 2022.04.29
+- Uyuni 2022.03 (Julio)
+- ...
+
+# Past editions
+
 ## Agenda for 2022.03.25
-- Surprise event
+- Uyuni Contributors of the year Awards (Julio)
 - Uyuni 2022.03 (Julio)
 - Salt SSH with Salt Bundle (Victor)
 - Uyuni Proxy as containers (Cedric)
 
-# Past editions
+Recording: [YouTube](https://www.youtube.com/watch?v=jH10UWDRB9o)
 
 ## Agenda for 2022.02.25
 - Uyuni 2022.02 (Julio)
