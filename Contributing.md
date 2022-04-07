@@ -126,8 +126,8 @@ To update such packages we use [OBS branches](https://openbuildservice.org/help/
 1. Branch the package
 2. Checkout the package to your local computer.
 3. Change the package as needed (update sources, update patches, or update the SPEC, as applies)
-4. Use `osc vc` to add changelog entries. Remember the guidelines above.
-5. Commit your changes to your branched package (`osc ci -m "<message>")
+4. Use `osc vc` to add changelog entries. Remember the guidelines above, in particular remember to [mention patches](https://en.opensuse.org/openSUSE:Creating_a_changes_file_(RPM)#Patches_changes)
+5. Commit your changes to your branched package (`osc ci -m "<message>"`)
 6. Create a SR (`osc sr` or do it from the web interface).
 
 # Help others
