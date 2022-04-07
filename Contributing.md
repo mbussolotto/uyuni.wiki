@@ -17,6 +17,7 @@ In particular:
 - If you add product names, use the right capitalization and format.
 - Use the right indentation for each line.
 - If you bump the package version because of changes from upstream, make sure the list of changes is on a second-level list
+- If you add/remove/change a patchfile, you need to [mention it](https://en.opensuse.org/openSUSE:Creating_a_changes_file_(RPM)#Patches_changes)
 
 Very important: the changelogs must be understandable for users, and relevant for them.
 
