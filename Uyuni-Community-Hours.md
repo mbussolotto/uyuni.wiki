@@ -12,7 +12,7 @@ Invitations are sent to the [announce](https://lists.opensuse.org/archives/list/
 
 ## Agenda for 2022.04.29
 - Uyuni 2022.04 (Julio)
-- ...
+- Technology Preview: Containerized Uyuni Proxy and Retail Branch Server (Cedric)
 
 # Past editions
 
