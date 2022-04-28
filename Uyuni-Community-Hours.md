@@ -14,6 +14,7 @@ Invitations are sent to the [announce](https://lists.opensuse.org/archives/list/
 - Uyuni 2022.04 (Julio)
 - Technology Preview: Containerized Uyuni Proxy and Retail Branch Server (Cedric)
 - HSTS available (Johannes)
+- Reporting Database improvements (Michael and Thomas)
 
 # Past editions
 
