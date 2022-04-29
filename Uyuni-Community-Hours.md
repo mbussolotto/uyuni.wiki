@@ -10,6 +10,11 @@ Invitations are sent to the [announce](https://lists.opensuse.org/archives/list/
 
 # Next edition
 
+## Agenda for 2022.05.27
+- 
+
+# Past editions
+
 ## Agenda for 2022.04.29
 - Uyuni 2022.04 (Julio)
 - Improved image management (Vladimir)
@@ -17,7 +22,7 @@ Invitations are sent to the [announce](https://lists.opensuse.org/archives/list/
 - HSTS available (Johannes)
 - Reporting Database improvements (Michael and Thomas)
 
-# Past editions
+Recording: [YouTube](www.youtube.com/watch?v=/Yb_863Nbwbk)
 
 ## Agenda for 2022.03.25
 - Uyuni Contributors of the year Awards (Julio)
