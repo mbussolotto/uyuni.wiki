@@ -15,6 +15,7 @@ Invitations are sent to the [announce](https://lists.opensuse.org/archives/list/
 - Technology Preview: Containerized Uyuni Proxy and Retail Branch Server (Cedric)
 - HSTS available (Johannes)
 - Reporting Database improvements (Michael and Thomas)
+- Improved image management (Vladimir)
 
 # Past editions
 
