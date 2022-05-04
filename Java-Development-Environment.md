@@ -55,10 +55,35 @@ When you get an error message like `Unable to find a javac compiler;`, then you 
     export JAVA_HOME=/usr/lib64/jvm/java-11-openjdk
 
 
-##### debian systems
+##### Debian systems
 
 For debian systems, you need to install java-packages, additionally to the pkg listed.
 Take the rpm, and convert it, install it with alien https://software.opensuse.org/package/javapackages-tools
+
+##### Mac OS X
+
+You can install Java, Python, ant, rpm, rsync via [Homebrew](https://brew.sh/):
+
+```
+brew install ant python rpm rsync
+```
+
+Then you can install obs-to-maven via pip:
+```
+wget https://github.com/uyuni-project/obs-to-maven/archive/refs/tags/v1.1.0.tar.gz
+tar xvf v1.1.0.tar.gz
+cd obs-to-maven-1.1.0
+pip3.9 install .
+```
+
+Get the project dependencies from the internal Ivy repository:
+
+    cd <path_to_spacewalk>/java
+    ant -f manager-build.xml ivy
+
+Compile a first version of the branding jar:
+
+    ant -f manager-build.xml refresh-branding-jar
 
 
 ___
