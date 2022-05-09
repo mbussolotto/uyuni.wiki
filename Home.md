@@ -49,6 +49,7 @@ Welcome to the Uyuni wiki!
 * [[Cluster Provider Development|Cluster-Provider-development]]
 * [[Channel Subscribing Flow|Channel-subscribe-flow]]
 * [[Package Dependency Handling|Package-dependencies]]
+* [[Writing Documentation for the API|Writing-documentation-for-the-API]]
 
 ## Enablement
 
