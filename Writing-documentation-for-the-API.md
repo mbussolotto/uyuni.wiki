@@ -63,11 +63,11 @@ Below is the list of tags that are used to write the API documentation.
 
 |Tag                    |Used in                        |Used to write|
 |-----------------------|-------------------------------|-------------|
-|`@xmlrpc.namespace`    |Handler                        |The namespace of the handler|
-|`@xmlrpc.doc`          |Handler, Method, Serializer    |Description of a handler or a method|
-|`@xmlrpc.param`        |Method                         |The name, type, and description of a parameter|
-|`@xmlrpc.returntype`   |Method                         |The return type and description of a method|
-|`@xmlrpc.ignore`       |Handler, Method                |To exclude a specific handler or method from the docs|
+|`@apidoc.namespace`    |Handler                        |The namespace of the handler|
+|`@apidoc.doc`          |Handler, Method, Serializer    |Description of a handler or a method|
+|`@apidoc.param`        |Method                         |The name, type, and description of a parameter|
+|`@apidoc.returntype`   |Method                         |The return type and description of a method|
+|`@apidoc.ignore`       |Handler, Method                |To exclude a specific handler or method from the docs|
 
 
 ## Macros
@@ -84,7 +84,7 @@ Different macros are allowed in different sections. In the listing below, the ma
 
 ### Parameter Macros
 
-These macros are used to describe a single parameter of an API method. For multiple parameters, the `@xmlrpc.param` tag must be repeated for each parameter.
+These macros are used to describe a single parameter of an API method. For multiple parameters, the `@apidoc.param` tag must be repeated for each parameter.
 
 For every input parameter, the parameter name is mandatory and must match the actual parameter name defined in the method's Java signature. Any mismatch will prevent the API documentation readers from using the method correctly.
 
@@ -99,8 +99,8 @@ Otherwise, `#param_desc` must be preferred.
 *Example*
 ```java
 /**
- * @xmlrpc.param #param("int", "channelId")
- * @xmlrpc.param #param_desc("string", "label", "the desired channel label")
+ * @apidoc.param #param("int", "channelId")
+ * @apidoc.param #param_desc("string", "label", "the desired channel label")
  /*
 ```
 
@@ -116,8 +116,8 @@ Otherwise, `#array_single_desc` must be preferred.
 *Example*
 ```java
 /**
- * @xmlrpc.param #array_single("int", "channelIds")
- * @xmlrpc.param #array_single_desc("string", "labels", "the list of desired channel labels")
+ * @apidoc.param #array_single("int", "channelIds")
+ * @apidoc.param #array_single_desc("string", "labels", "the list of desired channel labels")
  /*
 ```
 
@@ -134,12 +134,12 @@ Since an object (struct) is a type of its own, no additional type definition is 
 *Example*
 ```java
 /**
- * @xmlrpc.param
+ * @apidoc.param
  *   #array_begin("channelProperties")
  *     <struct definition goes here>
  *   #array_end()
  *
- * @xmlrpc.param
+ * @apidoc.param
  *   #array_begin_desc("props", "the list of channel properties")
  *     <struct definition goes here>
  *   #array_end() 
@@ -162,7 +162,7 @@ Struct macros may contain other struct macros in a nested structure.
 *Example*
 ```java
 /**
- * @xmlrpc.param
+ * @apidoc.param
  *   #struct_begin("systemProperties")
  *     #prop_desc("int", "sid", "the system ID")
  *     #prop_desc("string", "label", "the system label")
@@ -175,7 +175,7 @@ If the object definition is used as a sub-element inside an array, the parameter
 *Example*
 ```java
 /**
- * @xmlrpc.param
+ * @apidoc.param
  *   #array_begin("channelProperties")     // Parameter name in the top-level element
  *     #struct_begin("channel properties") // Description of an element of the array
  *       #prop("int", "channelId")
@@ -200,7 +200,7 @@ These macros define a single property of an object (struct). They must be enclos
 *Example*
 ```java
 /**
- * @xmlrpc.param
+ * @apidoc.param
  *   #struct_begin("properties")
  *     #prop("int", "id")
  *
@@ -233,7 +233,7 @@ Since a struct is a unique type by its own, `#return_array_begin` does not defin
 *Example*
 ```java
 /**
- * @xmlrpc.returntype
+ * @apidoc.returntype
  *   #return_array_begin()
  *     #struct_begin("system details")
  *       #prop_desc("int", "sid", "the system ID")
@@ -253,13 +253,13 @@ When these parameter macros are used as a return type, their second parameter is
 *Example*
 ```java
 /**
- * @xmlrpc.returntype #array_single("string", "the list of channel labels")
+ * @apidoc.returntype #array_single("string", "the list of channel labels")
  */
 ```
 *Example*
 ```java
 /**
- * @xmlrpc.returntype
+ * @apidoc.returntype
  *   #struct_begin("system details")
  *     #prop_desc("int", "sid", "the system ID")
  *     #prop("string", "hostname")
@@ -269,19 +269,19 @@ When these parameter macros are used as a return type, their second parameter is
 *Example*
 ```java
 /**
- * @xmlrpc.returntype #param("int", "the system ID")
+ * @apidoc.returntype #param("int", "the system ID")
  */
 ```
 
 
 ### Serializer Macros
 
-Serializers are special Java classes that serialize arbitrary data returned from the API methods into custom objects. Since every serializer outputs some object, they are documented with `#struct_begin` inside of a `@xmlrpc.doc` tag.
+Serializers are special Java classes that serialize arbitrary data returned from the API methods into custom objects. Since every serializer outputs some object, they are documented with `#struct_begin` inside of a `@apidoc.doc` tag.
 
 *Example*
 ```java
 /**
- * @xmlrpc.doc
+ * @apidoc.doc
  * #struct_begin("activation key")
  *   #prop("string", "key")
  *   #prop("string", "description")
@@ -306,7 +306,7 @@ These set of macros are used to specify a finite list of valid values for any gi
 *Example*
 ```java
 /**
- * @xmlrpc.param
+ * @apidoc.param
  *   #param_desc("string", "contact_method", "the contact method for the system")
  *   #options()
  *     #item("default")
@@ -314,7 +314,7 @@ These set of macros are used to specify a finite list of valid values for any gi
  *     #item_desc("ssh-push-tunnel", "push via SSH tunnel")
  *   #options_end()
  *
- * @xmlrpc.param
+ * @apidoc.param
  *   #array_single("string", "entitlements")
  *   #options()
  *     #item("container_build_host")
@@ -334,7 +334,7 @@ This macro is a shortcut to define the "session key" parameter that is usually t
 *Example*
 ```java
 /**
- * @xmlrpc.param #session_key()
+ * @apidoc.param #session_key()
  */
 ```
 
@@ -346,7 +346,7 @@ This macro is a shortcut to specify the common return type of `int`, where a suc
 *Example*
 ```java
 /**
- * @xmlrpc.returntype #return_int_success()
+ * @apidoc.returntype #return_int_success()
  */
 ```
 
@@ -363,18 +363,18 @@ The `$date` constant can be used with any macro that expects a type parameter. T
 *Example*
 ```java
 /**
- * @xmlrpc.param("$date", "executionDate")
+ * @apidoc.param("$date", "executionDate")
  */
 ```
 
 
 #### `$<serializerClass>`
 
-The API documentation of any serializer can be placed anywhere by placing their name following the "$" character. These constants are mostly used with the `@xmlrpc.returntype` tag.
+The API documentation of any serializer can be placed anywhere by placing their name following the "$" character. These constants are mostly used with the `@apidoc.returntype` tag.
 
 *Example*
 ```java
 /**
- * @xmlrpc.returntype $SystemOverviewSerializer
+ * @apidoc.returntype $SystemOverviewSerializer
  */
 ```
