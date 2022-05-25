@@ -79,6 +79,7 @@ Either click on the cog icon > *Import Scheme* > *IntelliJ IDEA code style XML* 
    - set the following values for properties:
      - `checkstyle.cache.file`: `<PATH_TO>/spacewalk/java/build/checkstyle.cache.src`
      - `checkstyle.header.file`: `<PATH_TO>/spacewalk/java/buildconf/LICENSE.txt`
+     - `checkstyle.suppressions.file`: `<PATH_TO>/spacewalk/java/buildconf/checkstyle-suppressions.xml`
      - `javadoc.lazy`: `false`
      - `javadoc.method.scope`: `public`
      - `javadoc.type.scope`: `package`
