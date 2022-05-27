@@ -10,12 +10,17 @@ Invitations are sent to the [announce](https://lists.opensuse.org/archives/list/
 
 # Next edition
 
+## Agenda for 2022.06.24
+-
+
+# Past editions
+
 ## Agenda for 2022.05.27
 - Uyuni 2022.05: What's new? (Julio)
 - Uyuni 2022.06: What will be new? (Julio)
 - Technology Preview: JSON over HTTP API (Can)
 
-# Past editions
+Recording: [YouTube](https://www.youtube.com/watch?v=[Yb_863Nbwbk](https://youtu.be/Yb_863Nbwbk))
 
 ## Agenda for 2022.04.29
 - Uyuni 2022.04 (Julio)
