@@ -29,7 +29,7 @@ Recording: [YouTube](https://www.youtube.com/watch?v=[Yb_863Nbwbk](https://youtu
 - HSTS available (Johannes)
 - Reporting Database improvements (Michael and Thomas)
 
-Recording: [YouTube](https://www.youtube.com/watch?v=Yb_863Nbwbk)
+Recording: [YouTube](https://www.youtube.com/watch?v=Yb_863Nbwb)
 
 ## Agenda for 2022.03.25
 - Uyuni Contributors of the year Awards (Julio)
