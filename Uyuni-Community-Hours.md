@@ -20,7 +20,7 @@ Invitations are sent to the [announce](https://lists.opensuse.org/archives/list/
 - Uyuni 2022.06: What will be new? (Julio)
 - Technology Preview: JSON over HTTP API (Can)
 
-Recording: [YouTube](https://www.youtube.com/watch?v=[Yb_863Nbwbk](https://youtu.be/Yb_863Nbwbk))
+Recording: [YouTube](https://www.youtube.com/watch?v=cv4yQB_Wrxw)
 
 ## Agenda for 2022.04.29
 - Uyuni 2022.04 (Julio)
