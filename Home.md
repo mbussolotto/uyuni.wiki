@@ -64,6 +64,7 @@ Welcome to the Uyuni wiki!
 ## Designer's UIX Setup Guides
 
 * [[Design guideline]]
+* [[Add a font icon]]
 
 
 
