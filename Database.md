@@ -12,6 +12,35 @@ To continuously log active queries to a file, use:
 while sleep 1; do spacewalk-sql --select-mode - <<<"SELECT pid, age(clock_timestamp(), query_start), usename, query FROM pg_stat_activity WHERE query != '<IDLE>' AND query NOT ILIKE '%pg_stat_activity%' ORDER BY query_start DESC;" | tee -a /tmp/query.log; done
 ```
 
+## HOWTO monitor currently open Postgres connections
+
+### TCP socket connections
+
+```sh
+netstat --numeric-ports | grep localhost:5432 | awk '{print $5}' | grep -v localhost:5432 | awk -F ':' '{print $2 "/tcp"}' | xargs fuser 2>/dev/null | tr ' ' '\n' | xargs -L 1 ps -o args --no-headers -p
+```
+
+Detail:
+ * get the active TCP connections to Postgres: `netstat --numeric-ports | grep localhost:5432`;
+ * filter only the outgoing ones (being on localhost you will see both incoming and outgoing, so you basically have to discard one half of the lines): `awk '{print $5}' | grep -v localhost:5432`;
+ * get the (unique, source) port numbers: `awk -F ':' '{print $2 "/tcp"}'`;
+ * get the PIDs of processes using those ports: `xargs fuser 2>/dev/null | tr ' ' '\n'`;
+ * get those PIDs full command line: `xargs -L 1 ps -o args --no-headers -p`.
+
+Those should all be Java processes coming from Taskomatic, Tomcat or the search process. Each of those processes has a pool with 5 (minimum) to 20 (maximum) connections. See: `/usr/share/rhn/config-defaults/rhn_hibernate.conf`
+
+### Unix socket connections
+
+```sh
+fuser /tmp/.s.PGSQL.5432 2>/dev/null | tr ' ' '\n' | xargs -L 1 ps -o args --no-headers -p
+```
+
+Note that the kernel will not let you know who is using the socket besides Postgres itself. For reference:
+
+Credits: http://unix.stackexchange.com/questions/16300/whos-got-the-other-end-of-this-unix-socketpair
+
+2-3 of these are taken by jabberd and the rest by httpd (Python and Perl server-side components). Every `httpd` subprocess consumes one.
+
 ## HOWTO log slow queries
 
 Add [log_min_duration_statement](https://www.postgresql.org/docs/12/runtime-config-logging.html#GUC-LOG-MIN-DURATION-STATEMENT) to the configuration file and reload it:
