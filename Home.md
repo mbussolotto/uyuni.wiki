@@ -50,7 +50,7 @@ Welcome to the Uyuni wiki!
 * [[Channel Subscribing Flow|Channel-subscribe-flow]]
 * [[Package Dependency Handling|Package-dependencies]]
 * [[Writing Documentation for the API|Writing-documentation-for-the-API]]
-* [[Getting a Ruby stack trace]]
+* [[Getting a Ruby thread dump]]
 * [[Challenging and Rewarding Bug Stories|Challenging-and-Rewarding-Bug-Stories]]
 
 ## Enablement
