@@ -24,7 +24,7 @@ This is a description of how to setup [Visual Studio Code](https://code.visualst
 
 1. Navigate to the "Run and Debug" view (find it as the 4th entry on the main menu).
 2. Click the link there to edit the `launch.json` file, or click the settings icon to open `launch.json`.
-3. Create configuration entries like this, using a hostname matching your environment:
+3. Check if the hostname in the debug configurations is actually matching your environment:
 ```json
 {
     "version": "0.2.0",
@@ -47,3 +47,10 @@ This is a description of how to setup [Visual Studio Code](https://code.visualst
 }
 ```
 4. From the dropdown menu next to "Run and Debug", choose the configuration and start by clicking the green arrow. The usual debugging options appear on top after connecting to the VM (step over, step into, disconnect, etc.), and breakpoints can be used.
+
+## Running unit tests
+
+1. Create a config file from [the template](https://github.com/uyuni-project/uyuni/blob/master/java/buildconf/test/rhn.conf.postgresql-example) in `java/buildconf/test`: `cp rhn.conf.postgresql-example rhn.conf`
+2. Edit it and set [`db_host`](https://github.com/uyuni-project/uyuni/blob/master/java/buildconf/test/rhn.conf.postgresql-example#L6) to match it with your environment, e.g. `server.tf.local`.
+3. In the editor, open the Java file that contains the unit tests that you want to run.
+4. Click on the arrow next to the class or test method definitions, the test(s) will launch in the `Testing` view.
