@@ -12,7 +12,7 @@ Invitations are sent to the [announce](https://lists.opensuse.org/archives/list/
 
 ## Agenda for 2022.06.24
 - Uyuni 2022.06: What's new?​ (Julio)
-- Welcome, Santosh! (Julio)
+- Welcome, Santosh! (Julio, Santosh)
 - Uyuni 2022.06: Migrations to openSUSE Leap 15.4 and PostgreSQL 14 news​ (Michele Bussolotto)
 - Bugfix for the Uyuni Proxy​ (Pablo)
 - Salt 3004 news​
