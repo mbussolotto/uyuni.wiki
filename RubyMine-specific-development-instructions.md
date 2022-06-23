@@ -33,20 +33,26 @@ rvm use ruby-2.5.9
 ```bash
 # clone twopence repository
 git clone git@github.com:openSUSE/twopence.git
- 
+
+# install prerequisites (not only for Twopence)
+zypper in libssh-devel python-devel chromedriver postgresql-devel
+
 # build with make
-cd twopence && make
- 
+cd twopence && make && make install
+
 # install the built gemfile (it is build inside the ruby subfolder)
 cd ruby
-gem install twopence-4.2.0.gem
- 
+gem install twopence-0.4.2.gem
+
+# update gem to 3.2.3 to prevent bundler issues
+gem update --system 3.2.3
+
 # install bundler
 gem install bundler
- 
+
 # go to the spacewalk/testsuite folder
 cd ~/git/spacewalk/testsuite
- 
+
 # install the required gems (Gemfile) with bundler
 bundle install
 ```
