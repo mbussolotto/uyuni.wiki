@@ -3,6 +3,7 @@
 ## Table of Contents
 
 - [Generating API Documentation](#generating-api-documentation)
+- [Validating Your Changes Locally](#validating-your-changes-locally)
 - [Javadoc Tags](#javadoc-tags)
 - [Macros](#macros)
   * [Parameter Macros](#parameter-macros)
@@ -54,6 +55,18 @@ The overall documentation is split into API namespaces.
 For each namespace, the documentation contains a summary description of the namespace and the list of methods in the namespace.
 For each method, a section contains a description of the method, the list of input parameters including the parameter names, their types, and optionally a short description of each parameter.
 Finally, the section describes the return type and optionally its short description.
+
+
+## Validating Your Changes Locally
+
+The generated documentation is validated during the build process.
+To make sure your changes are valid before submitting them, `apidoc-validate` Ant target can be used as shown below:
+
+```bash
+$ ant -f manager-build.xml apidoc-validate
+```
+
+This target will build the documentation in the docbook form and run `xmllint` on it to validate.
 
 
 ## Javadoc Tags
