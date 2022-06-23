@@ -14,6 +14,9 @@ See https://snapcraft.io/install/rubymine/opensuse
 We should use this Ruby version when developing since this is the
 version that is used on the deployed VMs.
 
+_In the near future we want to update to a more recent Ruby version like 3.1. However, it will take some time to adjust
+and test everything for that._
+
 ```bash
 # fetch rvm
 \curl -sSL https://get.rvm.io | bash -s stable
