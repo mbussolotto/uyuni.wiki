@@ -10,6 +10,11 @@ Invitations are sent to the [announce](https://lists.opensuse.org/archives/list/
 
 # Next edition
 
+## Agenda for 2022.07.29
+- 
+
+# Past editions
+
 ## Agenda for 2022.06.24
 - Uyuni 2022.06: What's new?​ (Julio)
 - Hack Week 21 (Julio)
@@ -18,7 +23,7 @@ Invitations are sent to the [announce](https://lists.opensuse.org/archives/list/
 - Bugfix: http proxy issues with reposync (Pablo)
 - Salt 3004 news​ (Victor)
 
-# Past editions
+Recording: [YouTube](https://www.youtube.com/watch?v=w2hDht2WTMQ)
 
 ## Agenda for 2022.05.27
 - Uyuni 2022.05: What's new? (Julio)
