@@ -48,8 +48,10 @@ ansible_ssh_private_key_file=/etc/ansible/my_ansible_private_key
 # ansible my-ansible-managed-client-1.tf.local -m ping
 ```
 
-## Necessary patches for Salt in the Ansible control node
+## Necessary patches for Salt in the Ansible control node 
+(already integrated in Salt)
 
+<del>
 I'm pushing all necessary patches for Salt to an OBS branch: https://build.opensuse.org/package/show/home:PSuarezHernandez:branches:systemsmanagement:saltstack:products:next/salt
 
 In order to have the expected functionality in Salt available in your SLE15SP1 system to be used as "Ansible control node", you need to:
@@ -57,6 +59,7 @@ In order to have the expected functionality in Salt available in your SLE15SP1 s
 1. Add this repo to your SLE15SP1 Ansible control node instance: https://download.opensuse.org/repositories/home:/PSuarezHernandez:/branches:/systemsmanagement:/saltstack:/products:/next/SLE_15_SP1/
 2. Do `zypper refresh` and install Salt from this repository.
 3. Check if you can get the Ansible inventory with: `salt-call --local ansible.targets`
+</del>
 
 ## Getting some playbooks:
 
