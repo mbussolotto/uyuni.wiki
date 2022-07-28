@@ -10,8 +10,8 @@ Invitations are sent to the [announce](https://lists.opensuse.org/archives/list/
 
 # Next edition
 
-## Agenda for 2022.07.29
-- 
+## Agenda for 2022.08.26
+- Uyuni 2022.08: What's new? (Julio)
 
 # Past editions
 
