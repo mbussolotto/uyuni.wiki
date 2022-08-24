@@ -69,9 +69,9 @@ EOF
 ```
  - run the query via `psql` to capure the output in JSON format:
 ```sh
-export PGUSER=`grep -oP "db_user ?= ?\K.*" /etc/rhn/rhn.conf`
-export PGPASSWORD=`grep -oP "db_password ?= ?\K.*" /etc/rhn/rhn.conf`
-export PGDATABASE=`grep -oP "db_name ?= ?\K.*" /etc/rhn/rhn.conf`
+export PGUSER=`grep -oP "^db_user ?= ?\K.*" /etc/rhn/rhn.conf`
+export PGPASSWORD=`grep -oP "^db_password ?= ?\K.*" /etc/rhn/rhn.conf`
+export PGDATABASE=`grep -oP "^db_name ?= ?\K.*" /etc/rhn/rhn.conf`
 psql --quiet --no-align --tuples-only --file=explain.sql > explain.json
 ```
  - drag `explain.json` into
