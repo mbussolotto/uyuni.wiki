@@ -20,7 +20,7 @@ Invitations are sent to the [announce](https://lists.opensuse.org/archives/list/
 - Hack week 2022 outcome: openEuler, Ubuntu, RHEL and clones (Raul, Julio)
 - GPG Key handling in Uyuni (Michael)
 
-Recording: [YouTube](https://www.youtube.com/watch?v=/sdkFF_qjX6g)
+Recording: [YouTube](https://www.youtube.com/watch?v=sdkFF_qjX6g)
 
 ## Agenda for 2022.06.24
 - Uyuni 2022.06: What's new?​ (Julio)
