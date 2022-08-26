@@ -10,12 +10,17 @@ Invitations are sent to the [announce](https://lists.opensuse.org/archives/list/
 
 # Next edition
 
+## Agenda for 2022.09.30
+- [Uyuni Ansible Collection](https://github.com/stdevel/ansible-collection-uyuni/) (Christian Stankowic)
+
+# Past editions
+
 ## Agenda for 2022.08.26
 - Uyuni 2022.08: What's new? (Julio)
 - Hack week 2022 outcome: openEuler, Ubuntu, RHEL and clones (Raul, Julio)
 - GPG Key handling in Uyuni (Michael)
 
-# Past editions
+Recording: [YouTube](https://www.youtube.com/watch?v=/sdkFF_qjX6g)
 
 ## Agenda for 2022.06.24
 - Uyuni 2022.06: What's new?​ (Julio)
