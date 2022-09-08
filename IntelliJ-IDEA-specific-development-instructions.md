@@ -10,7 +10,7 @@
  - from the Modules list, only check the items corresponding to the following directories:
    - `spacewalk/java/code` (change the name to `code`)
    - `spacewalk/branding/java/code` (change the name to `branding`)
- - add an appropriate JDK location (1.8 for 3.0 and 3.1) and click on *Finish*
+ - add an appropriate JDK location (1.8 for 3.0 and 3.1) and click on *Finish*. On openSUSE the JDK path is `/etc/alternatives/java_sdk_11/` IntelliJ will complain about corrupted SDK, but this error can be ignored.
  - enable automatic building:
    - click on *File* -> *Settings...* -> *Build, Execution, Deployment* -> *Compiler* and flag *Build project automatically*
 
