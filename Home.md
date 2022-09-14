@@ -53,6 +53,7 @@ Welcome to the Uyuni wiki!
 * [[Getting a Ruby thread dump]]
 * [[Challenging and Rewarding Bug Stories|Challenging-and-Rewarding-Bug-Stories]]
 * [[Action chains implementation|Action-chains-implementation]]
+* [[Salt SSH integration|Salt-SSH-integration]]
 
 ## Enablement
 
