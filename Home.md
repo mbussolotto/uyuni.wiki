@@ -52,6 +52,7 @@ Welcome to the Uyuni wiki!
 * [[Writing Documentation for the API|Writing-documentation-for-the-API]]
 * [[Getting a Ruby thread dump]]
 * [[Challenging and Rewarding Bug Stories|Challenging-and-Rewarding-Bug-Stories]]
+* [[Action chains implementation|Action-chains-implementation]]
 
 ## Enablement
 
