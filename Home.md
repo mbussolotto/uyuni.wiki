@@ -54,6 +54,7 @@ Welcome to the Uyuni wiki!
 * [[Challenging and Rewarding Bug Stories|Challenging-and-Rewarding-Bug-Stories]]
 * [[Action chains implementation|Action-chains-implementation]]
 * [[Salt SSH integration|Salt-SSH-integration]]
+* [[Salt formulas integration|Salt-formulas-integration]]
 
 ## Enablement
 
