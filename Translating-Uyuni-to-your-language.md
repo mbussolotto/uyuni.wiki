@@ -49,7 +49,7 @@ https://www.uyuni-project.org/pages/source-code.html
 
 To make things easy for translators, we are using the openSUSE WebLate instance to translate Uyuni:
 
-https://l10n.opensuse.org/translate/uyuni/
+https://l10n.opensuse.org/projects/uyuni/
 
 Strings are pulled from git to WebLate, and pushed the other way around, every few hours in an automated process.
 
