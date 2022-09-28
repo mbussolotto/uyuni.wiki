@@ -11,12 +11,15 @@ Invitations are sent to the [announce](https://lists.opensuse.org/archives/list/
 # Next edition
 
 ## Agenda for 2022.09.30
+- Uyuni 2022.09/2022.10: What's new? (Julio)
+- pip support for the Salt Bundle (Alex)
+- Cobbler updated to version 3.3.3
 - [Uyuni Ansible Collection](https://github.com/stdevel/ansible-collection-uyuni/) (Christian Stankowic)
 
 # Past editions
 
 ## Agenda for 2022.08.26
-- Uyuni 2022.08: What's new? (Julio)
+- Uyuni 2022.09: What will be new? (Julio)
 - Hack week 2022 outcome: openEuler, Ubuntu, RHEL and clones (Raul, Julio)
 - GPG Key handling in Uyuni (Michael)
 
