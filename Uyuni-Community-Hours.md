@@ -12,7 +12,7 @@ Invitations are sent to the [announce](https://lists.opensuse.org/archives/list/
 
 ## Agenda for 2022.09.30
 - Uyuni 2022.09/2022.10: What's new? (Julio)
-- pip support for the Salt Bundle (Alex)
+- pip support for the Salt Bundle (Pablo)
 - Cobbler updated to version 3.3.3
 - [Uyuni Ansible Collection](https://github.com/stdevel/ansible-collection-uyuni/) (Christian Stankowic)
 - Faster systems lists (Cedric)
