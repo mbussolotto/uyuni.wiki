@@ -10,6 +10,10 @@ Invitations are sent to the [announce](https://lists.opensuse.org/archives/list/
 
 # Next edition
 
+## Agenda for 2022.10.28
+
+# Past editions
+
 ## Agenda for 2022.09.30
 - Uyuni 2022.09/2022.10: What's new? (Julio)
 - pip support for the Salt Bundle (Pablo)
@@ -18,7 +22,7 @@ Invitations are sent to the [announce](https://lists.opensuse.org/archives/list/
 - A new dev tool: SonarCloud (Cedric)
 - [Uyuni Ansible Collection](https://github.com/stdevel/ansible-collection-uyuni/) (Christian Stankowic)
 
-# Past editions
+Recording: [YouTube](https://www.youtube.com/watch?v=r-onYQE8-oA)
 
 ## Agenda for 2022.08.26
 - Uyuni 2022.09: What will be new? (Julio)
