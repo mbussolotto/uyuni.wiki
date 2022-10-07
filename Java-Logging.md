@@ -15,9 +15,9 @@ The main logfile of the SUSE Manager web application is this one (stdout of the 
 
 Logging for the web application is configured in this file:
 
-    /srv/tomcat/webapps/rhn/WEB-INF/classes/log4j.properties
+    /srv/tomcat/webapps/rhn/WEB-INF/classes/log4j2.xml
 
-Note that possibly this file doesn't exist on your server, in this case please copy the https://github.com/uyuni-project/uyuni/blob/master/java/code/src/log4j.properties config file from git. In order to enable general DEBUG logging (very noisy!), just uncomment the last line in there:
+Note that possibly this file doesn't exist on your server, in this case please copy the https://github.com/uyuni-project/uyuni/blob/master/java/code/src/log4j2.xml config file from git. In order to enable general DEBUG logging (very noisy!), just uncomment the last line in there:
 
     log4j.logger.com.redhat.rhn=DEBUG
 
@@ -35,7 +35,7 @@ The taskomatic logfile can be found here:
 
 Logging for the taskomatic process is configured in this file:
 
-    /usr/share/rhn/classes/log4j.properties
+    /usr/share/rhn/classes/log4j2.xml
 
 In order to enable general DEBUG logging (very noisy!), just uncomment the last line in there:
 
@@ -53,8 +53,8 @@ The logfile for the search server (''rhnsearchd'') is to be found here:
 
 Note that all logging of the search server is also forwarded to rhn_search_daemon.log inside the same folder. Logging for the search server is configured by placing a configuration file at this URI (file and folder do not exist initially!):
 
-    /usr/share/rhn/search/classes/log4j.properties
+    /usr/share/rhn/search/classes/log4j.xml
 
-The search server [https://github.com/spacewalkproject/spacewalk/blob/master/search-server/spacewalk-search/src/config/log4j.properties log4j config file from git] should be used as a starting point and can be further customized. In order to enable general DEBUG logging, please add this line in there:
+The search server https://github.com/uyuni-project/uyuni/blob/master/search-server/spacewalk-search/src/config/log4j.xml log4j config file from git should be used as a starting point and can be further customized. In order to enable general DEBUG logging, please add this line in there:
 
     log4j.logger.com.redhat.satellite=DEBUG,SearchAppender
