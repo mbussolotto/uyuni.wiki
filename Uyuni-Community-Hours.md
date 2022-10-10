@@ -11,7 +11,7 @@ Invitations are sent to the [announce](https://lists.opensuse.org/archives/list/
 # Next edition
 
 ## Agenda for 2022.10.28
-- 
+- Android Salt-Minion (Oscar)
 
 # Past editions
 
