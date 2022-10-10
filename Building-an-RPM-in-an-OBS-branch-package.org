@@ -2,11 +2,12 @@ Using the addition of a ~docker logout~ step after interacting with docker regis
 
 1. Do changes and commit them
 2. ~cd susemanager-utils/susemanager-sls~ (path can be read from =rel-eng/packages/susemanager-sls=)
-3. ~tito tag~
-4. ~git push $my-fork HEAD && git push $my-fork --tags~
-5. ~cd ../../rel-eng/~
-6. ~./build-packages-for-obs.sh susemanager-sls~
-7. ~./push-packages-to-obs.sh susemanager-sls~ this step uses envronment variables to know which
+3. ~osc branch home:agraul:branches:systemsmanagement:Uyuni:Master suemanager-sls~
+4. ~tito tag~
+5. ~git push $my-fork HEAD && git push $my-fork --tags~
+6. ~cd ../../rel-eng/~
+7. ~./build-packages-for-obs.sh susemanager-sls~
+8. ~./push-packages-to-obs.sh susemanager-sls~ this step uses envronment variables to know which
    OBS instance and project combination is used. Direnv can be used to handle that (see below).
 
 ** Direnv .envrc for =*-packages-*-obs.sh=
