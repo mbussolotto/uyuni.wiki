@@ -2,6 +2,21 @@
 
 To know what piece of software is where, you can check https://www.uyuni-project.org/pages/source-code.html
 
+# Adding a new OS or OS version
+
+If you want to add support for a new OS or a new OS version, please have a look at the following places:
+
+- [sumaform](https://github.com/uyuni-project/sumaform)
+  - add client support for libvirt (`base/maint.f`, `host/user_data.yaml`)
+  - add new image to image list (`null/base/variables.tf`, `cucumber_testsuite/variables.tf`)
+  - add new client to controller (`salt/controller/bashrc`, `controller/variables.tf`, `controller/main.tf`)
+- [test suite](https://github.com/uyuni-project/uyuni/tree/master/testsuite)
+  - add new nodes to `twopence_init.rb`, `constants.rb`, `env.rb`
+  - add/refactor tests
+  - create new features inside `init_clients` to bootstrap as minion/SSH minion (build validation)
+  - add product synchronization (add the client to the relevant features inside the `reposync` folder)
+  - update YAML file(s) inside `run_sets`
+
 # Changelogs
 
 If you change something relevant for the user, a changelog entry must be added to all affected packages. How to do that depends on where the packages are being developed (details below)
