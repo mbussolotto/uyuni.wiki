@@ -6,6 +6,7 @@ Node and npm have to be installed:
 
 _Note: multiple node versions can be managed with [nvm](https://github.com/nvm-sh/nvm#intro)._
 
+The minimal version for npm is 14. If one is getting an error related to node 12, should run `nvm use 16`.
 
 http://download.opensuse.org/repositories/devel:/languages:/nodejs/openSUSE_Leap_15.1/
 
