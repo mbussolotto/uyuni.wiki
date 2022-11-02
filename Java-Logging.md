@@ -17,15 +17,17 @@ Logging for the web application is configured in this file:
 
     /srv/tomcat/webapps/rhn/WEB-INF/classes/log4j2.xml
 
-Note that possibly this file doesn't exist on your server, in this case please copy the https://github.com/uyuni-project/uyuni/blob/master/java/code/src/log4j2.xml config file from git. In order to enable general DEBUG logging (very noisy!), just uncomment the last line in there:
+Note that possibly this file doesn't exist on your server, in this case please copy the https://github.com/uyuni-project/uyuni/blob/master/java/code/src/log4j2.xml config file from git. In order to enable general DEBUG logging (very noisy!), just uncomment:
 
-    log4j.logger.com.redhat.rhn=DEBUG
+    <Logger name="com.redhat.rhn" level="debug" />
+    <Logger name="com.suse" level="debug" />
 
-This would set the DEBUG log level for all the ''com.redhat.rhn'' Java package, specify any subpackage or Java class here in order to adapt the logging to your needs. The following lines for instance would enable logging for all the content sync related code, setup wizard and HTTP code respectively:
 
-    log4j.logger.com.redhat.rhn.manager.content=DEBUG
-    log4j.logger.com.redhat.rhn.manager.setup=DEBUG
-    log4j.logger.com.redhat.rhn.common.util.http=DEBUG
+This would set the DEBUG log level for all the ''com.redhat.rhn'' and ''com.suse'' Java package, specify any subpackage or Java class here in order to adapt the logging to your needs. The following lines for instance would enable logging for all the content sync related code, setup wizard and HTTP code respectively:
+
+    <Logger name="com.redhat.rhn.manager.content" level="debug" />
+    <Logger name="com.redhat.rhn.manager.setup" level="debug" />
+    <Logger name="com.redhat.rhn.common util.http" level="debug" />
 
 ### Taskomatic
 
@@ -37,9 +39,10 @@ Logging for the taskomatic process is configured in this file:
 
     /usr/share/rhn/classes/log4j2.xml
 
-In order to enable general DEBUG logging (very noisy!), just uncomment the last line in there:
+In order to enable general DEBUG logging (very noisy!), just uncomment:
 
-    log4j.logger.com.redhat.rhn=DEBUG
+    <Logger name="com.redhat.rhn" level="debug" />
+    <Logger name="com.suse" level="debug" />
 
 Rotation settings can be changed editing the following file:
 
@@ -57,4 +60,7 @@ Note that all logging of the search server is also forwarded to rhn_search_daemo
 
 The search server https://github.com/uyuni-project/uyuni/blob/master/search-server/spacewalk-search/src/config/log4j.xml log4j config file from git should be used as a starting point and can be further customized. In order to enable general DEBUG logging, please add this line in there:
 
-    log4j.logger.com.redhat.satellite=DEBUG,SearchAppender
+    <Logger name="com.redhat.satellite" level="debug" >
+        <AppenderRef ref="SearchAppender" />
+    </Logger>
+
