@@ -27,7 +27,7 @@ This would set the DEBUG log level for all the ''com.redhat.rhn'' and ''com.suse
 
     <Logger name="com.redhat.rhn.manager.content" level="debug" />
     <Logger name="com.redhat.rhn.manager.setup" level="debug" />
-    <Logger name="com.redhat.rhn.common util.http" level="debug" />
+    <Logger name="com.redhat.rhn.common.util.http" level="debug" />
 
 ### Taskomatic
 
