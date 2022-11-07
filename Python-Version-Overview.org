@@ -1,0 +1,23 @@
+This page contains an overview of the Python versions that are available and used on the Uyuni server, proxy and supported clients. When multiple versions are available, the *bold* version is expected to be used. Keep in mind that Salt Bundle does not rely on the Python version installed in the client.
+
+| OS                               | Default Python 2 | Default Python 3 | Additional Python 3 |
+|----------------------------------+------------------+------------------+---------------------|
+| SUSE Linux Enterprise 11 SP4     |              2.6 |                  |                     |
+| SUSE Linux Enterprise 12 SP5     |              *2.7* |              3.4 |                 3.6 |
+| SUSE Linux Enterprise 15         |              2.7 |              *3.6* |                     |
+| SUSE Linux Enterprise 15 SP1     |              2.7 |              *3.6* |                     |
+| SUSE Linux Enterprise 15 SP2     |              2.7 |              *3.6* |                     |
+| SUSE Linux Enterprise 15 SP3     |              2.7 |              *3.6* |                 3.9 |
+| SUSE Linux Enterprise 15 SP4^{1} |                  |              *3.6* |                3.10 |
+| RedHat Enterprise Linux 7        |              2.7 |                  |                     |
+| RedHat Enterprise Linux 8^{2}    |              2.7 |              *3.6* |                     |
+| RedHat Enterprise Linux 9^{2}    |                  |              3.9 |                     |
+| Debian 10                        |              2.7 |              *3.7* |                     |
+| Debian 11                        |                  |              3.9 |                     |
+| Ubuntu 18.04                     |              2.7 |              3.6 |                     |
+| Ubuntu 20.04                     |                  |              3.8 |                     |
+| Ubuntu 22.04                     |                  |             3.10 |                     |
+
+/1/: including corresponding openSUSE Leap version
+
+/2/: including corresponding Rocky/Alma/Oracle/etc. version
