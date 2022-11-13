@@ -4,7 +4,7 @@ Before it is possible to start working on the code, the following preparations n
 
 ##### Deployment
 
-Install [sumaform](https://github.com/uyuni-project/sumaform) and start a virtual machine with the current SUSE Manager Server version.
+Install [sumaform](https://github.com/uyuni-project/sumaform) and start a virtual machine with the current version of Uyuni.
 
 There are [instructions if you don't want to use Terraform](Development-Environment-Alternative-Instructions) but those are not recommended for general development.
 
@@ -167,7 +167,7 @@ Edit java/code/src/log4j.properties and add the classes you want to get debug ou
 
 ### Optional: DWR Logging (AJAX)
 
-Please find instructions about how to setup logging with the DWR library [here] (http://directwebremoting.org/dwr/documentation/server/logging.html). This is especially important since DWR will by default be silent about all application exceptions! A setup with log4j as we use it in SUSE Manager can look like this (add this to ``log4j.properties``):
+Please find instructions about how to setup logging with the DWR library [here] (http://directwebremoting.org/dwr/documentation/server/logging.html). This is especially important since DWR will by default be silent about all application exceptions! A setup with log4j as we use it in Uyuni can look like this (add this to ``log4j.properties``):
 
     # DWR logging
     log4j.logger.org.directwebremoting.log.accessLog=DEBUG
