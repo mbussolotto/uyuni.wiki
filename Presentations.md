@@ -53,6 +53,10 @@ Video recording in YouTube: https://youtu.be/eVeyY2k0YhU
 
 # Events
 
+## LibreCon22
+
+* [The Uyuni value Security on a multi-vendor ecosystem](https://www.slideshare.net/UyuniProject/librecon22-the-uyuni-value-security-on-a-multivendor-ecosystem)
+
 ## OpenFest 2020
 
 * [Uyuni: the solution to manage your Linux infrastructure](https://www.openfest.org/2020/en/full-schedule/#lecture-597) - [Slides](https://www.slideshare.net/UyuniProject/uyuni-the-solution-to-manage-your-linux-infrastructure-openfest-2020), [Video](https://www.youtube.com/watch?v=0lgwtdh3Eks&feature=youtu.be&t=14619)
