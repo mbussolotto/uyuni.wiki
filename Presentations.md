@@ -55,7 +55,7 @@ Video recording in YouTube: https://youtu.be/eVeyY2k0YhU
 
 ## LibreCon22
 
-* [The Uyuni value: Security on a multi-vendor ecosystem](https://www.slideshare.net/UyuniProject/librecon22-the-uyuni-value-security-on-a-multivendor-ecosystem)
+* [The importance of the security, the Uyuni value](https://librecon.io/programa) - [Slides](https://www.slideshare.net/UyuniProject/librecon22-the-uyuni-value-security-on-a-multivendor-ecosystem)
 
 ## OpenFest 2020
 
