@@ -10,11 +10,17 @@ Invitations are sent to the [announce](https://lists.opensuse.org/archives/list/
 
 # Next edition
 
+## Agenda for next session
+- 
+
+
+# Past editions
+
 ## Agenda for 2022.11.28
 - Uyuni 2022.11: What's new? (Julio)
 - Android Salt-Minion (Oscar)
 
-# Past editions
+Recording: [YouTube](https://www.youtube.com/watch?v=yZwTIYitVvs)
 
 ## Agenda for 2022.09.30
 - Uyuni 2022.09/2022.10: What's new? (Julio)
