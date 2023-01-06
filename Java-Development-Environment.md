@@ -196,7 +196,7 @@ If you want to test them out yourself, read this documentations here:
 
 ### Optional: profiling
 
-From time to time you might want to check a certain piece of code for performance reasons. The tool we typically use is the open source [[VisualVM|http://visualvm.java.net/]].
+From time to time you might want to check a certain piece of code for performance reasons. The tool we typically use is the open source [[VisualVM|https://visualvm.github.io/]].
 
 Processor-wise, there are two kinds of analysis that you can do with VisualVM:
 - ***sampling***: VisualVM periodically checks what method the VM is executing and makes time percentage estimations based on the number of counts each method gets. This method has relatively low overhead and low accuracy;
