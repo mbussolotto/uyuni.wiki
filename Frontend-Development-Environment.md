@@ -13,6 +13,7 @@ http://download.opensuse.org/repositories/devel:/languages:/nodejs/openSUSE_Leap
     npm install -g yarn
     cd web/html/src
     yarn install
+    # do not run yarn upgrade. 
 
 ## Frontend Server - faster development cycle - frontend proxy server - yarn proxy
 
