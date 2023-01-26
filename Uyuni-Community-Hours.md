@@ -14,7 +14,7 @@ Invitations are sent to the [announce](https://lists.opensuse.org/archives/list/
 - Uyuni 2022.12 and Uyuni 2023.01: What's new? (Julio)
 - Hackweek 22 (2023) (Julio)
 - Content Lifecycle Management: Disabling modularity for AppStream repositories (Can)
-
+- Rebooting SLE Micro (Welder)
 
 # Past editions
 
