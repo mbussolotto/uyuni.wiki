@@ -15,6 +15,7 @@ Invitations are sent to the [announce](https://lists.opensuse.org/archives/list/
 - Hackweek 22 (2023) (Julio)
 - Content Lifecycle Management: Disabling modularity for AppStream repositories (Can)
 - Rebooting SLE Micro (Welder)
+- Action Chains for SLE Micro (Michele)
 
 # Past editions
 
