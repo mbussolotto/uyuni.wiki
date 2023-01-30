@@ -11,13 +11,18 @@ Invitations are sent to the [announce](https://lists.opensuse.org/archives/list/
 # Next edition
 
 ## Agenda for next session
+- 
+
+# Past editions
+
+## Agenda for 2023.01.27
 - Uyuni 2022.12 and Uyuni 2023.01: What's new? (Julio)
 - Hackweek 22 (2023) (Julio)
 - Content Lifecycle Management: Disabling modularity for AppStream repositories (Can)
 - Rebooting SUSE Linux Enterprise Micro (Welder)
 - Action Chains for SUSE Linux Enterprise Micro (Michele)
 
-# Past editions
+Recording [Youtube](https://youtu.be/QoYPyTDxUDk)
 
 ## Agenda for 2022.11.28
 - Uyuni 2022.11: What's new? (Julio)
