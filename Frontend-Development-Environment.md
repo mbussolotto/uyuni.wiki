@@ -18,7 +18,6 @@ http://download.opensuse.org/repositories/devel:/languages:/nodejs/openSUSE_Leap
 
 Frontend proxy server that will serve all the local javascript files and proxy the rest for a chosen backend server.
 
-    cd web/html/src
     # Don't forget about the https://
     yarn proxy https://server.tf.local
 
@@ -36,7 +35,6 @@ This can be useful either to find which components can be reused while implement
 
 Instructions to run the styleguide (this assumes you have the frontend proxy server running):
 
-    cd web/html/src
     yarn run storybook
 
 After this all the files "<component_name<.stories.js" will be loaded as documentation inside the styleguide. You can consult the official docs [storybooks](https://storybook.js.org) for more information.
@@ -75,9 +73,9 @@ Bear in mind if the new react page is expected to grow a lot, instead of creatin
 
 All shared components are living in the `components` folder. Ideally for each component the following files should be created withing a sub-folder:
 
-* `<ComponentName>.js`: contains the `ComponentName` code
-* `<ComponentName>.stories.js`: holds some demo code to showcase the component in storybook. New story files should be written using the [Component Story Format (CSF)](https://storybook.js.org/docs/formats/component-story-format/).
-* `<ComponentName>.test.js`: holds the [Jest](https://jestjs.io/docs/en/getting-started) tests for the component.
+* `<ComponentName>.ts`: contains the `ComponentName` code
+* `<ComponentName>.stories.ts`: holds some demo code to showcase the component in storybook. New story files should be written using the [Component Story Format (CSF)](https://storybook.js.org/docs/formats/component-story-format/).
+* `<ComponentName>.test.ts`: holds the [Jest](https://jestjs.io/docs/en/getting-started) tests for the component.
 
 When writing a component, ensure that every property flow type and component has a [JSDoc](https://jsdoc.app/) comment: those will be rendered by the storybook in the Docs tab. The downside of this is that all the property types of the component need to be defined in the component's file. Default property values are also displayed by Storybook.
 
@@ -94,7 +92,6 @@ If this doesn't resolve all of the conflicts, you can try the following:
 
 ## Linting
 
-    cd $PROJECT_ROOT/web/html/src
     yarn lint
 
 ## Blogpost
