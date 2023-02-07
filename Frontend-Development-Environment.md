@@ -11,9 +11,8 @@ The minimal version for npm is 14. If one is getting an error related to node 12
 http://download.opensuse.org/repositories/devel:/languages:/nodejs/openSUSE_Leap_15.1/
 
     npm install -g yarn
-    cd web/html/src
     yarn install
-    # do not run yarn upgrade. 
+    # Do not run yarn upgrade
 
 ## Frontend Server - faster development cycle - frontend proxy server - yarn proxy
 
