@@ -129,7 +129,7 @@ There are different ways to get database dumps:
 mkdir /tmp/backup
 chown postgres:postgres /tmp/backup
 chmod 700 /tmp/backup
-su - postgres -c "pg_dump --create `grep -oP "db_name ?= ?\K.*" /etc/rhn/rhn.conf` | gzip > /tmp/backup/pg_dump.gz"
+su - postgres -c "pg_dump --create `grep -oP '^db_name ?= ?\K.*' /etc/rhn/rhn.conf` | gzip > /tmp/backup/pg_dump.gz"
 ```
 
  2. `pg_basebackup` through `smdba`: creates copies of internal PostgreSQL files that can be used as-is. It is less compact than `pg_dump`, it requires the same PostgreSQL version but it preserves some lower level properties, like previous versions of rows, stale space in tables, etc. It is thus more useful in case of performance issues. Moreover many users already use `smdba` for their own backup purposes, so it might be easier to obtain one.
