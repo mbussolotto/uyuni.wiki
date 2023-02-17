@@ -8,15 +8,23 @@ Link to meeting in [Microsoft Teams](https://teams.microsoft.com/l/meetup-join/1
 
 Invitations are sent to the [announce](https://lists.opensuse.org/archives/list/announce@lists.uyuni-project.org/), [users](https://lists.opensuse.org/archives/list/users@lists.uyuni-project.org/) and [devel](https://lists.opensuse.org/archives/list/devel@lists.uyuni-project.org/) mailing lists.
 
-# Next edition
+# Next editions
 
-## Agenda for next session
+## Agenda for 2023.02.24
 - Uyuni 2023.02: What's new? (Julio)
 - Uyuni roadmap (Abid)
 - Hack Week: New Operating systems as clients for Uyuni (Raul and Julio)
 - Hack Week: Building the documentation on any OS and with no toolchain (Julio)
 - Hack Week: Improvements on the Uyuni Health Check tool (Pablo)
 - Hack Week: Deploying Uyuni Proxy container with fleet and elemental (Cedric)
+
+## Agenda for 2023.03.24
+- Uyuni 2023.03: What's new? (Julio)
+- Hack Week: OpenSCAP usability improvements (Abid)
+- Hack Week: Image registry synchronization (Michael, Johannes, Ricardo)
+- Hack Week: Code coverage of Uyuni triggered by our Cucumber Test suite (Oscar)
+- Project Lotus (Michael, Thomas)
+- Syncing optional channel from UI (and not just from CLI) (Pascal)
 
 # Past editions
 
