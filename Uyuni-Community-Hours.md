@@ -12,7 +12,7 @@ Invitations are sent to the [announce](https://lists.opensuse.org/archives/list/
 
 ## Agenda for next session
 - Uyuni 2023.02: What's new? (Julio)
-- Uyuni reoadmap (Abid)
+- Uyuni roadmap (Abid)
 - Hack Week: New Operating systems as clients for Uyuni (Raul and Julio)
 - Hack Week: Building the documentation on any OS and with no toolchain (Julio)
 - Hack Week: Improvements on the Uyuni Health Check tool (Pablo)
