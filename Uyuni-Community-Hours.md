@@ -26,6 +26,9 @@ Invitations are sent to the [announce](https://lists.opensuse.org/archives/list/
 - Project Lotus (Michael, Thomas)
 - Syncing optional channel from UI (and not just from CLI) (Pascal)
 
+## Agenda for 2023.04.28
+- Uyuni 2023.04: What's new? (Julio)
+
 # Past editions
 
 ## Agenda for 2023.01.27
