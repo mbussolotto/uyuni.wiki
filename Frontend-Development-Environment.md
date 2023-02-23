@@ -1,14 +1,10 @@
 ## Prerequisites
 
-Node and npm have to be installed:
+Node and npm have to be installed, the minimum supported Node version is the [oldest LTS version still in maintenance](https://nodejs.dev/en/about/releases/).
 
     zypper in nodejs-default
 
 _Note: multiple node versions can be managed with [nvm](https://github.com/nvm-sh/nvm#intro)._
-
-The minimal version for npm is 14. If one is getting an error related to node 12, should run `nvm use 16`.
-
-http://download.opensuse.org/repositories/devel:/languages:/nodejs/openSUSE_Leap_15.1/
 
     npm install -g yarn
     yarn install
