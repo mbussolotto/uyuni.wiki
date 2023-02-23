@@ -35,17 +35,14 @@ Instructions to run the styleguide (this assumes you have the frontend proxy ser
 
 After this all the files "<component_name<.stories.js" will be loaded as documentation inside the styleguide. You can consult the official docs [storybooks](https://storybook.js.org) for more information.
 
-## New dependency
+## Adding a new dependency
 
-All the frontend dependencies are tracked inside the module "susemanager-frontend/susemanager-nodejs-sdk-devel". Inside OBS these are the only dependencies that will be available.
+To add a new dependency:
 
-To add a new  dependency run the command
+    yarn add <depency_name> # For run-time or build-time dependencies
+    yarn add --dev <depency_name> # For development-only dependencies
 
-    yarn add <depency_name>
-    or
-    yarn add --dev <depency_name> (if it's only a development/build dependency)
-
-After running this command run "yarn build" on web/html/src, add a new entry to the file "susemanager-frontend/susemanager-nodejs-sdk-devel/susemanager-nodejs-sdk-devel.changes" and commit all the generated files
+After running this command run `yarn build` to update any relevant license files and update `spacewalk-web.changes`.
 
 ## How to add a new react page
 
