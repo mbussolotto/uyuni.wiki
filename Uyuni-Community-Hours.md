@@ -20,6 +20,7 @@ Invitations are sent to the [announce](https://lists.opensuse.org/archives/list/
 
 ## Agenda for 2023.04.28
 - Uyuni 2023.04: What's new? (Julio)
+- Extending Uyuni server Prometheus instrumentation (Witek)
 - Visualising Salt events (Viktor)
 
 # Past editions
