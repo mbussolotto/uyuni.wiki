@@ -32,6 +32,7 @@ Invitations are sent to the [announce](https://lists.opensuse.org/archives/list/
 - Hack Week: Building the documentation on any OS and with no toolchain (Julio)
 - Hack Week: Improvements on the Uyuni Health Check tool (Pablo)
 - Hack Week: Deploying Uyuni Proxy container with fleet and elemental (Cedric)
+
 Recording: [YouTube](https://youtu.be/QiFSatVWXhA)
 
 ## Agenda for 2023.01.27
