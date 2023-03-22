@@ -30,3 +30,8 @@ Something like
 if: github.actor == 'jordimassaguerpla' || github.actor == 'YOUR GITHUB NAME'
 ```
 
+# Running locally
+
+You can run the same tests locally with your code. Just go do testsuite/docker_runner and run `./run` . This will run the same set of commands that are run inside the github action. Then, you can use `docker -ti exec CONTAINER bash` , `docker ps`, `docker logs CONTAINER`, etc. to debug it. You can as well connect to the server using a web browser. Just run `docker ps` and note which is the port you have to connect to.
+
+
