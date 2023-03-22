@@ -37,4 +37,9 @@ if: github.actor == 'jordimassaguerpla' || github.actor == 'YOUR GITHUB NAME'
 
 You can run the same tests locally with your code. Just go do testsuite/docker_runner and run `./run` . This will run the same set of commands that are run inside the github action. Then, you can use `docker -ti exec CONTAINER bash` , `docker ps`, `docker logs CONTAINER`, etc. to debug it. You can as well connect to the server using a web browser. Just run `docker ps` and note which is the port you have to connect to.
 
+# Skipped tests
+
+Tests that are skipped have the label `@skip_if_container` . Some of them are skipped because do not make sense or are too difficult to test: cobbler, reboot vms, test xen or kvm ... others are skipped because they fail with the current infrastructure, and we need a stable testsuite to start with: i.e. bootstrapping using the web interface.
+
+The plan is work on those that make sense but fail, so that eventually can be enabled, and so the coverage increased.
 
