@@ -1,4 +1,4 @@
-> **This documentation will make sense once this https://github.com/uyuni-project/uyuni/actions/runs/4489335335/jobs/7895028470?pr=6755 is merged.**
+> **This documentation will make sense once this https://github.com/uyuni-project/uyuni/pull/6755 is merged.**
 
 
 > :hammer:  This is a beta preview of running Acceptance Tests at PR. Expect this to be imperfect :)
