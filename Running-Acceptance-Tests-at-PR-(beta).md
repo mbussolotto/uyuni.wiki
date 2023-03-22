@@ -1,0 +1,32 @@
+> :hammer:  This is a beta preview of running Acceptance Tests at PR. Expect this to be imperfect :)
+
+# What are acceptance tests at PR
+
+"Acceptance tests" are tests that are being run on master branch. They are located under testsuite directory. Based on the result of these tests, new versions of uyuni are released.
+
+These tests usually take a lot of time and resources. Between two subsequent runs there can be multiple code merges from different developers, which makes the probability of regressions higher, and more complicated to figure out what line of code broke the tests. This means that when tests fail, the team needs to dedicate some time and energy to figure out the cause and whether some code changes are needed. This usually happens under time constraints, which can increase the stress level of the team.
+
+We aim to lower the chances code merges introduce bugs or regressions, by allowing developers to run the acceptance tests on their Pull Request **prior** to merging.
+
+However, running at the Pull Request is not the same as running at the master branch. At the master branch, we need to reproduce what a user would do and use the infrastructure a user would. At the Pull Request, we overall need reproducibility and stability: two subsequent runs of the testsuite on the same code should produce the same result. Also, we need them to be usable, which means they should take much less time to produce the results.
+
+Thus, at the Pull Request we are taking some "shortcuts"/"fakes":
+1. We do not package the code as RPMs, but build the code and copy it into the target directory
+1. We do not use VMs, but containers
+1. We do not test SCC integration, nor we have SCC channels configured
+1. We do not test PXE
+1. We do not test reboots
+
+Still, running "Acceptance tests" at PR is useful to filter out code that would break the product before it lands into master.
+
+
+# Enabling it
+
+By default only "beta users" will have acceptance tests run on their Pull Request. If you want to be a beta user, just create a Pull Request that adds your name at the file .github/workflows/test_all_in_one.yml .
+
+Something like
+
+```
+if: github.actor == 'jordimassaguerpla' || github.actor == 'YOUR GITHUB NAME'
+```
+
