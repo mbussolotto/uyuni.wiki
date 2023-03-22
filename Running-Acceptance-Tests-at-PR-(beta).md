@@ -3,7 +3,7 @@
 
 > :hammer:  This is a beta preview of running Acceptance Tests at PR. Expect this to be imperfect :)
 
-# What are acceptance tests at PR
+# What acceptance tests at PR are
 
 "Acceptance tests" are tests that are being run on master branch. They are located under testsuite directory. Based on the result of these tests, new versions of uyuni are released.
 
