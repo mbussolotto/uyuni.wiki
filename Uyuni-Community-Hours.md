@@ -10,7 +10,7 @@ Invitations are sent to the [announce](https://lists.opensuse.org/archives/list/
 
 # Next editions
 
-## Agenda for 2023.03.24
+## Agenda for 2023.03.31
 - Uyuni 2023.03: What's new? (Julio)
 - Hack Week: OpenSCAP usability improvements (Abid)
 - Hack Week: Image registry synchronization (Michael, Johannes, Ricardo)
