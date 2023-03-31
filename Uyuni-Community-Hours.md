@@ -11,10 +11,10 @@ Invitations are sent to the [announce](https://lists.opensuse.org/archives/list/
 # Next editions
 
 ## Agenda for 2023.03.31
-- Hack Week: OpenSCAP usability improvements (Abid)
 - Hack Week: Code coverage of Uyuni triggered by our Cucumber Test suite (Oscar)
 - Visualising Salt events (Viktor)
 - Syncing optional channel from UI (and not just from CLI) (Pascal)
+- Hack Week: OpenSCAP usability improvements (Abid)
 
 ## Agenda for 2023.04.28
 - Uyuni 2023.04: What's new? (Julio)
