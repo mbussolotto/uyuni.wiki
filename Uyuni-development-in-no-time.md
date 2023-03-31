@@ -15,10 +15,58 @@ The reason to "prepare" the system first with Uyuni Stable is some of the patter
 
 Whenever you make changes in the code and want to try them, you can go directly to step 2 (deploy Uyuni development version), you only need step 1 (deploy Uyuni Stable) once.
 
+# Prepare the server installation in a VM
+
+The easiest way to install the Uyuni server is to install it in a virtual machine. Here we'll do it with KVM and libvirt... you can do it with another virtualization stack if you know what you are doing.
+
+## Prepare the network
+
+First thing is to prepare the virtual network. Uyuni server requires a proper DNS setup. Here we will use libvirt's `dnsmasq` for this: it will automatically get the DNS entries for all VMs in the virtual network.
+Save the following as `default-net.xml`:
+```
+<network>
+  <name>default</name>
+  <forward mode='nat'/>
+  <bridge name='virbr0' stp='on' delay='0'/>
+  <domain name='uyuni.lab' localOnly='yes'/>
+  <ip address='192.168.122.1' netmask='255.255.255.0'>
+    <dhcp>
+      <range start='192.168.122.2' end='192.168.122.254'/>
+      <host mac='2A:C3:A7:A6:00:10' name='dev-srv' ip='192.168.122.10'/>
+      <bootp file='pxelinux.0' server='192.168.122.10'/>
+    </dhcp>
+  </ip>
+</network>
+```
+
+Then run the following commands to define and start the network. If the network is already present on your machine, you can edit it and replace the content of it using `virsh net-edit default`.
+
+```
+virsh net-define default-net.xml
+virsh net-autostart default
+virsh net-start default
+```
+
+Since libvirt doesn't allow connections to its dnsmasq from the virtual host, you need to add entries for each `host` defined in the network definition in your `/etc/hosts` file to resolve the FQDN from your machine.
+Something like `192.168.122.10 dev-srv.uyuni.lab dev-srv` would fit the above snippet.
+
+More details can also be found in the specific page: https://github.com/uyuni-project/uyuni/wiki/Libvirt-DNS-and-DHCP-without-Avahi
+
+
+## Create the VM
+
+You can create the VM using `virt-manager`: this is a convenient tool to manage libvirt VMs.
+Here are a few important parameters for the virtual machine:
+
+* Memory: 8GiB or more
+* CPU: 4
+* Network: select the `default` network and set the MAC address to what is in the network definition. `192.168.122.10` in the example.
+* Choose the OS variant according to the Uyuni version you will install. (openSUSE Leap 15.4 for 2023.03)
+* Install from the openSUSE Leap distro iso image.
 
 # How to manually set up your development infrastructure
 
-1. Install Uyuni Server Stable (2021.02 as of now)
+1. Install Uyuni Server Devel (2023.03 as of now). See the documentation: https://www.uyuni-project.org/pages/devel-version.html
 
 2. Fork all of the packages of Uyuni master into your own OBS project: 
 <pre>for I in `osc ls systemsmanagement:Uyuni:Master`; do osc branch --nodevelproject systemsmanagement:Uyuni:Master $I home:pagarcia:hackweek20; done</pre>
