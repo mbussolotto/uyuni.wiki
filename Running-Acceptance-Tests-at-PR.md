@@ -1,7 +1,5 @@
-> **This documentation will make sense once this https://github.com/uyuni-project/uyuni/pull/6755 is merged.**
-
-
 > :hammer:  This is a beta preview of running Acceptance Tests at PR. Expect this to be imperfect :)
+
 
 # What acceptance tests at PR are
 
