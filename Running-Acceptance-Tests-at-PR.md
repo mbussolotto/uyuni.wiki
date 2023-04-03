@@ -37,6 +37,18 @@ You can run the same tests locally with your code. Just go do testsuite/podman_r
 
 Note `run` will call `00_setup_env.sh` . This script is only used when running locally to do a clean up, i.e. to kill the containers. This script has a `sleep 10` at the end to wait for all to settle. This usually is enough but if you get some errors that the containers already exist, try increasing that value.
 
+# Enabling cucumber reports
+
+You can enable [cucumber reports](https://reports.cucumber.io/) by adding a secret named CUCUMBER_PUBLISH_TOKEN . You can get this token by signing up in [cucumber reports](https://reports.cucumber.io/) and adding a new collection.
+
+Then, you can add this secret in your github profile:  https://github.com/YOUR:GITHUB_USER/uyuni/settings/secrets/actions.
+
+:warning: Note you need a fork of uyuni
+
+
+
+
+
 # Skipped tests
 
 Tests that are skipped have the label `@skip_if_container` . Some of them are skipped because do not make sense or are too difficult to test: cobbler, reboot vms, test xen or kvm ... others are skipped because they fail with the current infrastructure, and we need a stable testsuite to start with: i.e. bootstrapping using the web interface.
