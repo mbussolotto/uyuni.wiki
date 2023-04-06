@@ -24,6 +24,10 @@ salt-netapi-client=0.18
 
 tito will do a **replacement** in the spec file for all `Requires: salt-netapi-client` and `BuildRequires: salt-netapi-client` to require minimal the version `0.18`.
 
+# Add new Java dependencies or update existing ones
+
+You would add it to [ivy-suse.xml](https://github.com/uyuni-project/uyuni/blob/master/java/buildconf/ivy/ivy-suse.xml) (with org="suse") and [obs-maven-config.yaml](https://github.com/uyuni-project/uyuni/blob/master/java/buildconf/ivy/obs-maven-config.yaml)  (if there is a package available in IBS and/or OBS), then resolve the dependencies (ant -f manager-build.xml ivy) and you should get the jar file downloaded to your `/lib` folder.
+
 # Database schema dependencies
 
 Some packages have a dependency to a minimal database schema version. E.g. java or python code which make use of a special table which was added with a specific schema version.
