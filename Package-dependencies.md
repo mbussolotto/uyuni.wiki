@@ -26,7 +26,7 @@ tito will do a **replacement** in the spec file for all `Requires: salt-netapi-c
 
 # Add new Java dependencies or update existing ones
 
-You would add it to [ivy-suse.xml](https://github.com/uyuni-project/uyuni/blob/master/java/buildconf/ivy/ivy-suse.xml) (with org="suse") and [obs-maven-config.yaml](https://github.com/uyuni-project/uyuni/blob/master/java/buildconf/ivy/obs-maven-config.yaml)  (if there is a package available in IBS and/or OBS), then resolve the dependencies (ant -f manager-build.xml ivy) and you should get the jar file downloaded to your `/lib` folder.
+You would add it to [ivy-suse.xml](https://github.com/uyuni-project/uyuni/blob/master/java/buildconf/ivy/ivy-suse.xml) (with `org="suse"`) and [obs-maven-config.yaml](https://github.com/uyuni-project/uyuni/blob/master/java/buildconf/ivy/obs-maven-config.yaml)  (if there is a package available in IBS and/or OBS), then resolve the dependencies (`ant -f manager-build.xml ivy`) and you should get the jar file downloaded to your `/lib` folder.
 
 # Database schema dependencies
 
