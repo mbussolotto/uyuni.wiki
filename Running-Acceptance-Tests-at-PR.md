@@ -23,7 +23,7 @@ Still, running "Acceptance tests" at PR is useful to filter out code that would 
 
 # Enabling it
 
-By default only "beta users" will have acceptance tests run on their Pull Request. If you want to be a beta user, just create a Pull Request that adds your name at the file .github/workflows/test_all_in_one_common.yml .
+By default only "beta users" will have acceptance tests run on their Pull Request. If you want to be a beta user, just create a Pull Request that adds your name at the file `.github/workflows/test_all_in_one_common.yml`.
 
 Something like
 
