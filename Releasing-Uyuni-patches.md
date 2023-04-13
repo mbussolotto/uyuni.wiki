@@ -15,7 +15,7 @@ For git packages from https://github.com/uyuni-project/uyuni:
 - Apply patches to the correct `Uyuni-XXXX.YY` branch
 - Tag there
 - Backport the changes and the tagging to `master` with a PR and the merge option (**don't use rebase or squash**)
-- Submit using https://ci.suse.de/view/Manager/view/Uyuni/job/uyuni-master-2obs-patch/build?delay=0sec (make sure you check `wipe_project`).
+- Submit using https://ci.suse.de/view/Manager/view/Uyuni/job/uyuni-master-releng-2obs-patch/build?delay=0sec (make sure you check `wipe_project`).
 
 For packages that don't come from https://github.com/uyuni-project/uyuni:
 
