@@ -37,6 +37,8 @@ You can run the same tests locally with your code. Just go do testsuite/podman_r
 
 Note `run` will call `00_setup_env.sh` . This script is only used when running locally to do a clean up, i.e. to kill the containers. This script has a `sleep 10` at the end to wait for all to settle. This usually is enough but if you get some errors that the containers already exist, try increasing that value.
 
+> :warning: You need podman >= 4.1 installed and you need to run `./run` as root (rootfull containers). Otherwise, containers won't be able to connect to each other.
+
 # Enabling cucumber reports
 
 You can enable [cucumber reports](https://reports.cucumber.io/) by adding a secret named CUCUMBER_PUBLISH_TOKEN . You can get this token by signing up in [cucumber reports](https://reports.cucumber.io/) and adding a new collection.
