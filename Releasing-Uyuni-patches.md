@@ -39,7 +39,7 @@ Announce the patch.
 The patch can get installed by running:
 
 ```bash
-zypper ar https://download.opensuse.org/repositories/systemsmanagement:/Uyuni:/Stable:/Patches/openSUSE_Leap_15.2/systemsmanagement:Uyuni:Stable:Patches.repo
+zypper ar https://download.opensuse.org/repositories/systemsmanagement:/Uyuni:/Stable:/Patches/openSUSE_Leap_15.4/systemsmanagement:Uyuni:Stable:Patches.repo
 zypper ref
 ```
 And then applying the patch as a regular Uyuni update (stop services, `zypper up`, start services)
