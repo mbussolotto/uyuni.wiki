@@ -45,7 +45,7 @@ You can enable [cucumber reports](https://reports.cucumber.io/) by adding a secr
 
 Then, you can add this secret in your github profile:  https://github.com/YOUR:GITHUB_USER/uyuni/settings/secrets/actions.
 
-:warning: Note you need a fork of uyuni
+> :warning: Note you need a fork of uyuni
 
 
 
