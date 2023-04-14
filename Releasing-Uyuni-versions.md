@@ -18,7 +18,7 @@ Some days before the release:
 At the day you start the update:
 
 1. Get a green cucumber testsuite.
-2. Lock master branch at https://github.com/uyuni-project/uyuni/settings/branch_protection_rules/2243617 (add yourself to Restrict who can push to matching branches)
+2. Lock master branch at https://github.com/uyuni-project/uyuni/settings/branch_protection_rules/2243617 (enable the checkbox for `Restrict who can push to matching branches`)
 
 3. Check if the schema directory exists with the correct versions (first `check schema/spacewalk/susemanager-schema.spec` and take note of the version in format X.Y.Z, then see if there is a directory `schema/spacewalk/upgrade/susemanager-schema-X.Y.Z-to-susemanager-schema-X.Y.Z+1` with contents). E.g.: if current version for package is 4.0.10, then there should be a folder `susemanager-schema-4.0.10-to-susemanager-schema-4.0.11`
    If not:
