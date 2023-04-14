@@ -61,9 +61,9 @@
          Notice an empty point is automatically created and you must remove it if you won't use it, as well as the empty line below it.
        * Follow the `tito` instructions: push tags to remote
 1. Check that the job [uyuni-Master-releng-2obs](https://ci.suse.de/view/Manager/view/Uyuni/job/uyuni-Master-releng-2obs/) job has packaged the whole tagging and submitted the changes from `master` branch into https://build.opensuse.org/project/show/systemsmanagement:Uyuni:Master (changes will propagate to the client tools for linked packages)
+1. Run `rel-eng/uyuni-check-version` at the Git repository, to check what other packages need changes and adjust them.
 1. Prepare the release notes PR, send it to be reviewed.
 1. Merge the release notes PR, submit the release notes to [systemsmanagement:Uyuni:Master](https://build.opensuse.org/project/show/systemsmanagement:Uyuni:Master)
-1. Run `rel-eng/uyuni-check-version` at the Git repository, to check what other packages need changes and adjust them.
 1. Prepare the PR for the [website repository, master branch](https://github.com/uyuni-project/uyuni-project.github.io), including announcement at the main page, updates to the stable page, news page, new doc folder (PDFs) with doc and release notes.
 1. Prepare the email announcement and the twitter announcement, add them as comments to this card.
 1. Prepare a new [snapshot](https://build.opensuse.org/project/show/systemsmanagement:Uyuni:Snapshots) as `systemsmanagement:Uyuni:Snapshots:YYYY.MM`. You can use [systemsmanagement:Uyuni:Snapshots:2021.09](https://build.opensuse.org/project/show/systemsmanagement:Uyuni:Snapshots:2021.09) as base, but make sure you adjust the meta configuration to match the version and the expect Leap version used as base OS.
@@ -74,6 +74,7 @@
 
 1. Check all the [tests](https://ci.suse.de/view/Manager/view/Uyuni/): everything should be green, in particular the acceptance testsuite or otherwise release must be approved by QA.
 1. Specifically, make sure everything is still [building](https://ci.suse.de/view/Manager/view/Uyuni/job/uyuni-Master-dev-at-obs/) and [server and proxy are installable](https://ci.suse.de/view/Manager/view/Uyuni/job/Uyuni-Master-releng-Media-Install-Test/).
+1. Run `rel-eng/uyuni-check-version` at the Git repository, to make sure nothing is missing
 1. Go to https://build.opensuse.org/project/show/systemsmanagement:Uyuni:Master and https://build.opensuse.org/project/show/systemsmanagement:Uyuni:Master:Other and the client projects until everything is built.
 1. Release the packages: 
     ```
