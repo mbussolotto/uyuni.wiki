@@ -15,6 +15,7 @@ Invitations are sent to the [announce](https://lists.opensuse.org/archives/list/
 - Extending Uyuni server Prometheus instrumentation (Witek)
 - Hack Week: Image registry synchronization (Michael, Johannes, Ricardo)
 - Project Lotus (Michael, Thomas)
+- Acceptance test at PR: Beta users wanted (Jordi)
 
 # Past editions
 
