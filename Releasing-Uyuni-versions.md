@@ -1,71 +1,83 @@
 # Requirements
 
 - Python3
-- [python-libarchive module](https://pypi.org/project/python-libarchive/) for Python3 installed
+- osc package:
+
+  `zypper in osc`
+- tito:
+
+  Install tito from https://build.opensuse.org/project/show/systemsmanagement:Uyuni:Utils
+- tito-wrapper:
+
+  Clone the [repository](https://gitlab.suse.de/galaxy/tito-wrapper) (repo to be published in GitHub in the future) and call `tito-wrapper` from the root of the Git repository.
+
+  I suggest you create a link to `tito-wrapper` at `~/bin`, so you can call it without specifying the path.
+
 - An OBS account able to create projects at https://build.opensuse.org/project/show/systemsmanagement:Uyuni and submit packages to https://build.opensuse.org/project/show/systemsmanagement:Uyuni:Stable
-- The account configured at `~/.osrc`
+
+  ...and the account configured at `~/.osrc`, or at the place where you have the configuration file for `osc`
+
+- [python-libarchive module](https://pypi.org/project/python-libarchive/) for Python3 installed (required by the tool [`uyuni-check-version`](https://github.com/uyuni-project/uyuni/blob/master/rel-eng/uyuni-check-version)
 
 # Procedure
 
-Some days before the release:
+## Some days before the release
 
-1. Warn everyone about the upcoming release (email to uyuni-devel mailing list, topic at IRC)
-2. Ask Doc team to submit the susemanager-docs_en package
-3. Increase WebUI version number in `web/conf/rhn_web.conf` (x.y.z+1)
-4. Push the changes using the Jenkins Job `manager-Head-2obs`
-5. Run `rel-eng/uyuni-check-version` to check what other packages need changes and adjust them.
+1. Check all the [tests](https://ci.suse.de/view/Manager/view/Uyuni/): everything should be green, in particular the acceptance testsuite or otherwise release must be approved by QA (later).
+1. [Lock](https://github.com/uyuni-project/uyuni/settings/branch_protection_rules/2243617) the `master` branch (check the checkbox for `Restrict who can push to matching branches`)
+1.  Send an email to galaxy-devel informing that the branch `master` is locked, and adjust the topic on the slack `#team-susemanager` channel
+1. Ask the Doc Squad to submit an update of the doc package to [systemsmanagement:Uyuni:Master](https://build.opensuse.org/project/show/systemsmanagement:Uyuni:Master), a PR for the main documention and ReportDB documentation at the [documentation repository, gh-pages branch](https://github.com/uyuni-project/uyuni-docs/tree/gh-pages) and a PR for the [documentation API repository, gh-pages branch](https://github.com/uyuni-project/uyuni-docs-api/tree/gh-pages).
+1. Confirm that the documentation is ready.
+1. After the branch freeze, ask Orion to prepare the PR for the code translations from `master-weblate` to `master`. If nobody from Orion is available, ask Pascal Arlt.
+1. Quick review changelogs with `tito-wrapper`, and request changes if needed.
+1. Starting from the `master` branch at your local git clone (make sure it's updated!)
+   * Adjust the version number in `web/conf/rhn_web.conf` (`web.version.uyuni`)
+   * Check if the `susemanager-schema` package has a migration path to the new version (first check `schema/spacewalk/susemanager-schema.spec` and take note of the Version value (in format `X.Y.Z`), then see if there is a directory `schema/spacewalk/upgrade/susemanager-schema-X.Y.Z-to-susemanager-schema-X.Y.Z+1` with contents). E.g.: if current version for package is `4.4.10`, then after tagging the package version will be `4.4.11`, so there should be a folder `susemanager-schema-4.4.10-to-susemanager-schema-4.4.11`
 
-At the day you start the update:
+     If not:
+     * Create a new directory for the database migration scripts in `schema/spacewalk/upgrade`
+     * Create an empty file called `.gitkeep` in it (otherwise the empty directory couldn't be added to git)
+     * Add the directory to git, commit, push back to the remote of current branch
+   * Check if the `susemanager-schema` package has a migration path between the last SUSE Manager version (as of today 4.3.X) and the latest version of the `susemanager-schema` there, and the newest `X.Y.0` version for `susemanager-schema` at Uyuni.
 
-1. Get a green cucumber testsuite.
-2. Lock master branch at https://github.com/uyuni-project/uyuni/settings/branch_protection_rules/2243617 (enable the checkbox for `Restrict who can push to matching branches`)
+     For example, if latest SUSE Manager 4.3 schema version is `4.3.15`, and Uyuni schemas are `4.4.X`, then the following folder must exist in `master`: `susemanager-schema-4.3.15-to-susemanager-schema-4.4.0`
 
-3. Check if the schema directory exists with the correct versions (first `check schema/spacewalk/susemanager-schema.spec` and take note of the version in format X.Y.Z, then see if there is a directory `schema/spacewalk/upgrade/susemanager-schema-X.Y.Z-to-susemanager-schema-X.Y.Z+1` with contents). E.g.: if current version for package is 4.0.10, then there should be a folder `susemanager-schema-4.0.10-to-susemanager-schema-4.0.11`
-   If not:
-   * Create a new directory for the database migration scripts in `schema/spacewalk/upgrade`
-   * Create an empty file called `.gitkeep` in it (otherwise the empty directory couldn't be added to git)
-   * Add the directory to git, commit, push back to the remote of current branch
-4. Now you can start listing which packages need tagging:
-   ```
-   tito report --untagged-commits
-   ```
-   See the home directory for every package:
-   
-   ```bash
-   cat rel-eng/packages
-   ```
-   And for every package:
-   1. Tag it:
+     If not:
 
-      ```bash
-      tito tag
-      ```
-      The entries for the changelog should be there, including. all bugs, CVE and Fate numbers. Notice an empty point is automatically created and you must remove it if you won't use it.
+     * Create a new directory for the database migration scripts in `schema/spacewalk/upgrade`
+     * Create an empty file called `.gitkeep` in it (otherwise the empty directory couldn't be added to git)
+     * Add the directory to git, commit, push back to the remote of current branch
+   * Now repeat the same procedure, this time for the `uyuni-reportdb-schema` package (located at `schema/reportdb`). There must be migration paths to the new Uyuni reportdb schema versions, and to from the latest SUSE Manager.
+   * Now you can start listing which packages need tagging:
+     * `tito-wrapper -c`
+        If there are errors, fix them. You can get more info about the commits for each package with `tito report --untagged-commits`, you can also focus on errors with `tito-wrapper -g`
+     * Enter in every subproject that needs tagging and then:
+       * Tag it:
 
-   2. Follow the tito instructions: push tags to remote
+         `tito tag`
 
-5. Create a tag 'Uyuni-X.Y.Z' being 'X.Y.Z' the version you configured at `web/conf/rhn_web.conf`
-6. Force a submission to OBS using https://ci.suse.de/view/Manager/view/Manager-Head/job/manager-Head-2obs/. Then disable the job.
-7. Go to https://build.opensuse.org/project/show/systemsmanagement:Uyuni:Master and https://build.opensuse.org/project/show/systemsmanagement:Uyuni:Master:Other and the client projects until everything is built.
-8. Promote the packages with the help of `release-uyuni` script. For example if you want a new version 2021.03 for openSUSE Leap 15.2 run:
+         The entries for the changelog should be there when everybody followed this. All Bug, CVE and Fate numbers should be there.
 
-    ```bash
-    ./release-uyuni -u 2021.03 -l 15-.2
+         Notice an empty point is automatically created and you must remove it if you won't use it, as well as the empty line below it.
+       * Follow the `tito` instructions: push tags to remote
+1. Check that the job [uyuni-Master-releng-2obs](https://ci.suse.de/view/Manager/view/Uyuni/job/uyuni-Master-releng-2obs/) job has packaged the whole tagging and submitted the changes from `master` branch into https://build.opensuse.org/project/show/systemsmanagement:Uyuni:Master (changes will propagate to the client tools for linked packages)
+1. Prepare the release notes PR, send it to be reviewed.
+1. Merge the release notes PR, submit the release notes to [systemsmanagement:Uyuni:Master](https://build.opensuse.org/project/show/systemsmanagement:Uyuni:Master)
+1. Run `rel-eng/uyuni-check-version` at the Git repository, to check what other packages need changes and adjust them.
+1. Prepare the PR for the [website repository, master branch](https://github.com/uyuni-project/uyuni-project.github.io), including announcement at the main page, updates to the stable page, news page, new doc folder (PDFs) with doc and release notes.
+1. Prepare the email announcement and the twitter announcement, add them as comments to this card.
+1. Prepare a new [snapshot](https://build.opensuse.org/project/show/systemsmanagement:Uyuni:Snapshots) as `systemsmanagement:Uyuni:Snapshots:YYYY.MM`. You can use [systemsmanagement:Uyuni:Snapshots:2021.09](https://build.opensuse.org/project/show/systemsmanagement:Uyuni:Snapshots:2021.09) as base, but make sure you adjust the meta configuration to match the version and the expect Leap version used as base OS.
+1. Modify the [meta configuration](https://build.opensuse.org/projects/systemsmanagement:Uyuni:Stable/meta) for `systemsmanagement:Uyuni:Stable`, so the promotion is done against the new Snapshot.
+
+
+## At the release date
+
+1. Check all the [tests](https://ci.suse.de/view/Manager/view/Uyuni/): everything should be green, in particular the acceptance testsuite or otherwise release must be approved by QA.
+1. Specifically, make sure everything is still [building](https://ci.suse.de/view/Manager/view/Uyuni/job/uyuni-Master-dev-at-obs/) and [server and proxy are installable](https://ci.suse.de/view/Manager/view/Uyuni/job/Uyuni-Master-releng-Media-Install-Test/).
+1. Go to https://build.opensuse.org/project/show/systemsmanagement:Uyuni:Master and https://build.opensuse.org/project/show/systemsmanagement:Uyuni:Master:Other and the client projects until everything is built.
+1. Release the packages: 
     ```
-
-    Wait until the script is complete, and check there are no errors.
-
-    This will release the packages to `systemsmanagement:Uyuni:Stable` and `systemsmanagement:Uyuni:Snapshots:2021.03` (notice the version will depend on the previous call to `release-uyuni`. Have a look at both projects to check that everything is fine.
-
-    **NOTE:** I need to adapt the script, for now the releasing needs to be done manually:
-    1. Create the Snapshot project manually (for example `systemsmanagement:Uyuni:Snapshots:2021.03`, use a previous snapshot for reference)
-    2. Configure the meta information at `systemsmanagement:Uyuni:Stable` to promote to `systemsmanagement:Uyuni:Snapshots:2021.03`
-    3. Release to Stable with `osc release systemsmanagement:Uyuni:Master`, go the stable project and wait until the release is complete
-    4. Release the Snapshot with `osc release systemsmanagement:Uyuni:Stable`, go the snapshot project and wait until the release is complete
-
-9. Promote client tools:
-    ```
-
+    osc release systemsmanagement:Uyuni:Master
     osc release systemsmanagement:Uyuni:Master:openSUSE_Leap_15-Uyuni-Client-Tools
     osc release systemsmanagement:Uyuni:Master:SLE12-Uyuni-Client-Tools
     osc release systemsmanagement:Uyuni:Master:SLE15-Uyuni-Client-Tools
@@ -78,6 +90,13 @@ At the day you start the update:
     osc release systemsmanagement:Uyuni:Master:Debian10-Uyuni-Client-Tools
     osc release systemsmanagement:Uyuni:Master:Debian11-Uyuni-Client-Tools
     ```
-10. Wait until all client tools are released.
-11. Enable https://ci.suse.de/view/Manager/view/Manager-Head/job/manager-Head-2obs/ to use `master` branch again.
-12. Announce the new release at twitter, IRC channel and uyuni-announce and uyuni-devel mailing lists.
+1. Wait until all packages are released, then release to the Snapshot:
+    ``` 
+    osc release systemsmanagement:Uyuni:Stable
+    ```
+1. Merge the PRs for the site, the main doc and ReportDB, and the API doc.
+1. Review that the [site](https://github.com/uyuni-project/uyuni-project.github.io/actions/workflows/pages/pages-build-deployment), [main doc and ReportDB](https://github.com/uyuni-project/uyuni-docs/actions/workflows/pages/pages-build-deployment), and the [API doc](https://github.com/uyuni-project/uyuni-docs-api/actions/workflows/pages/pages-build-deployment) were published
+1. Create a git tag or a branch (in both cases `Uyuni-XXXX.YY`), and push it
+1. Announce: mailing lists, twitter and Gitter (update the topic for the `users` channel)
+1. [Unlock](https://github.com/uyuni-project/uyuni/settings/branch_protection_rules/2243617) the `master` branch (uncheck the checkbox for `Restrict who can push to matching branches`)
+1. Send an email to galaxy-devel informing that the branch `master` is unlocked, and adjust the topic on the slack `#team-susemanager` channel
