@@ -7,7 +7,6 @@ This document is intended to be read from people starting hacking into the Codeb
 # Codebase directory structure
 
 - [backend](https://github.com/uyuni-project/uyuni/tree/master/backend) - Repository syncing, SUMA2SUMA syncing, XML-RPC API used for M2M.
-- [branding](https://github.com/uyuni-project/uyuni/tree/master/branding) - Original spacewalk branding, css, iconsets, strings for java overwriting existing translations on JavaUI.
 - [client](https://github.com/uyuni-project/uyuni/tree/master/client) - Tools and dependencies to setup and manage traditional clients (non-Salt).
 - [contrib](https://github.com/uyuni-project/uyuni/tree/master/contrib) - Not important; we don't use it.
 - [documentation](https://github.com/uyuni-project/uyuni/tree/master/documentation) - Not important; we don't use it.
