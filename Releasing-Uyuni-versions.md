@@ -97,7 +97,7 @@
     ```
 1. Merge the PRs for the site, the main doc and ReportDB, and the API doc.
 1. Review that the [site](https://github.com/uyuni-project/uyuni-project.github.io/actions/workflows/pages/pages-build-deployment), [main doc and ReportDB](https://github.com/uyuni-project/uyuni-docs/actions/workflows/pages/pages-build-deployment), and the [API doc](https://github.com/uyuni-project/uyuni-docs-api/actions/workflows/pages/pages-build-deployment) were published
-1. Create a git tag or a branch (in both cases `Uyuni-XXXX.YY`), and push it
+1. Create a git branch (`Uyuni-XXXX.YY`), and push it
 1. Announce: mailing lists, twitter and Gitter (update the topic for the `users` channel)
 1. [Unlock](https://github.com/uyuni-project/uyuni/settings/branch_protection_rules/2243617) the `master` branch (uncheck the checkbox for `Restrict who can push to matching branches`)
 1. Send an email to galaxy-devel informing that the branch `master` is unlocked, and adjust the topic on the slack `#team-susemanager` channel
