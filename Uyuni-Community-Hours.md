@@ -17,6 +17,9 @@ Invitations are sent to the [announce](https://lists.opensuse.org/archives/list/
 - Project Lotus (Michael, Thomas)
 - Acceptance test at PR: Beta users wanted (Jordi)
 
+## Agenda for 2023.05.26
+- Upgrading podman-containerized Uyuni Servers (Donald)
+
 # Past editions
 
 ## Agenda for 2023.03.31
