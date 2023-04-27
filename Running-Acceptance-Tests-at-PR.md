@@ -33,11 +33,11 @@ if: github.actor == 'jordimassaguerpla' || github.actor == 'YOUR GITHUB NAME'
 
 # Running locally
 
-You can run the same tests locally with your code. Just go do testsuite/podman_runner and run `./run` . This will run the same set of commands that are run inside the github action. Then, you can use `podman -ti exec CONTAINER bash` , `podman ps`, `podman logs CONTAINER`, etc. to debug it. You can as well connect to the server using a web browser. Just run `podman ps` and note which is the port you have to connect to.
+You can run the same tests locally with your code. Just go do testsuite/podman_runner and run `./run` . This will run the same set of commands that are run inside the github action. Then, you can use `sudo -i podman -ti exec CONTAINER bash` , `sudo -i podman ps`, `sudo -i podman logs CONTAINER`, etc. to debug it. You can as well connect to the server using a web browser. Just run `sudo -i podman ps` and note which is the port you have to connect to.
 
 Note `run` will call `00_setup_env.sh` . This script is only used when running locally to do a clean up, i.e. to kill the containers. This script has a `sleep 10` at the end to wait for all to settle. This usually is enough but if you get some errors that the containers already exist, try increasing that value.
 
-> :warning: You need podman >= 4.1 installed and you need to run `./run` as root (rootfull containers). Also, you need to install cni-plugin-dnsname package. For openSUSE , you can find it at https://download.opensuse.org/repositories/devel:/microos/. Otherwise, containers won't be able to connect to each other.
+> :warning: You need podman >= 4.1 installed. Also, you need to install cni-plugin-dnsname package. For openSUSE , you can find it at https://download.opensuse.org/repositories/devel:/microos/. Otherwise, containers won't be able to connect to each other. Note we run podman as root, this is why we always prepend `sudo -i` to any podman command. This is so we run containers rootfull. Otherwise, they wouldn't be able to connect to each other nor run the hardware related tests.
 
 # Enabling cucumber reports
 
