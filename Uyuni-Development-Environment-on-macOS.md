@@ -82,8 +82,8 @@ Edit `obs-to-maven/obs-to-maven` and update the shebang to use Homebrew's Python
 - Download [the openSUSE Leap DVD image](https://software.opensuse.org/distributions/leap)
 - Open VMWare Fusion, select File → New and then drag-n-drop the ISO onto the window
 - Create the VM, then open the Processors & Memory settings pane
-  - for a server: at least 2 processor cores, 4GB memory
-  - for a client and a minion: at least 1 processor core, 1GB memory
+  - for a server: at least 2 processor cores, at least 4GB memory
+  - for a client and a minion: at least 1 processor core, at least 1GB memory
 - Open the Advanced settings pane, turn on Disable Side Channel Mitigations
 - Start the VM
 
