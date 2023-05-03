@@ -15,7 +15,7 @@ The below setup has been tested on macOS Catalina (10.15) through Ventura (13.3)
 Hardware requirements largely depend on how many machines you want to use in your development setup. For a detailed overview, see [SUSE Manager Hardware Requirements](https://documentation.suse.com/external-tree/en-us/suma/4.1/suse-manager/installation/hardware-requirements.html).  
 The recommended minimal values are:  
 - for a server: at least 2 processor cores, 4GB memory
-- for a client and a minion: at least 1 processor core, 1GB memory
+- for a client and a minion: at least 1 processor core, 2GB memory
 
 The default configuration uses three machines: one server, one client and one minion.
 
