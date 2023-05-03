@@ -343,53 +343,42 @@ The default Sumaform setup uses three: one server, one client, one minion.
 
 # Managing virtual machines
 
-If you've successfully trot through the previous steps, your virtual machines are ready for regular use and doesn't need to be run in windowed mode anymore.  
-
-VirtualBox comes with [handy command line tools](https://www.virtualbox.org/manual/ch08.html), but the docs are a fairly long read. The following functions in your `.bashrc` or similar should cover most everyday needs.  
+If you've successfully trot through the previous steps, your virtual machines are ready for regular use and don't need to be run in windowed mode anymore. The following functions in your `.bashrc` or similar can help manage VMs.  
 
 ```sh
-# List running VMs, will show VM name and GUID
-vbox-running () {
-  VBoxManage list runningvms
+# List running VMs
+vm-list () {
+  vmrun list
 }
 
-# Start a VM, takes a list of names or GUIDs, for example `$ vbox-start server`
-vbox-start () {
+# Start a VM, takes a list of names, for example `$ vm-start server`
+vm-start () {
   for item in "$@"
   do
-    VBoxManage startvm $item --type headless
+    vmrun start ~/Virtual\ Machines.localized/$item.vmwarevm nogui
   done
 }
 
-# Save the current state of a VM and then stop it, takes a list of names or GUIDs, for example `$ vbox-save-stop server`
-vbox-stop-save () {
+# Save the current state of a VM and then suspend it, takes a list of names, for example `$ vm-stop-save server`
+vm-stop-save () {
   for item in "$@"
   do
-    VBoxManage controlvm $item savestate
+    vmrun suspend ~/Virtual\ Machines.localized/$item.vmwarevm
   done
 }
 
-# Send the ACPI power button signal to a VM, takes a list of names or GUIDs, for example `$ vbox-acpi-stop server`
-vbox-stop-acpi () {
+# Save the current state of a VM and then stop it, takes a list of names, for example `$ vm-stop-shutdown server`
+vm-stop-shutdown () {
   for item in "$@"
   do
-    VBoxManage controlvm $item acpipowerbutton
+    vmrun stop ~/Virtual\ Machines.localized/$item.vmwarevm
   done
-}
-
-# Power off a VM without saving and cleaning up, takes a list of names or GUIDs, for example `$ vbox-hard-stop server`
-vbox-stop-hard () {
-  for item in "$@"
-  do
-    VBoxManage controlvm $item poweroff
-  done
-
 }
 ```
 
 Using the above, you can start three virtual machines in headless mode in one line:
 ```
-$ vbox-start server client minion
+$ vm-start server client minion
 ```
 
 Note that there will be a delay between the machine starting and the operating system booting to being fully functional to handle your requests.  
