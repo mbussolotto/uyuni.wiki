@@ -7,7 +7,7 @@ Remaining known showstoppers are:
 As a possible future alternative, nested virtualization is currently blocked by the following tickets:  
  - [VirtualBox #19245: nested virtualization greyed out](https://www.virtualbox.org/ticket/19245)
 
-The below setup has been tested on macOS Catalina (10.15).  
+The below setup has been tested on macOS Catalina (10.15) through Ventura (13.3).  
  
 
 # Hardware requirements
@@ -21,23 +21,15 @@ The default configuration uses three machines: one server, one client and one mi
 
 # Tooling & system configuration
 
-From the setup side, Xcode command line tools and [Homebrew](https://brew.sh/) are used for tooling dependencies, while [VirtualBox](https://www.virtualbox.org/) is used for virtualization. Alternative setups are also possible, but are not addressed in this guide.
+From the setup side, Xcode command line tools and [Homebrew](https://brew.sh/) are used for tooling dependencies, while [VMware Fusion](https://www.vmware.com/products/fusion.html) is used for virtualization. Alternative setups are also possible, but are not addressed in this guide.  
 
 - Install Xcode command line tools
     - Open Terminal and run `$ xcode-select --install`. If the service times out, you can also download the tools from [the Apple Developer portal](https://developer.apple.com/download/more/?name=for%20Xcode).
     - Once done, run `$ sudo xcodebuild -license` to accept the license agreement neither one of us read.
 - Download and install [Homebrew](https://brew.sh/) and [Homebrew Cask](https://github.com/Homebrew/homebrew-cask)
-- Install VirtualBox, either:
-    - Manually: [Download VirtualBox](https://www.virtualbox.org/wiki/Downloads) and run the installer
-        - Since Oracle hasn't signed the binaries with an Apple Developer account, you'll need to run the installer twice, first time to failure, then open System Preferences → Security & Privacy → General → Open Anyway, and then run the installer again
-    - via Homebrew Cask: https://formulae.brew.sh/cask/virtualbox
+- Download and install [VMware Fusion](https://www.vmware.com/products/fusion.html)  
 
-After VirtualBox is installed:
-- Give VirtualBox escalated security permissions
-  - System Preferences → Security & Privacy → Accessibility → Add and enable VirtualBox
-  - System Preferences → Security & Privacy → Input Monitoring → Add and enable VirtualBox
-  - System Preferences → Security & Privacy → Full Disk Access → Add and enable VirtualBox
-- Download and install [the VirtualBox Extension Pack](https://www.virtualbox.org/wiki/Downloads), either manually or via [the Homebrew Cask formula](https://formulae.brew.sh/cask/virtualbox-extension-pack)
+After VMWare Fusion is installed, give it escalated security permissions. Open System Preferences → Privacy & Security → Accessibility, then add and enable VMWare Fusion.
 
 ## Java tooling
 
@@ -88,30 +80,14 @@ Edit `obs-to-maven/obs-to-maven` and update the shebang to use Homebrew's Python
 
 # Creating a virtual machine
 - Download [the openSUSE Leap DVD image](https://software.opensuse.org/distributions/leap)
-- Open VirtualBox and create a new VM via New → Expert mode
-    - name: server
-    - type: Linux
-    - version: openSUSE 64-bit
-    - memory: 4GB+
-    - create a virtual hard disk now
-        - VDI, dynamically allocated
-        - 20GB+
-- Don't start the VM yet, open VM Settings
-    - Audio → Disable Audio. **NB!** Leaving audio enabled **crashes** VirtualBox on macOS Catalina (10.15.6) since the driver has changed and VirtualBox hasn't been updated to reflect it.
-    - System → Motherboard → Enable EFI
-    - System → Procesor → 2+ cores
-    - System → Processor → Enable PAE/NX
-    - Storage → Controller: IDE → Empty
-        - Select Optical drive: IDE Secondary Master
-        - Click the blue disk icon to choose a disk file, insert the openSUSE image
-    - Network → Adapter 1
-        - Attached to: NAT
-        - Advanced → Adapter Type: Paravirtualized Network
+- Open VMWare Fusion, select File → New and then drag-n-drop the ISO onto the window
+- Create the VM, then open the Processors & Memory settings pane
+  - for a server: at least 2 processor cores, 4GB memory
+  - for a client and a minion: at least 1 processor core, 1GB memory
+- Open the Advanced settings pane, turn on Disable Side Channel Mitigations
 - Start the VM
 
-**Handy tips**
-- For easier viewing, choose View → Scaled from the host menubar and resize the window as appropriate
-- VirtualBox captures your mouse and keyboard by default, the key to break out is left <kbd>CMD</kbd>
+**Handy tip:** VMware Fusion captures your mouse and keyboard by default, the key combination to break out is <kbd>cmd</kbd> + <kbd>ctrl</kbd>.
 
 If you have correctly inserted the disk image, you'll be greeted with the openSUSE boot menu.
 - Choose Installation
@@ -123,22 +99,13 @@ If you have correctly inserted the disk image, you'll be greeted with the openSU
     - If you're having trouble connecting to repositories and are using a VPN, retry without the VPN  
 
 If everything's correct, you'll now have a functional openSUSE virtual machine set up.  
-As a final step, open the machine's settings in VirtualBox:  
-- Storage → Controller: IDE → Remove the openSUSE image from the drive
 
 ## Take a snapshot of your virtual machine 
-It is a good idea to take a snapshot of your VM before proceeding with further configuration, and in general, periodically when you're done with bigger changes.  
-You can do this in the VirtualBox VM list via the three dash menu next to the VM name.  
+It is a good idea to take a snapshot of your VM before proceeding with further configuration, and in general, periodically when you're done with bigger changes. Use the menu item Virtual Machine → Snapshots.
 
 # Configuring the virtual machine
 
 Once your installation is successful, you'll be greeted by a login prompt, you can log in with the username and password you set during the installation.
-
-**Optional:** if you want to use copy-paste between the host and the VM:  
-- Choose Devices → Insert Guest Additions CD Image from the host menubar
-- In your VM, run `sudo /run/media/<your username>/VBox_GAs_<version number>/VBoxLinuxAdditions.run`. The version number may have been updated since this writeup, so use tab completion.  
-- Restart the VM
-- Choose Devices → Shared Clipboard → Bidirectional from the host menubar
 
 ## Open ports in your firewall
 
