@@ -265,6 +265,8 @@ $ sudo zypper install salt-minion
 
 # Multiple virtual machines
 
+**TODO: This section is outdated and needs to be updated**
+
 In case you want a setup with more than one machine, for example including a client and a minion, this is a good point to do so.  
 Before proceeding, be sure to take a snapshot of your virtual machine.  
 
@@ -339,7 +341,6 @@ If everything works as expected, take a snapshot of the machine. If not, see deb
 
 Repeat as necessary depending on how many virtual machines you need.  
 The default Sumaform setup uses three: one server, one client, one minion.
-
 
 # Managing virtual machines
 
