@@ -12,6 +12,7 @@ Invitations are sent to the [announce](https://lists.opensuse.org/archives/list/
 
 ## Agenda for 2023.05.26
 - Upgrading podman-containerized Uyuni Servers (Donald)
+- Recurrent states (Pascal)
 
 # Past editions
 
