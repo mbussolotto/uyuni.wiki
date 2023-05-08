@@ -288,3 +288,30 @@ To find out the exact command that is executed, make sure `log_level` is set to 
 The necessary configuration to enable client side logging of `salt-ssh` was added to `/etc/salt/master.d/custom.conf`. The `log_level` can be changed by editing this file.
 
 On the client side, salt-ssh will use `/var/log/salt-ssh.log` for logging.
+
+### Good to Know
+
+#### Disable SSH strict host key checking during bootstrap process
+
+The checkbox is doing what it say. It just disable the strict checking, means: it does not expect the key already being added before doing a ssh call.
+
+But if a wrong key is in the known hosts file, it raise this warning.
+
+#### noHostKeys Option
+
+This Option would point known_hosts to /dev/null and all keys are ignored and no new key would be added.
+But this could lead to errors in future ssh calls, when this option is not set.
+
+So we do not offer this option in Uyuni bootstrap process
+
+#### Cleanup known_hosts
+
+In Uyuni we salt master is running as user `salt`. This user has its homedir at `/var/lib/salt/` and the used known_hosts file is in the .ssh directory in the homedir.
+
+When "delete System" is called in web UI or via spacecmd (API) the ssh key is removed from the known_hosts file.
+It is part of the cleanup process. The system must have a "hostname" and it needs to match the name in the known_hosts file.
+Renaming the client in the DNS can lead to problems.
+
+
+
+
