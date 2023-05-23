@@ -16,7 +16,7 @@ Invitations are sent to the [announce](https://lists.opensuse.org/archives/list/
 ## Agenda for 2023.05.26
 - Uyuni 2023.06: What will be new? (Marina)
 - Recurrent states (Pascal)
-- Uyuni at openSUSE Conference and SUSECON. (Marina) 
+- Uyuni at openSUSE Conference and SUSECON (Marina) 
 
 # Past editions
 
