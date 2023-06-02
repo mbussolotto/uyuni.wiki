@@ -13,12 +13,14 @@ Invitations are sent to the [announce](https://lists.opensuse.org/archives/list/
 ## Agenda for 2023.06.30
 - Upgrading podman-containerized Uyuni Servers (Donald)
 
+# Past editions
+
 ## Agenda for 2023.05.26
 - Uyuni 2023.06: What will be new? (Marina)
 - Recurrent states (Pascal)
 - Uyuni at openSUSE Conference and SUSECON (Marina) 
 
-# Past editions
+Recording: [YouTube](https://youtu.be/RlMMGqOOZ4A)
 
 ## Agenda for 2023.04.28
 - Uyuni 2023.04: What's new? (Marina)
