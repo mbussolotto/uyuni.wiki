@@ -109,7 +109,7 @@ We work with [Pull Requests](https://docs.github.com/en/free-pro-team@latest/git
  
    **NOTE:** We plan to add automation to assign reviewers automatically.
    
-### Changelog rules for packages at Git
+### Changelog rules for packages in git
 
 ##### uyuni-project/uyuni repository
 
@@ -121,10 +121,12 @@ In general there should always be changelogs for all PRs, with some exceptions:
 Procedure:
 
 1. Check what packages your PR is changing. The easiest way is checking the folder `rel-eng/packages`. Each file there represent a package and contains the current version of the package, and the path for the package. Inside that path you will find a `<packagename>.changes` file. If your PR affects any of the paths or children of such paths, you need a changelog entry.
-2. For each package, open its `.changes` file.
-3. If the first line on the changes file is a separator (`-------------------------------------------------------------------`) make sure there's add an empty line on top of it.
-4. Add your new entry on top. For example `- Fix taskomatic to avoid crashes when using salt 3000`. Do not add a header with the date, your name and your email.
-5. Make sure you commit the changes to the changelogs.
+2. You must not modify the `.changes` file directly. For each package, create a file named as `<packagename>.changes.<author>.<feature>` in the same directory as the `.changes` file and write your entries in it. For example `- Fix taskomatic to avoid crashes when using salt 3000`. Do not add a header with the date, your name and your email.
+3. Make sure you commit the new changelog files. During release, these files are compiled into the master changelog (`.changes`) files.
+
+Alternatively, you can use the helper script in `rel-eng/bin/mkchlog` to automate the file creation. If run without an argument, it creates a changes file with proper naming and opens a text editor for you to add your entries. Run `mkchlog --help` for usage information. For convenience, you may consider adding `rel-eng/bin/` to your `$PATH`. You can run the tool from any subdirectory of any package.
+
+A GitHub action called "Changelogs" will test any open PR for changelogs. If you don't want to add changelog entries for one of the reasons mentioned above, you can check the "No changelog needed" checkbox in the PR description template to skip this test. If this is the case, please explain the reason in the description for reviewers' approval.
 
 ##### Other repositories
 
