@@ -9,7 +9,8 @@ Wait aprox 10 minutes for all the builds to be green
 ![image](https://github.com/uyuni-project/uyuni/assets/1148215/772070e9-cae5-46d0-a0e3-4cc04c472f56)
 
 
-> :warning: Some times the build can fail on downloading some packages from the openSUSE mirror infrastructure. If this happens, there is no other solution than trying again.
+> :warning: Some times the build can fail on downloading some packages from the openSUSE mirror infrastructure. If this happens, there is no other solution than trying again later. It can take up to 24h to have the closest mirror in sync.
 
 
-Have fun!
+
+Have fun! :woman_dancing: 
