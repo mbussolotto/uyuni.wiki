@@ -101,3 +101,7 @@
 1. Announce: mailing lists, twitter and Gitter (update the topic for the `users` channel)
 1. [Unlock](https://github.com/uyuni-project/uyuni/settings/branch_protection_rules/2243617) the `master` branch (uncheck the checkbox for `Restrict who can push to matching branches`)
 1. Send an email to galaxy-devel informing that the branch `master` is unlocked, and adjust the topic on the slack `#team-susemanager` channel
+
+## 24h after the release
+1. Update the [test container images](https://github.com/uyuni-project/uyuni/wiki/Build-test-container-images)
+> :information_source: We wait 24h release to give time to the opensuse mirrors to be in sync.
