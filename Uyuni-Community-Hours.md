@@ -12,6 +12,9 @@ Invitations are sent to the [announce](https://lists.opensuse.org/archives/list/
 
 ## Agenda for 2023.06.30
 - Upgrading podman-containerized Uyuni Servers (Donald)
+- Uyuni containerization administration tool (Michele)
+- New way of writing changelogs for developers (Can)
+- GSoC 2023: [Accessibility improvements for Uyuni](https://summerofcode.withgoogle.com/programs/2023/projects/J3FwSdEr) (Rachael)
 
 # Past editions
 
