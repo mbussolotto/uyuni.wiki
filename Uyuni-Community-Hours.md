@@ -1,6 +1,6 @@
 # Introduction
 
-Uyuni Community Hours are held every last Friday of the month, at 16.00 CET/CEST. 
+Uyuni Community Hours are held every last Friday of the month, at 14.00 UTC / 16.00 CEST. 
 
 The latest developments around Uyuni are presented and the community can ask question, provide feedback, request or suggest features or enhancements, etc to the Product Owner and members of the development team.
 
@@ -11,10 +11,11 @@ Invitations are sent to the [announce](https://lists.opensuse.org/archives/list/
 # Next editions
 
 ## Agenda for 2023.06.30
-- Upgrading podman-containerized Uyuni Servers (Donald)
-- Uyuni containerization administration tool (Michele)
-- New way of writing changelogs for developers (Can)
+- Uyuni project: a status update (Marina)
 - GSoC 2023: [Accessibility improvements for Uyuni](https://summerofcode.withgoogle.com/programs/2023/projects/J3FwSdEr) (Rachael)
+- New way of writing changelogs for developers (Can)
+- Uyuni containerization administration tool (Michele)
+- Upgrading podman-containerized Uyuni Servers (Donald)
 
 # Past editions
 
