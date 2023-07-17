@@ -20,13 +20,8 @@ Still, running "Acceptance tests" at PR is useful to filter out code that would 
 
 # Enabling it
 
-By default only "beta users" will have acceptance tests run on their Pull Request. If you want to be a beta user, just create a Pull Request that adds your name at the file `.github/workflows/test_all_in_one_common.yml`.
+Acceptance tests are enabled by default for all users.
 
-Something like
-
-```
-if: github.actor == 'jordimassaguerpla' || github.actor == 'YOUR GITHUB NAME'
-```
 
 # Running locally
 
@@ -35,6 +30,7 @@ You can run the same tests locally with your code. Just go do testsuite/podman_r
 Note `run` will call `00_setup_env.sh` . This script is only used when running locally to do a clean up, i.e. to kill the containers. This script has a `sleep 10` at the end to wait for all to settle. This usually is enough but if you get some errors that the containers already exist, try increasing that value.
 
 > :warning: You need podman >= 4.1 installed. Also, you need to install cni-plugin-dnsname package. For openSUSE , you can find it at https://download.opensuse.org/repositories/devel:/microos/. Otherwise, containers won't be able to connect to each other. Note we run podman as root, this is why we always prepend `sudo -i` to any podman command. This is so we run containers rootfull. Otherwise, they wouldn't be able to connect to each other nor run the hardware related tests.
+
 
 # Enabling cucumber reports
 
