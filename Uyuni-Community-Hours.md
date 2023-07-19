@@ -10,14 +10,17 @@ Invitations are sent to the [announce](https://lists.opensuse.org/archives/list/
 
 # Next editions
 
+## Agenda for 2023.07.28
+- GSoC 2023: Consuming Oval data to enhance CVE Audit (Houssem)
+
+# Past editions
+
 ## Agenda for 2023.06.30
 - Uyuni project: a status update (Marina)
 - GSoC 2023: [Accessibility improvements for Uyuni](https://summerofcode.withgoogle.com/programs/2023/projects/J3FwSdEr) (Rachael)
 - New way of writing changelogs for developers (Can)
 - Uyuni containerization administration tool (Michele)
 - Upgrading podman-containerized Uyuni Servers (Donald)
-
-# Past editions
 
 ## Agenda for 2023.05.26
 - Uyuni 2023.06: What will be new? (Marina)
