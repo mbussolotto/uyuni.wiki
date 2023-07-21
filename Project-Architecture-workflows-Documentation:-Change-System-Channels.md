@@ -42,3 +42,6 @@ It will delegate in the class "src/com/suse/manager/webui/services/SaltServerAct
 In here it handles all the return action for the server, one of the if statements has is comparing/processing "TYPE_SUBSCRIBE_CHANNELS". It will call the "handleSubscribeChannels" of saltUtils.
 
 Then delegates to class "src/com/redhat/rhn/manager/system/SystemManager.java" method "updateServerChannels" which is the one responsible to associate the minion with the channels in the database.
+
+It does several validations in the JAVA. To create the association a PSQL function is called, which does another set of business logic validation.
+
