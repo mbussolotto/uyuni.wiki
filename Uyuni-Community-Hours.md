@@ -22,6 +22,8 @@ Invitations are sent to the [announce](https://lists.opensuse.org/archives/list/
 - Uyuni containerization administration tool (Michele)
 - Upgrading podman-containerized Uyuni Servers (Donald)
 
+Recording: [YouTube](https://youtu.be/w-13Gew7ziI)
+
 ## Agenda for 2023.05.26
 - Uyuni 2023.06: What will be new? (Marina)
 - Recurrent states (Pascal)
