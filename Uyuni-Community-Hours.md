@@ -13,6 +13,7 @@ Invitations are sent to the [announce](https://lists.opensuse.org/archives/list/
 ## Agenda for 2023.07.28
 - GSoC 2023: Consuming Oval data to enhance CVE Audit (Houssem)
 - Enhancing Open Source: A Guide to Contributing to Uyuni Documentation (Joseph)
+- Uyuni frontend development quick start guide (Karl)
 
 # Past editions
 
