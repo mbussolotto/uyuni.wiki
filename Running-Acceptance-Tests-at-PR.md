@@ -55,4 +55,18 @@ Reference tests:
 * https://github.com/uyuni-project/uyuni/actions/workflows/acceptance_tests_secondary_parallel.yml?query=event%3Aschedule
 * https://github.com/uyuni-project/uyuni/actions/workflows/acceptance_tests_secondary.yml?query=event%3Aschedule
 
+## Can't install gem FOO because it requires XX or ruby version XX
+
+This sometimes happens when new version of the gems that are in the testsuite/Gemfile are updating upstream. For example, mini_mime was updated on the 08th of August to 1.1.5. With the update, it came a new requirement of ruby version >= 2.6. We do not have ruby 2.6 or newer available in the container, so you will get ann error about not being able to install mini_mime.
+
+The solution, is to fix the version of mini_mime in the testsuite/Gemfile, to a version that did not require ruby 2.6.
+
+For example:
+
+<img width="1359" alt="imatge" src="https://github.com/uyuni-project/uyuni/assets/1148215/31b90e95-da7f-43ed-8e44-336a815d6cab">
+
+
+## Other errors with gems and Gemfile
+
+When running it locally, it could happen that you have an old Gemfile.lock in your workspace. The presence of this file, will force the version of the gems. This file is not checked in into git. If you see any error about gems and the Gemfile, remove testsuite/Gemfile.lock from your system.
 
