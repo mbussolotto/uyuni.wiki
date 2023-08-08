@@ -70,3 +70,6 @@ For example:
 
 When running it locally, it could happen that you have an old Gemfile.lock in your workspace. The presence of this file, will force the version of the gems. This file is not checked in into git. If you see any error about gems and the Gemfile, remove testsuite/Gemfile.lock from your system.
 
+## Problems with podman and network connections?
+
+Check your firewall (iptables) is not dropping connections. You can turn it off and try again, and you will see if that is the issue.
