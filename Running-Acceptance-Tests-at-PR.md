@@ -73,3 +73,30 @@ When running it locally, it could happen that you have an old Gemfile.lock in yo
 ## Problems with podman and network connections?
 
 Check your firewall (iptables) is not dropping connections. You can turn it off and try again, and you will see if that is the issue.
+
+## No ip address??
+
+If you get an error like
+
+```
+Error: Error: couldn't retrieve IP address of domain.Please check following: 
+│ 1) is the domain running proplerly? 
+│ 2) has the network interface an IP address? 
+│ 3) Networking issues on your libvirt setup? 
+│  4) is DHCP enabled on this Domain's network? 
+│ 5) if you use bridge network, the domain should have the pkg qemu-agent installed 
+│ IMPORTANT: This error is not a terraform libvirt-provider error, but an error caused by your KVM/libvirt infrastructure configuration/setup 
+│  timeout while waiting for state to become 'all-addresses-obtained' (last state: 'waiting-addresses', timeout: 5m0s)
+│ 
+```
+
+Try running ` test-guest-agent.sh ` from the hypervisor.
+
+If you see something like
+
+```
+suma-pr10-min-rocky8: 
+erreur :Guest agent is not responding: QEMU guest agent is not connected
+```
+
+Use the virt-manager tool to connect to suma-pr10-in-rocky8. It once happened that that machine was broken and did not had a hard disc.
