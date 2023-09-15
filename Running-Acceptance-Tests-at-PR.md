@@ -74,6 +74,8 @@ When running it locally, it could happen that you have an old Gemfile.lock in yo
 
 Check your firewall (iptables) is not dropping connections. You can turn it off and try again, and you will see if that is the issue.
 
+Check also that IPv6 is not disabled on your machine. Turn it on again, reboot and try again.
+
 ## No ip address??
 
 If you get an error like
