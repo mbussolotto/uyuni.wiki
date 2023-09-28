@@ -12,6 +12,8 @@ Invitations are sent to the [announce](https://lists.opensuse.org/archives/list/
 
 ## Agenda for 2023.09.29
 - SUSE planned contributions to Uyuni Roadmap (Miguel)
+
+## Agenda for 2023.10.27
 - Update on server container: landing in master soon (Cedric)
 
 # Past editions
