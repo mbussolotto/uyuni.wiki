@@ -11,6 +11,7 @@ Invitations are sent to the [announce](https://lists.opensuse.org/archives/list/
 # Next editions
 
 ## Agenda for 2023.09.29
+- SUSE planned contributions to Uyuni Roadmap (Miguel)
 
 # Past editions
 
