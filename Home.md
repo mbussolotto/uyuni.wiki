@@ -38,8 +38,7 @@ Welcome to the Uyuni wiki!
 
 ## Codebase various
 
-* [[How to Merge properly at GitHub|How to Merge properly]]
-* [[Branch and merge best practices|Branch and merge best practices]]
+* [[How to branch and merge properly]]
 * [[[Running acceptance tests at PR|Running-Acceptance-Tests-at-PR]]](https://github.com/uyuni-project/uyuni/wiki/Running-Acceptance-Tests-at-PR-(beta))
 * [[Quickstart on the Codebase|Quickstart-to-Spacewalk-Codebase]]
 * [[Quickstart on the Java Codebase|Quickstart-to-Spacewalk-Java-Codebase]]
