@@ -11,6 +11,7 @@ Invitations are sent to the [announce](https://lists.opensuse.org/archives/list/
 # Next editions
 
 ## Agenda for 2023.09.29
+- Uyuni 2023.09: What's new? (Marina)
 - SUSE planned contributions to Uyuni Roadmap (Miguel)
 
 ## Agenda for 2023.10.27
