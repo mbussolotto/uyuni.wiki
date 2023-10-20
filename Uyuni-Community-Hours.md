@@ -11,6 +11,9 @@ Invitations are sent to the [announce](https://lists.opensuse.org/archives/list/
 # Next editions
 
 ## Agenda for 2023.10.27
+- Uyuni 2023.10: What's new? (Marina)
+- Combining Event-driven Ansible and Uyuni (Christian)
+- Enhanced CVE Audit (Houssem)
 - Update on server container: landing in master soon (Cedric)
 
 # Past editions
