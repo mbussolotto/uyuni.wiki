@@ -79,6 +79,10 @@ Welcome to the Uyuni wiki!
 - See the [wiki in the `uyuni-docs` repository](https://github.com/uyuni-project/uyuni-docs/wiki)
 - [[Roles and permissions|Roles-and-permissions]] in the `uyuni-project` organization
 
+## PoC
+
+- [[openSUSE Tumbleweed and openSUSE MicroOS for Uyuni]]
+
 # Translation
 
 * [[Translating Uyuni to your language|Translating-Uyuni-to-your-language]]: overview, parts, etc
