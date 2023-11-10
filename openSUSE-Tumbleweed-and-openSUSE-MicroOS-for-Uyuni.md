@@ -57,6 +57,7 @@ Two PRs produced:
 
 ## on MicroOS
 
+- Package operations on Salt SSH Minions, as such minions are not detected as transactional systems.
 - Applying formulas or at least the locale formula on regular Salt minions, but I wonder if it's because a reboot was missing, as it worked fine on a Salt SSH minion
   ```
             ID: mgr_timezone_setting
