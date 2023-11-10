@@ -4,7 +4,7 @@ Part [Hack Weeks 22 and 23](https://hackweek.opensuse.org/23/projects/testing-gn
 
 Two PRs produced:
 - https://github.com/uyuni-project/uyuni/pull/6550
-- Pending
+- https://github.com/uyuni-project/uyuni/pull/7858
 
 # What was tested and works
 
