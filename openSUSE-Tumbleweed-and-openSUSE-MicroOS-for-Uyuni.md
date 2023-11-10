@@ -57,7 +57,7 @@ Two PRs produced:
 
 ## on MicroOS
 
-- Applying formulas, or at least the locale formula:
+- Applying formulas or at least the locale formula on regular Salt minions, but I wonder if it's because a reboot was missing, as it worked fine on a Salt SSH minion
   ```
             ID: mgr_timezone_setting
       Function: timezone.system
@@ -94,3 +94,24 @@ Two PRs produced:
            SLS: locale
        Changed: {}
   ```
+
+## Does not work in Tumbleweed
+
+- I updated packages, but it seems that after that the package refresh did not happen, so I still see the warning about pending updates
+
+## How to test
+
+If you accept the limitations and want to test, and provided feedback or even fixes, then you need to add and sync the channels by running on your server, as root:
+
+For Tumbleweed:
+```
+spacewalk-common-channels -a x86_64 opensuse_tumbleweed opensuse_tumbleweed-non-oss opensuse_tumbleweed-openh264 opensuse_tumbleweed-
+updates opensuse_tumbleweed-uyuni-client
+```
+
+For MicroOS:
+```
+spacewalk-common-channels -a x86_64 opensuse_microos opensuse_microos-non-oss opensuse_microos-openh264 opensuse_microos-update opensuse_microos-uyuni-client
+```
+
+When the sync is complete (`spacewalk-common-channels` launches it), the bootstrap repositories will be automatically created, and all you need is activation keys, and start bootstrapping normally.
