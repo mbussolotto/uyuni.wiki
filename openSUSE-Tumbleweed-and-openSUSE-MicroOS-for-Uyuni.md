@@ -13,7 +13,9 @@ Two PRs produced:
 - Installing/Removing/Updating packages (on Tumbleweed it seems the package refresh does not happen automatically after such operations)
 - Applying formulas (locale formula). Worked only on Tumbleweed (see below for MicroOS)
 
-# What does not work on Tumbleweed and MicroOS
+# What does not work
+
+## on Tumbleweed and MicroOS
 
 - Applying the highstate, as one of the state fails:
   ```
@@ -51,4 +53,44 @@ Two PRs produced:
            SLS: packages
        Changed: {}
   ----------
+  ```
+
+## on MicroOS
+
+- Applying formulas, or at least the locale formula:
+  ```
+            ID: mgr_timezone_setting
+      Function: timezone.system
+          Name: MST
+        Result: false
+       Comment: An exception occurred in this state: Traceback (most recent call last):
+    File "/usr/lib/venv-salt-minion/lib64/python3.10/site-packages/salt/state.py", line 2401, in call
+      ret = self.states[cdata["full"]](
+    File "/usr/lib/venv-salt-minion/lib64/python3.10/site-packages/salt/loader/lazy.py", line 149, in __call__
+      return self.loader.run(run_func, *args, **kwargs)
+    File "/usr/lib/venv-salt-minion/lib64/python3.10/site-packages/salt/loader/lazy.py", line 1234, in run
+      return self._last_context.run(self._run_as, _func_or_method, *args, **kwargs)
+    File "/usr/lib/venv-salt-minion/lib64/python3.10/site-packages/salt/loader/lazy.py", line 1249, in _run_as
+      return _func_or_method(*args, **kwargs)
+    File "/usr/lib/venv-salt-minion/lib64/python3.10/site-packages/salt/loader/lazy.py", line 1282, in wrapper
+      return f(*args, **kwargs)
+    File "/usr/lib/venv-salt-minion/lib/python3.10/site-packages/salt/states/timezone.py", line 70, in system
+      if __salt__["timezone.get_hwclock"]() == "localtime":
+    File "/usr/lib/venv-salt-minion/lib64/python3.10/site-packages/salt/loader/lazy.py", line 149, in __call__
+      return self.loader.run(run_func, *args, **kwargs)
+    File "/usr/lib/venv-salt-minion/lib64/python3.10/site-packages/salt/loader/lazy.py", line 1234, in run
+      return self._last_context.run(self._run_as, _func_or_method, *args, **kwargs)
+    File "/usr/lib/venv-salt-minion/lib64/python3.10/site-packages/salt/loader/lazy.py", line 1249, in _run_as
+      return _func_or_method(*args, **kwargs)
+    File "/usr/lib/venv-salt-minion/lib/python3.10/site-packages/salt/modules/timezone.py", line 400, in get_hwclock
+      ret = _timedatectl()
+    File "/usr/lib/venv-salt-minion/lib/python3.10/site-packages/salt/modules/timezone.py", line 57, in _timedatectl
+      raise CommandExecutionError(msg)
+  salt.exceptions.CommandExecutionError: timedatectl failed: System has not been booted with systemd as init system (PID 1). Can't operate.
+  Failed to connect to bus: Host is down
+  
+       Started: 14:46:24.855576
+      Duration: 8.386
+           SLS: locale
+       Changed: {}
   ```
