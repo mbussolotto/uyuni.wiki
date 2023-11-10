@@ -10,7 +10,7 @@ Two PRs produced:
 
 - Onboarding via WebUI, bootstrap script as regular Salt minions, and as Salt SSH minions
 - Running Salt Commands as both regular minions and Salt SSH minions
-- Installing/Removing/Updating packages (on Tumbleweed it seems the package refresh does not happen automatically after such operations)
+- Installing/Removing/Updating packages (on Tumbleweed it seems the package refresh does not happen automatically after such operations, or does not work as expected, see below)
 - Applying formulas (locale formula). Worked only on Tumbleweed (see below for MicroOS)
 
 # What does not work
@@ -98,7 +98,7 @@ Two PRs produced:
 
 ## Does not work in Tumbleweed
 
-- I updated packages, but it seems that after that the package refresh did not happen, so I still see the warning about pending updates
+- I updated packages, but it seems that after that the package refresh did not happen (as Salt Minion) or it happen but didn't refresh the UI (Salt-SSH minion), so in both cases I still see the warning about pending updates
 
 ## How to test
 
