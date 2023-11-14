@@ -79,6 +79,7 @@
 1. Release the packages: 
     ```
     osc release systemsmanagement:Uyuni:Master
+    osc release systemsmanagement:Uyuni:Master:ContainerUtils
     osc release systemsmanagement:Uyuni:Master:openSUSE_Leap_15-Uyuni-Client-Tools
     osc release systemsmanagement:Uyuni:Master:SLE12-Uyuni-Client-Tools
     osc release systemsmanagement:Uyuni:Master:SLE15-Uyuni-Client-Tools
