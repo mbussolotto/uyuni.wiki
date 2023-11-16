@@ -12,7 +12,7 @@ Invitations are sent to the [announce](https://lists.opensuse.org/archives/list/
 
 ## Agenda for 2023.11.24
 - Hack Week: New distributions fully working, and PoC for some others (Raúl Osuna and Julio González Gil)
-- Bulk SUSE Linux Enteprise Server Service Pack migration workflow engine (Bo Jin).
+- Bulk SUSE Linux Enteprise Server Service Pack migration workflow engine (Bo Jin)
 
 # Past editions
 
