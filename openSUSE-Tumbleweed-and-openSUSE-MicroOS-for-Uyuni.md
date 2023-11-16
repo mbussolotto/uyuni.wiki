@@ -100,9 +100,16 @@ Two PRs produced:
 
 - I updated packages, but it seems that after that the package refresh did not happen (as Salt Minion) or it happen but didn't refresh the UI (Salt-SSH minion), so in both cases I still see the warning about pending updates
 
-## How to test
+# What else should be needed before a Tech preview
 
-If you accept the limitations and want to test, and provided feedback or even fixes, then you need to add and sync the channels by running on your server, as root:
+## Reposync repository pruning
+We should have a way to prune the repositories with reposync. openSUSE Tumbleweeds repositories drop packages regularly, and without this Tumbleweed (and MicroOS updates will grow very quickly very large, and can potentially fill the Uyuni Server Hard disk.
+
+# How to test
+
+**WARNING:** Do not sync the openSUSE Tumbleweed or openSUSE MicroOS in a production Uyuni Server. See the problem described at `Reposync repository pruning` above. Besides, openSUSE Tumbleweed and openSUSE MicroOS do not fully work, as described above.
+
+If you accept the limitations and want to test, and provided feedback or even fixes, then you need to create a separate Uyuni Server, and then add and sync the channels by running, as root:
 
 For Tumbleweed:
 ```
