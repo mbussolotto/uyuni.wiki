@@ -11,6 +11,8 @@ Invitations are sent to the [announce](https://lists.opensuse.org/archives/list/
 # Next editions
 
 ## Agenda for 2023.11.24
+- Hack Week: New distributions fully working, and PoC for some others (Raúl Osuna and Julio González Gil)
+- Presentation title to be confirmed (Bo Jin).
 
 # Past editions
 
