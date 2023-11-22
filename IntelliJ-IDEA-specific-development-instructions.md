@@ -52,7 +52,7 @@ Either click on the cog icon > *Import Scheme* > *IntelliJ IDEA code style XML* 
 
  - to debug a remote instance:
    - click on *Run* -> *Edit Configurations...* -> *+* sign. Accept all defaults apart from *Host* and *Port*:
-     - 8000 for Tomcat, 8001 for Taskomatic, 8002 for Search by default on sumaform
+     - 8003 for Tomcat, 8001 for Taskomatic, 8002 for Search by default on sumaform
 
 ## Ivy integration
  - click on *File* -> *Settings...* -> *Plugins* -> *Browse repositories...* -> type "IvyIDEA" -> *Install* to install the Ivy plugin
