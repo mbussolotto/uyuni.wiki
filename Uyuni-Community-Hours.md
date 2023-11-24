@@ -11,7 +11,7 @@ Invitations are sent to the [announce](https://lists.opensuse.org/archives/list/
 # Next editions
 
 ## Agenda for 2023.11.24
-- Uyuni 2023.11/2023.12, what's new?
+- Uyuni 2023.11/2023.12: What's new? (Raúl Osuna)
 - Bulk SUSE Linux Enterprise Server Service Pack migration workflow engine (Bo Jin)
 - Hack Week: New distributions fully working, and PoC for some others (Raúl Osuna and Julio González Gil)
 - Convert Enterprise Linux clones to SUSE Liberty Linux with SUSE Manager (Ricardo Mateus)
