@@ -15,7 +15,7 @@ The main logfile of the SUSE Manager web application is this one (stdout of the 
 
 Logging for the web application is configured in this file:
 
-    /srv/tomcat/webapps/rhn/WEB-INF/classes/log4j2.xml
+    /usr/share/susemanager/www/tomcat/webapps/rhn/WEB-INF/classes/log4j2.xml
 
 Note that possibly this file doesn't exist on your server, in this case please copy the https://github.com/uyuni-project/uyuni/blob/master/java/code/src/log4j2.xml config file from git. In order to enable general DEBUG logging (very noisy!), just uncomment:
 
