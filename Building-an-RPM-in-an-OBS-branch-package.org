@@ -1,6 +1,6 @@
 Using the addition of a ~docker logout~ step after interacting with docker registries as the example. The only impact this has is on which package needs to be re-built with my changes.
 
-/Note: First make sure to install the correct [[https://github.com/uyuni-project/uyuni/wiki/tito][tito version]]/
+/Note: First make sure to install the [[https://github.com/uyuni-project/uyuni/wiki/tito][`uyuni-releng-tools` package]]/
 
 1. Do changes and commit them
 2. ~cd susemanager-utils/susemanager-sls~ (path can be read from =rel-eng/packages/susemanager-sls=)
@@ -8,8 +8,8 @@ Using the addition of a ~docker logout~ step after interacting with docker regis
 4. ~tito tag~
 5. ~git push $my-fork HEAD && git push $my-fork --tags~
 6. ~cd ../../rel-eng/~
-7. ~./build-packages-for-obs.sh susemanager-sls~
-8. ~./push-packages-to-obs.sh susemanager-sls~ this step uses envronment variables to know which
+7. build-packages-for-obs susemanager-sls~
+8. push-packages-to-obs susemanager-sls~ this step uses envronment variables to know which
    OBS instance and project combination is used. Direnv can be used to handle that (see below).
 
 ** Direnv .envrc for =*-packages-*-obs.sh=

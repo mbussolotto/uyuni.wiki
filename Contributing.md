@@ -124,7 +124,10 @@ Procedure:
 2. You must not modify the `.changes` file directly. For each package, create a file named as `<packagename>.changes.<author>.<feature>` in the same directory as the `.changes` file and write your entries in it. For example `- Fix taskomatic to avoid crashes when using salt 3000`. Do not add a header with the date, your name and your email.
 3. Make sure you commit the new changelog files. During release, these files are compiled into the master changelog (`.changes`) files.
 
-Alternatively, you can use the helper script in `rel-eng/bin/mkchlog` to automate the file creation. If run without an argument, it creates a changes file with proper naming and opens a text editor for you to add your entries. Run `mkchlog --help` for usage information. For convenience, you may consider adding `rel-eng/bin/` to your `$PATH`. You can run the tool from any subdirectory of any package.
+Alternatively, you can use the helper script in `mkchlog` script from [`uyuni-releng-tools` package](https://github.com/uyuni-project/uyuni/wiki/tito) to automate the file creation.
+If run without an argument, it creates a changes file with proper naming and opens a text editor for you to add your entries.
+Run `mkchlog --help` for usage information.
+You can run the tool from any subdirectory of any package.
 
 A GitHub action called "Changelogs" will test any open PR for changelogs. If you don't want to add changelog entries for one of the reasons mentioned above, you can check the "No changelog needed" checkbox in the PR description template to skip this test. If this is the case, please explain the reason in the description for reviewers' approval.
 
