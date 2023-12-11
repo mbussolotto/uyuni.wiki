@@ -34,7 +34,7 @@ This is a description of how to setup [Visual Studio Code](https://code.visualst
             "name": "Debug Uyuni",
             "request": "attach",
             "hostName": "server.tf.local",
-            "port": 8000
+            "port": 8003
         },
         {
             "type": "java",
