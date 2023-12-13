@@ -8,8 +8,8 @@ Using the addition of a ~docker logout~ step after interacting with docker regis
 4. ~tito tag~
 5. ~git push $my-fork HEAD && git push $my-fork --tags~
 6. ~cd ../../rel-eng/~
-7. build-packages-for-obs susemanager-sls~
-8. push-packages-to-obs susemanager-sls~ this step uses envronment variables to know which
+7. ~build-packages-for-obs susemanager-sls~
+8. ~push-packages-to-obs susemanager-sls~ this step uses environment variables to know which
    OBS instance and project combination is used. Direnv can be used to handle that (see below).
 
 ** Direnv .envrc for =*-packages-*-obs.sh=
