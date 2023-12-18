@@ -12,7 +12,6 @@ Invitations are sent to the [announce](https://lists.opensuse.org/archives/list/
 
 ## Agenda for 2023.12.22
 - Uyuni 2023.12. What's new? (Raúl Osuna)
-- Uyuni Health Check (Pablo Suárez)
 - Saline deployment and setup (Victor Zhestkov)
 - Why I was trying to kill the Salt Master (Victor Zhestkov)
 
