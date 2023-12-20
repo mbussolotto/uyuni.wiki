@@ -25,6 +25,7 @@
 
 1. Check all the [tests](https://ci.suse.de/view/Manager/view/Uyuni/): everything should be green, in particular the acceptance testsuite or otherwise release must be approved by QA (later).
 1. [Lock](https://github.com/uyuni-project/uyuni/settings/branch_protection_rules/2243617) the `master` branch (check the checkbox for `Restrict who can push to matching branches`)
+1. [Lock](https://github.com/uyuni-project/uyuni-tools/settings/branch_protection_rules/37702039) the `main` branch for the uyuni-tools as well (check the checkbox for `Restrict who can push to matching branches`)
 1.  Send an email to galaxy-devel informing that the branch `master` is locked, and adjust the topic on the slack `#team-susemanager` channel
 1. Ask the Doc Squad to submit an update of the doc package to [systemsmanagement:Uyuni:Master](https://build.opensuse.org/project/show/systemsmanagement:Uyuni:Master), a PR for the main documention and ReportDB documentation at the [documentation repository, gh-pages branch](https://github.com/uyuni-project/uyuni-docs/tree/gh-pages) and a PR for the [documentation API repository, gh-pages branch](https://github.com/uyuni-project/uyuni-docs-api/tree/gh-pages).
 1. Confirm that the documentation is ready.
@@ -101,6 +102,7 @@
 1. Create a git branch (`Uyuni-XXXX.YY`), and push it
 1. Announce: mailing lists, twitter and Gitter (update the topic for the `users` channel)
 1. [Unlock](https://github.com/uyuni-project/uyuni/settings/branch_protection_rules/2243617) the `master` branch (uncheck the checkbox for `Restrict who can push to matching branches`)
+1. [Unlock](https://github.com/uyuni-project/uyuni-tools/settings/branch_protection_rules/37702039) the `main` branch of uyuni-tools (uncheck the checkbox for `Restrict who can push to matching branches`)
 1. Send an email to galaxy-devel informing that the branch `master` is unlocked, and adjust the topic on the slack `#team-susemanager` channel
 
 ## 24h after the release
