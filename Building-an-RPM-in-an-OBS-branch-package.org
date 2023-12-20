@@ -4,7 +4,7 @@ Using the addition of a ~docker logout~ step after interacting with docker regis
 
 1. Do changes and commit them
 2. ~cd susemanager-utils/susemanager-sls~ (path can be read from =rel-eng/packages/susemanager-sls=)
-3. ~osc branch home:agraul:branches:systemsmanagement:Uyuni:Master susemanager-sls~
+3. ~osc branch systemsmanagement:Uyuni:Master susemanager-sls~
 4. ~tito tag~
 5. ~git push $my-fork HEAD && git push $my-fork --tags~
 6. ~cd ../../rel-eng/~
