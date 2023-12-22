@@ -76,7 +76,7 @@ their own idiosyncracies. Therefore, code style and tooling is different for eac
 
 ## Chunking & Aliasing
 One technique to reduce cognitive load on programmers is to reduce the number of items one
-needs to hold in their head at once. Humans only have a "L1 cache" size of 7 ± 2.
+needs to hold in their head at once. Humans only have a "L1 cache" size of [7 ± 2](https://en.wikipedia.org/wiki/The_Magical_Number_Seven,_Plus_or_Minus_Two).
 
 _Chunking_ is the act of splitting parts of your programs in chunks (e.g. refactor into
 functions). Each chunk can be small enough to only require 7 ± 2 items, making it easier to
@@ -84,3 +84,7 @@ keep everything in the programmer's head. The second part is _aliasing_, or givi
 names. Once understood, aliases don't take up any space in the "human L1 cache".
 
 Raymond Hettinger did a great job explaining and showing this technique at [PyBay 2019 (The Mental Game of Python)](https://www.youtube.com/watch?v=Uwuv05aZ6ug&t=341s).
+
+## Further Reading
+1.  Programming as Theory Building - Peter Naur [PDF](https://pages.cs.wisc.edu/~remzi/Naur.pdf), [markdown](https://gist.github.com/onlurking/fc5c81d18cfce9ff81bc968a7f342fb1)
+2. Don't write clean code, write CRISP code - John Arundel [blog post](https://bitfieldconsulting.com/golang/crisp-code)
