@@ -83,4 +83,4 @@ functions). Each chunk can be small enough to only require 7 ± 2 items, making 
 keep everything in the programmer's head. The second part is _aliasing_, or giving chunks
 names. Once understood, aliases don't take up any space in the "human L1 cache".
 
-Raymond Hettinger did a great job explaining and showing this technique at [PyBay 2019 (The Mental Game of Python)](https://www.youtube.com/watch?v=Uwuv05aZ6ug).
+Raymond Hettinger did a great job explaining and showing this technique at [PyBay 2019 (The Mental Game of Python)](https://www.youtube.com/watch?v=Uwuv05aZ6ug&t=341s).
