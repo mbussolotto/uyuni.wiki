@@ -1,16 +1,16 @@
 # Clean Code
 
 >  Programs must be written for people to read, and only incidentally for machines to execute.
---Harold Abelson and Gerald Jay Sussman, Structure and Interpretation of Computer Progams (1984)
+--Harold Abelson and Gerald Jay Sussman, Structure and Interpretation of Computer Programs (1984)
 
 Writing computer programs that are easy to understand, change, expand, and replace is hard.
 This topic is as old as programming, yet no silver-bullet has been found. Many helpful
-resources try to advice us on how to design our progams to keep them maintainable. This page
+resources try to advice us on how to design our programs to keep them maintainable. This page
 serves as a starting point.
 
 ## Naming
 Symbols (variables, functions, methods, classes, modules, etc.) should be clear, descriptive
-and consitent. These attributes remove cognitive load on the programmer and makes it easier to
+and consistent. These attributes remove cognitive load on the programmer and makes it easier to
 understand different parts of the program.
 
 ## [SOLID](https://en.wikipedia.org/wiki/SOLID) Principles for Object-oriented Design
@@ -20,7 +20,7 @@ A collection of principles that helps with structuring object-oriented programs.
 > A module should only be responsible to one, and only one, actor
 
 An _actor_ can be a person or a group of persons with the same role. A different way to word
-this principle is "group things that change for the same reason seperately from things that
+this principle is "group things that change for the same reason separately from things that
 change for other reasons".
 
 ### Open Closed principle
@@ -30,16 +30,16 @@ These two attributes sound like they are conflicting. The solution is to use int
 are not changed, so that e.g. class `A` can depend on interface `I` instead of class `B`. When
 class `B` is changed/replaced, class `A` does not need to be changed.
 
-### Liskov Substition principle
+### Liskov Substitution principle
 > Functions that use pointers or references to base classes must be able to use
 > objects of derived classes without knowing it.
 
-This principle states that subclasses must not break the API of the parent class.
+This principle states that sub-classes must not break the API of the parent class.
 
 ### Interface Segregation principle
 > Clients should not be forced to depend upon interfaces that they do not use.
 
-This principle states that interfaces should be small, and all implementations fullfill the
+This principle states that interfaces should be small, and all implementations fulfill the
 complete interface. If an interface gets too big, it should be split.
 
 ### Dependency Inversion principle
@@ -72,7 +72,7 @@ Every developer has their own preferences. Working together, there is a simple b
 
 Newer programming languages, such as Go, even come with their own formatter to avoid
 formatting discussions. In Uyuni we use different programming languages and each of them has
-their own idiosyncracies. Therefore, code style and tooling is different for each language.
+their own idiosyncrasies. Therefore, code style and tooling is different for each language.
 
 ## Chunking & Aliasing
 One technique to reduce cognitive load on programmers is to reduce the number of items one
