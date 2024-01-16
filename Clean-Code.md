@@ -85,6 +85,72 @@ names. Once understood, aliases don't take up any space in the "human L1 cache".
 
 Raymond Hettinger did a great job explaining and showing this technique at [PyBay 2019 (The Mental Game of Python)](https://www.youtube.com/watch?v=Uwuv05aZ6ug&t=341s).
 
+## Guard clauses
+
+Conditional complexity - usually introduced in the form of if and switch statements - is a factor that is constantly working against simplicity by making a function  increasingly harder to read and taxing on a programmer's "L1 cache" as it grows.
+
+It is not uncommon to see functions following this workflow:
+1. do some checks to ensure everything is valid for the function to run
+2. main function code
+3. else statements dealing with the error cases
+
+Although this does not imply by itself that the code is badly written or hard to maintain, it can increase the likeliness of incurring in problems such as:
+- **Excessive indentation**: excessive nesting of control structures makes code reading difficult. Most coding style guides recommend limiting indentation to 2 - 4 levels of nesting.
+- **Relationship between if-else**: when there is a large number of separate code fragments between if-else, which are conceptually related to each other, it is necessary to perform the code reading by jumping between the different parts.
+- **Increased mental effort**: as consequence of the different jumps in the source code, the generation of new code requires an extra effort.
+
+Take this Java function as an example:
+
+```java
+public void Subscribe(User user, Subscription subscription, Term term) {
+    if (user != null) {
+        if (subscription != null) {
+            if (term != null) {
+                if (term != Term.Annually) {
+                    // subscribe annually
+                } else if (term == Term.Monthly) {
+                    // subscribe monthly
+                } else {
+                    // subscribe to trial
+                }
+            } else {
+                throw new ArgumentNullException(nameof(term));
+            }
+        } else {
+            throw new ArgumentNullException(nameof(subscription));
+        }
+    } else {
+        throw new ArgumentNullException(nameof(user));
+    }
+}
+```
+
+The 'fail fast' approach states that:
+> The sooner the user, or another system, is notified that there is a problem with processing inputs to a system, the better.
+
+A _guard clause_ is a check that immediately exits the function, either with a return statement or an exception. and is used to perform validation of inputs while also minimizing complexity in the function.
+
+Inverting the workflow to use guard clauses at the start of the function tends to make the code shorter, simpler and less deeply indented.
+
+``` java
+public void Subscribe(User user, Subscription subscription, Term term) {
+    if (user == null)
+        throw new ArgumentNullException(nameof(user));
+    if (subscription == null)
+        throw new ArgumentNullException(nameof(subscription));
+    if (term == null)
+        throw new ArgumentNullException(nameof(term));
+  
+    if (term == Term.Annually) {
+        // subscribe annually
+    } else if (term == Term.Monthly) {
+        // subscribe monthly
+    } else {
+       // subscribe to trial
+    }
+}
+```
+
 ## Further Reading
 1.  Programming as Theory Building - Peter Naur [PDF](https://pages.cs.wisc.edu/~remzi/Naur.pdf), [markdown](https://gist.github.com/onlurking/fc5c81d18cfce9ff81bc968a7f342fb1)
 2. Don't write clean code, write CRISP code - John Arundel [blog post](https://bitfieldconsulting.com/golang/crisp-code)
