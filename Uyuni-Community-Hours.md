@@ -11,6 +11,7 @@ Invitations are sent to the [announce](https://lists.opensuse.org/archives/list/
 # Next editions
 
 ## Agenda for 2024.01.26
+- Uyuni Community Hours, migration away from Microsoft Teams (Raúl Osuna)
 - Uyuni 2024.01. What's new? (Raúl Osuna)
 - Minima mirror for devs: a hybrid model for limited disk space (Can Bayburt)
 - Hack Week: Bash completion for spacewalk CLI tools (Can Bayburt)
