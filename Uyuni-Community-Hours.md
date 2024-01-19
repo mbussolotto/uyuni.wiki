@@ -10,7 +10,7 @@ Invitations are sent to the [announce](https://lists.opensuse.org/archives/list/
 
 # Next editions
 
-## Agenda for 2023.12.22
+## Agenda for 2024.01.26
 - Uyuni 2024.01. What's new? (Raúl Osuna)
 - Minima mirror for devs: a hybrid model for limited disk space (Can Bayburt)
 - Uyuni Health Check: Running on top of a "supportconfig" (Pablo Hernández)
