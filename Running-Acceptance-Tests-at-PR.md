@@ -76,12 +76,10 @@ Check your firewall (iptables) is not dropping connections. You can turn it off 
 
 Check also that IPv6 is not disabled on your machine. Turn it on again, reboot and try again.
 
-## Need maintainer approval
-
-If you are not a maintainer, you need an approval to run these workflows.
-
-![image](https://github.com/uyuni-project/uyuni/assets/1148215/af585a08-27bc-4e64-8fee-69495ad5f1b1)
+## Need an approval
 
 By default, all first-time contributors require approval to run workflows.
+
+![image](https://github.com/uyuni-project/uyuni/assets/1148215/af585a08-27bc-4e64-8fee-69495ad5f1b1)
 
 More at https://docs.github.com/en/actions/managing-workflow-runs/approving-workflow-runs-from-public-forks
