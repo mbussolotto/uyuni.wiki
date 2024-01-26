@@ -1,6 +1,6 @@
 # Introduction
 
-Uyuni Community Hours are held every last Friday of the month, at 14.00 UTC / 16.00 CEST. 
+Uyuni Community Hours are held every last Friday of the month at 16.00 CET/CEST. 
 
 The latest developments around Uyuni are presented and the community can ask question, provide feedback, request or suggest features or enhancements, etc to the Product Owner and members of the development team.
 
