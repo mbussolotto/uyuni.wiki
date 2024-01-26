@@ -82,3 +82,6 @@ If you are not a maintainer, you need an approval to run these workflows.
 
 ![image](https://github.com/uyuni-project/uyuni/assets/1148215/af585a08-27bc-4e64-8fee-69495ad5f1b1)
 
+By default, all first-time contributors require approval to run workflows.
+
+More at https://docs.github.com/en/actions/managing-workflow-runs/approving-workflow-runs-from-public-forks
