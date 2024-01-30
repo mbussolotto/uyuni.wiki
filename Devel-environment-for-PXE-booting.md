@@ -4,6 +4,9 @@ In order to test PXE booting in a development environment the following are need
 * The virtual machine that will be PXE booted must be configured to access the LAN using bridged networking
 * The LAN DHCP server must be configured to tell the PXE clients which server and image to load. The exact configuration depends on the DHCP server (see bellow)
 * RHEL/Centos/Oracle Linux clients requires at least 2GB of RAM, otherwise anaconda will fail with a message like `mount wrong fs type...`
+* The following configurations assume you want to boot into legacy mode. To test UEFI mode, change the DHCP boot file from `pxelinux.0` to `shim.efi` (or other file you want to test that resides in `/srv/tftp`).
+
+Do one of the following configurations:
 
 ### OpenWrt configuration
 
@@ -48,6 +51,15 @@ In the definition of the network used to run the Uyuni machines, add the followi
 ```
 
 This is known to work on network with `nat` forwarding mode.
+
+You can create VMs with `virt-install`, e.g.:
+
+```
+# legacy
+virt-install --pxe --network default --os-variant sle15sp5
+# UEFI
+virt-install --pxe --network default --os-variant sle15sp5 --boot uefi
+```
 
 ## Debugging tips
 
