@@ -89,7 +89,6 @@
     osc release systemsmanagement:Uyuni:Master:EL9-Uyuni-Client-Tools
     osc release systemsmanagement:Uyuni:Master:Ubuntu2004-Uyuni-Client-Tools
     osc release systemsmanagement:Uyuni:Master:Ubuntu2204-Uyuni-Client-Tools
-    osc release systemsmanagement:Uyuni:Master:Debian10-Uyuni-Client-Tools
     osc release systemsmanagement:Uyuni:Master:Debian11-Uyuni-Client-Tools
     osc release systemsmanagement:Uyuni:Master:Debian12-Uyuni-Client-Tools
     ```
