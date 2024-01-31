@@ -4,7 +4,7 @@ In order to test PXE booting in a development environment the following are need
 * The virtual machine that will be PXE booted must be configured to access the LAN using bridged networking
 * The LAN DHCP server must be configured to tell the PXE clients which server and image to load. The exact configuration depends on the DHCP server (see bellow)
 * RHEL/Centos/Oracle Linux clients requires at least 2GB of RAM, otherwise anaconda will fail with a message like `mount wrong fs type...`
-* The following configurations assume you want to boot into legacy mode. To test UEFI or UEFI secure boot, change the DHCP boot file from `pxelinux.0` to `grub/shim.efi` (or other file you want to test that resides in `/srv/tftp`; `grub/shim.efi` is used for secure boot).
+* The following configurations assume you want to boot into legacy mode. To test UEFI, change the DHCP boot file from `pxelinux.0` to `grub/shim.efi` (or other file you want to test that resides in `/srv/tftp`; `grub/shim.efi` is typically used for secure boot).
 
 Do one of the following configurations:
 
