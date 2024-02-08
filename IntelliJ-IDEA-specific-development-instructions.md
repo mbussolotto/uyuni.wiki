@@ -71,7 +71,7 @@ Either click on the cog icon > *Import Scheme* > *IntelliJ IDEA code style XML* 
 ## CheckStyle integration
  - click on *File* -> *Settings...* -> *Plugins* -> *Browse repositories...* -> type "CheckStyle-IDEA" -> *Install* to install the CheckStyle plugin
  - click on *Restart IntelliJ IDEA* to activate the plugin
- - click on *File* -> *Settings...* -> *Other Settings* -> *Checkstyle* and change *Checkstyle version* to the version in `buildconf/ivy/ivy-suse.xml` (currently 8.30), click on *Apply*
+ - click on *File* -> *Settings...* -> *Other Settings* -> *Checkstyle* and change *Checkstyle version* to the version in `buildconf/ivy/ivy-suse.xml` (currently 10.12.7), click on *Apply*
  - click on the *+* sign next to *Configuration File*
    - *Description*: SUSE Manager
    - select *Use a local Checkstyle file*, select `spacewalk/java/buildconf/checkstyle.xml`
