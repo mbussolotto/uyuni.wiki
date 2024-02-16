@@ -101,6 +101,7 @@ These are recommended IDE settings that help respecting style guidelines indepen
    - *Test output path* to `spacewalk/java/build/tests`
  - grab Ivy dependencies in the `spacewalk/lib` directory: `ant -f manager-build.xml ivy`
  - enable precompiled file use by adding a `precompiled=true` line in `buildconf/manager-developer-build.properties` (e.g. make a copy of `buildconf/manager-developer-build.properties.example`, then rename and edit the new file).
+ - Note: If using `precompiled=true` make sure to set the `-parameters` compile argument in `IntelliJ > Settings > Build, Execution, Deployment > Compiler > Java Compiler > Additional command line parameters`. Otherwise parameter names cannot be resolved when using the HTTP over JSON API, which will lead to `No method exists with the matching parameters` message if using any method that requires any parameters to be passed.
 
 
 ## Issues
