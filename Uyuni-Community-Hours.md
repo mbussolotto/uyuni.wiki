@@ -15,6 +15,7 @@ Invitations are sent to the [announce](https://lists.opensuse.org/archives/list/
 - Uyuni 2024.02. What's new? (Raúl Osuna)
 - Uyuni Health Check: Running on top of a "supportconfig" (Pablo Hernández)
 - One shot execution of recurring actions (Pascal Arlt)
+- Testing, Building and Publish the documentation with GitHub actions (Julio González)
 
 ## Agenda for 2024.01.26
 - Uyuni Community Hours, migration away from Microsoft Teams (Raúl Osuna)
