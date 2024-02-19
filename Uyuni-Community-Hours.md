@@ -11,7 +11,10 @@ Invitations are sent to the [announce](https://lists.opensuse.org/archives/list/
 # Next editions
 
 ## Agenda for 2024.02.23 (under preparation)
+- Uyuni Community Hours, meeting migration recap (Raúl Osuna)
+- Uyuni 2024.02. What's new? (Raúl Osuna)
 - Uyuni Health Check: Running on top of a "supportconfig" (Pablo Hernández)
+- One shot execution of recurring actions (Pascal Arlt)
 
 ## Agenda for 2024.01.26
 - Uyuni Community Hours, migration away from Microsoft Teams (Raúl Osuna)
