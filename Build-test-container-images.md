@@ -1,3 +1,7 @@
+Create a Pull Request that updates version in https://github.com/uyuni-project/uyuni/blob/master/.github/workflows/build_containers.yml
+
+Ask a Release Engineer to review and merge.
+
 Go to https://github.com/uyuni-project/uyuni/actions/workflows/build_containers.yml
 
 Select "_Run workflow_"->"_Branch: master_" and click on "_Run workflow_".
