@@ -53,13 +53,17 @@ Something like `192.168.122.10 dev-srv.uyuni.lab dev-srv` would fit the above sn
 More details can also be found in the specific page: https://github.com/uyuni-project/uyuni/wiki/Libvirt-DNS-and-DHCP-without-Avahi
 
 
-## SUMAFORM
+## Installing with Sumaform
 
-For more information about how to use sumaform go to https://github.com/uyuni-project/sumaform/ project.
+Sumaform is a developer's tool helping to install the server and optional client virtual machines.
+It leverages terraform and Salt to create and configure them.
+
+Walk through the sumaform project [https://github.com/uyuni-project/sumaform/](README) to install and use it.
 
 ## Containerized server
 
-Deploy a virtual machine and follow the instructions on: https://github.com/uyuni-project/uyuni/blob/master/containers/doc/README.md#installing-uyuni
+If you didn't install using sumaform, you can install an Uyuni container manually.
+For this, deploy a virtual machine and follow the instructions on: https://github.com/uyuni-project/uyuni/blob/master/containers/doc/README.md#installing-uyuni
 
 # How to manually set up your development environment
 
