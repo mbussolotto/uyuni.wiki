@@ -1,6 +1,6 @@
 Using the addition of a ~docker logout~ step after interacting with docker registries as the example. The only impact this has is on which package needs to be re-built with my changes.
 
-/Note: First make sure to install the [[https://github.com/uyuni-project/uyuni/wiki/tito][`uyuni-releng-tools` package]]/
+/Note: First make sure to install the [[https://github.com/uyuni-project/uyuni/wiki/tito][uyuni-releng-tools package]]/
 
 1. Do changes and commit them
 2. ~cd susemanager-utils/susemanager-sls~ (path can be read from =rel-eng/packages/susemanager-sls=)
