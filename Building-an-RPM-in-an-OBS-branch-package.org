@@ -13,7 +13,7 @@ Using the addition of a ~docker logout~ step after interacting with docker regis
 The push step uses the environment variables to know which OBS instance and project combination is used.
 Direnv can be used to handle that (see below).
 
-** Direnv `.envrc` for `*-packages-*-obs`
+** Direnv =.envrc= for =*-packages-*-obs=
 Setting the default OBS instance and project via a `.envrc` where `<username>` should be replaced by your OBS username:
 
 ``` sh
