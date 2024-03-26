@@ -62,13 +62,14 @@ Install yaml for Python:
 $ pip3 install PyYAML
 ```
 
-In a location of your choice added to your $PATH (e.g. `~/bin`), clone [`obs-to-maven`](https://github.com/uyuni-project/obs-to-maven/):
+In a location of your choice, clone [`obs-to-maven`](https://github.com/uyuni-project/obs-to-maven/), and then add it to `$PATH`:
 ```
+$ cd ~/Repositories
 $ git clone git@github.com:uyuni-project/obs-to-maven.git
 $ sudo chmod a+x obs-to-maven/obs-to-maven
 ```
 
-Alternatively, in your `.bashrc` or equivalent, add it to `PATH`:  
+Then in your `.bashrc` or equivalent:  
 ```
 export PATH="<path to parent directory>/obs-to-maven:$PATH"
 ```
