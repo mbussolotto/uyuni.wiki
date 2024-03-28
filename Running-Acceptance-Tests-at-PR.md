@@ -46,6 +46,34 @@ Tests that are skipped have the label `@skip_if_container` . Some of them are sk
 
 The plan is work on those that make sense but fail, so that eventually can be enabled, and so the coverage increased.
 
+# Updating and testing changes on the container
+
+If you want to change the containers used for testing, for example for updating the java version, or a new salt package, or some new dependency, ... you can do that following this procedure:
+
+1. Create or update your fork, so your fork master branch has the latest changes
+1. Create a PR with your changes targeted to **your fork master branch**
+1. Check test results. If tests pass, means your changes are backward compatible, so merging the PR won't break your colleagues PR
+1. Merge your changes into master branch **of your fork**
+1. Build the container with the action "Create and publish docker images used for the CI" https://github.com/YOUR_GH_USERNAME/uyuni/actions/workflows/build_containers.yml
+1. Create a PR that changes the github workflow to use **YOUR** container
+```
+--- a/.github/workflows/acceptance_tests_common.yml
++++ b/.github/workflows/acceptance_tests_common.yml
+@@ -9,7 +9,7 @@ on:
+         required: true
+         type: string
+ env:
+-  UYUNI_PROJECT: uyuni-project
++  UYUNI_PROJECT: YOUR_GH_USERNAME
+   UYUNI_VERSION: master
+   CUCUMBER_PUBLISH_TOKEN: ${{ secrets.CUCUMBER_PUBLISH_TOKEN }}
+ jobs:
+```
+1. Check results of the tests of that PR. If tests pass, means your container passes the tests
+
+If both tests pass, without and with your container, then you can go ahead and create a PR to uyuni-project master branch. Once it is accepted, you can build the container https://github.com/uyuni-project/uyuni/actions/workflows/build_containers.yml
+
+
 # Troubleshooting
 
 If you are unsure the failing tests are related to your code, you can check the "reference jobs". These are jobs that run on a scheduled time with code from master. If they fail for the same reason as your build, it means the tests or the infrastructure are broken. If they do not fail, but yours do, it means it is related to your code.
