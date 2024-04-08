@@ -68,8 +68,9 @@ $ cd ~/Repositories
 $ git clone git@github.com:uyuni-project/obs-to-maven.git
 $ cd obs-to-maven
 $ pip3 install setuptools
-$ pip3 install . **Or** python3 setup.py install
+$ pip3 install .
 ```
+Note: You can also run `python3 setup.py install` instead of `pip3 install .` to install the `obs-to-maven` setup after installing `setuptools`.
 
 Then in your `.bashrc` or equivalent:  
 ```
