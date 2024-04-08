@@ -30,7 +30,7 @@ ___
 
 Install Java, ssh, rsync, ivy, ant, junit-ant and obs-to-maven. On openSUSE you can:
 
-    sudo zypper in java-11-openjdk-devel openssh rsync apache-ivy ant ant-junit5 servletapi5 cpio
+    sudo zypper in java-17-openjdk-devel openssh rsync apache-ivy ant ant-junit5 servletapi5 cpio
 
 `obs-to-maven` can be found in [systemsmanagement:Uyuni:Utils](https://build.opensuse.org/package/show/systemsmanagement:Uyuni:Utils/obs-to-maven). Add the repository for your distribution and then install this package.
 * For SUSE related systems, install the package with the zypper command:
@@ -50,9 +50,9 @@ Compile a first version of the branding jar:
 
     ant -f manager-build.xml refresh-branding-jar
 
-When you get an error message like `Unable to find a javac compiler;`, then you probably need to set the environment variable `$JAVA_HOME` to the path of the Java 11 OpenJDK libraries. For example:
+When you get an error message like `Unable to find a javac compiler;`, then you probably need to set the environment variable `$JAVA_HOME` to the path of the Java 17 OpenJDK libraries. For example:
 
-    export JAVA_HOME=/usr/lib64/jvm/java-11-openjdk
+    export JAVA_HOME=/usr/lib64/jvm/java-17-openjdk
 
 
 ##### Debian systems
