@@ -66,7 +66,9 @@ In a location of your choice, clone [`obs-to-maven`](https://github.com/uyuni-pr
 ```
 $ cd ~/Repositories
 $ git clone git@github.com:uyuni-project/obs-to-maven.git
-$ sudo chmod a+x obs-to-maven/obs-to-maven
+$ cd obs-to-maven
+$ pip3 install setuptools
+$ pip3 install . **Or** python3 setup.py install
 ```
 
 Then in your `.bashrc` or equivalent:  
@@ -74,7 +76,7 @@ Then in your `.bashrc` or equivalent:
 export PATH="<path to parent directory>/obs-to-maven:$PATH"
 ```
 
-Edit `obs-to-maven/obs-to-maven` and update the shebang to use Homebrew's Python and the related packages, note the addition of `local`:
+Edit `obs-to-maven/obs_maven > core.py` and update the shebang to use Homebrew's Python and the related packages, note the addition of `local`:
 ```
 #!/usr/local/bin/python3
 ```
