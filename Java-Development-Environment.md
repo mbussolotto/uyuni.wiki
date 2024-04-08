@@ -123,7 +123,7 @@ ant -f manager-build.xml refresh-branding-jar deploy-static-resources -Ddeploy.h
 If you have Javascript/Node.js errors:
 
 ```console
-cd /spacewalk/web/html/src
+cd spacewalk
 yarn install
 ```
 
