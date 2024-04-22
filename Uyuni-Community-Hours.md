@@ -15,6 +15,7 @@ Invitations are sent to the [announce](https://lists.opensuse.org/archives/list/
 - Developing against the containerized server (Cédric)
 - Docs on the containerized server (Joseph)
 - Confidential Computing Attestation (Kevin/Thomas/Michael)
+- Updated AppStreams UI (Can)
 
 # Past editions
 
