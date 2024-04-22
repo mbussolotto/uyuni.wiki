@@ -11,7 +11,9 @@ Invitations are sent to the [announce](https://lists.opensuse.org/archives/list/
 # Next editions
 
 ## Agenda for 2024.04.26
+- Uyuni 2024.03. What's new? (Raúl)
 - Developing against the containerized server (Cédric)
+- Docs on the containerized server (Joseph)
 
 # Past editions
 
