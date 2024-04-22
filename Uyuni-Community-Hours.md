@@ -10,32 +10,35 @@ Invitations are sent to the [announce](https://lists.opensuse.org/archives/list/
 
 # Next editions
 
-## Agenda for 2024.02.23
-- Uyuni Community Hours, meeting migration recap (Raúl Osuna)
-- Uyuni 2024.02. What's new? (Raúl Osuna)
-- Containerized Uyuni: release strategy (Marina Latini)
-- Uyuni Health Check: Running on top of a "supportconfig" (Pablo Hernández)
-- One shot execution of recurring actions (Pascal Arlt)
-- Testing, building and publish the documentation with GitHub actions (Julio González)
-
-## Agenda for 2024.01.26
-- Uyuni Community Hours, migration away from Microsoft Teams (Raúl Osuna)
-- Uyuni 2024.01. What's new? (Raúl Osuna)
-- Hack Week: Bash completion for spacewalk CLI tools (Can Bayburt)
-- Minima mirror for devs: a hybrid model for limited disk space (Can Bayburt)
-
-## Agenda for 2023.12.22
-- Uyuni 2023.12. What's new? (Raúl Osuna)
-- Saline deployment and setup (Victor Zhestkov)
-- Why I was trying to kill the Salt Master (Victor Zhestkov)
+## Agenda for 2024.04.26
+- Developing against the containerized server (Cédric)
 
 # Past editions
 
+## Agenda for 2024.02.23
+- Uyuni Community Hours, meeting migration recap (Raúl)
+- Uyuni 2024.02. What's new? (Raúl)
+- Containerized Uyuni: release strategy (Marina)
+- Uyuni Health Check: Running on top of a "supportconfig" (Pablo)
+- One shot execution of recurring actions (Pascal)
+- Testing, building and publish the documentation with GitHub actions (Julio)
+
+## Agenda for 2024.01.26
+- Uyuni Community Hours, migration away from Microsoft Teams (Raúl)
+- Uyuni 2024.01. What's new? (Raúl)
+- Hack Week: Bash completion for spacewalk CLI tools (Can)
+- Minima mirror for devs: a hybrid model for limited disk space (Can)
+
+## Agenda for 2023.12.22
+- Uyuni 2023.12. What's new? (Raúl)
+- Saline deployment and setup (Victor)
+- Why I was trying to kill the Salt Master (Victor)
+
 ## Agenda for 2023.11.24
-- Uyuni 2023.11/2023.12: What's new? (Raúl Osuna)
+- Uyuni 2023.11/2023.12: What's new? (Raúl)
 - Bulk SUSE Linux Enterprise Server Service Pack migration workflow engine (Bo Jin)
-- Hack Week: New distributions fully working, and PoC for some others (Raúl Osuna and Julio González Gil)
-- Convert Enterprise Linux clones to SUSE Liberty Linux with SUSE Manager (Ricardo Mateus)
+- Hack Week: New distributions fully working, and PoC for some others (Raúl and Julio)
+- Convert Enterprise Linux clones to SUSE Liberty Linux with SUSE Manager (Ricardo)
 
 Recording: [YouTube](https://youtu.be/mvu05KJS1TE)
 
