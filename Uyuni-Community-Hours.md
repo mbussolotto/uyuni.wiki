@@ -27,16 +27,22 @@ Invitations are sent to the [announce](https://lists.opensuse.org/archives/list/
 - One shot execution of recurring actions (Pascal)
 - Testing, building and publish the documentation with GitHub actions (Julio)
 
+Recording: [YouTube](https://youtu.be/pxLfe8HdCdI)
+
 ## Agenda for 2024.01.26
 - Uyuni Community Hours, migration away from Microsoft Teams (Raúl)
 - Uyuni 2024.01. What's new? (Raúl)
 - Hack Week: Bash completion for spacewalk CLI tools (Can)
 - Minima mirror for devs: a hybrid model for limited disk space (Can)
 
+Recording: [YouTube](https://youtu.be/6BxoGrdkcmE)
+
 ## Agenda for 2023.12.22
 - Uyuni 2023.12. What's new? (Raúl)
 - Saline deployment and setup (Victor)
 - Why I was trying to kill the Salt Master (Victor)
+
+Recording: [YouTube](https://youtu.be/dmuh4gfrEnQ)
 
 ## Agenda for 2023.11.24
 - Uyuni 2023.11/2023.12: What's new? (Raúl)
