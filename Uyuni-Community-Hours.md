@@ -12,9 +12,9 @@ Invitations are sent to the [announce](https://lists.opensuse.org/archives/list/
 
 ## Agenda for 2024.04.26
 - Uyuni 2024.03. What's new? (Raúl)
+- Native AppStreams support in Uyuni (Can)
 - Docs on the containerized server (Joseph)
 - Confidential Computing Attestation (Kevin/Thomas/Michael)
-- Native AppStreams support in Uyuni (Can)
 - Developing against the containerized server (Cédric)
 
 # Past editions
