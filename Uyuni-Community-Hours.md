@@ -17,6 +17,8 @@ Invitations are sent to the [announce](https://lists.opensuse.org/archives/list/
 - Confidential Computing Attestation (Kevin/Thomas/Michael)
 - Developing against the containerized server (Cédric)
 
+Recording: [YouTube](https://www.youtube.com/watch?v=0eiQIDTGY-U)
+
 # Past editions
 
 ## Agenda for 2024.02.23
