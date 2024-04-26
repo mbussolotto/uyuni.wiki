@@ -1,5 +1,14 @@
 # Uyuni Community Hours
 
+## 26.04.2024
+
+* Uyuni 2024.03 (Raul)
+* Native Appstreams support (Can)
+* Documentation improvements (Joseph)
+* Confidential Computing Attestations (Michael)
+* Developing against the containerized server (Cédric) [slides](https://github.com/uyuni-project/uyuni/files/15132233/community-hour-20240426.pdf)
+
+
 ## 30.04.2021
 
 * Uyuni 2021.04 (Julio)
