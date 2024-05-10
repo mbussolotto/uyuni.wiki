@@ -366,7 +366,7 @@ module "server" {
 }
 ```
 
-or configure the `server` with a containerized module as below:
+or configure the `containerized server` module as below:
 
 ```
 module "base" {
@@ -388,7 +388,7 @@ module "server" {
   image = "opensuse155o"
 
   provider_settings = {
-    host = <YOUR_FQDN_NAME>
+    host = "server.tf.local"
     port = "22"
     user = "root"
     password = <YOUR_PASSWORD>
