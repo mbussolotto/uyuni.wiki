@@ -366,6 +366,36 @@ module "server" {
 }
 ```
 
+or configure the `server` with a containerized module as below:
+
+```
+module "base" {
+  source = "./modules/base"
+
+  cc_username = <SCC_ORG_NAME>
+  cc_password = <SCC_ORG_PASSWORD>
+
+  images = ["opensuse155o"]
+  ssh_key_path = <PATH_OF_PUBLIC_KRY>
+}
+
+module "server" {
+  source = "./modules/server_containerized"
+  base_configuration = module.base.configuration
+
+  name = "server"
+  product_version = "uyuni-master"
+  image = "opensuse155o"
+
+  provider_settings = {
+    host = <YOUR_FQDN_NAME>
+    port = "22"
+    user = "root"
+    password = <YOUR_PASSWORD>
+  }
+}
+```
+
 Update, add and/or remove client and minion definitions as needed, depending on how many VMs you configured.  
 Module definitions for clients and minions need to be updated with image configuration, provider settings etc in the same manner as shown above for the server.  
 
