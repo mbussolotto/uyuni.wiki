@@ -96,8 +96,8 @@ Edit `obs-to-maven/obs_maven > core.py` and update the shebang to use Homebrew's
 If you have correctly inserted the disk image, you'll be greeted with the openSUSE boot menu.
 - Choose Installation
 - Follow the Green Next Button, most default settings suffice, but notably:  
-    - Be sure you choose the correct keyboard layout depending on your keyboard
-    - For the system role, in the list of desktop environments, choose Server
+    - Under "Language, Keyboard and License Agreement", choose the correct keyboard layout for your keyboard
+    - In "System Role", choose Server
     - Be sure to note down and remember your user and password, you will need those later
 - Once you've confirmed the installation, grab a snack because the installation may take a while
     - If you're having trouble connecting to repositories and are using a VPN, retry without the VPN  
