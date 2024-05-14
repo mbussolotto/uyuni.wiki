@@ -376,7 +376,7 @@ module "base" {
   cc_password = <SCC_ORG_PASSWORD>
 
   images = ["opensuse155o"]
-  ssh_key_path = <PATH_OF_PUBLIC_KRY>
+  ssh_key_path = <SSH_PUBLIC_KEY_PATH>
 }
 
 module "server" {
@@ -384,7 +384,7 @@ module "server" {
   base_configuration = module.base.configuration
 
   name = "server"
-  product_version = "uyuni-master"
+  product_version = "uyuni-released"
   image = "opensuse155o"
 
   provider_settings = {
