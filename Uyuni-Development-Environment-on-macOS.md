@@ -384,7 +384,7 @@ module "server" {
   base_configuration = module.base.configuration
 
   name = "server"
-  product_version = "uyuni-released"
+  product_version = "uyuni-master"
   image = "opensuse155o"
 
   provider_settings = {
