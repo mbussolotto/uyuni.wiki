@@ -1,7 +1,5 @@
 # Introduction to the Uyuni DB schema
 
-**🤗 This page needs love!**
-
 
 ## Contribution
 
@@ -38,76 +36,48 @@ This path includes all the migration scripts which are executed in order to alte
 Migration scripts can be seen as DML diffs for any schema change.
 For every change made in the schema, proper migration scripts must be added to the upgrade path under the correct (next) version (e.g. `susemanager-schema-4.0.12-to-susemanager-schema-4.0.13`).
 
-# SUSE Manager schema maintenance process
+The schema upgrade must be idempodent!
+This means the upgrade can be executed multiple times and must not fail and produce always the same result.
+Check the existing migrations how to achive this.
 
-For SUSE Manager we 'branched' the database schema. This means we need to take care about upstream changes
-and copy the migration scripts into our migration directory.
 
-This would work best directly after a merge from upstream.
+# Deploy a schema migration to a remote Container
 
-## Process how to merge database schema migrations
+Uyuni will be shipped as container. When developing a schema migration there is an easy way to copy the schema files into the remote
+container and apply them.
 
-After we created a branch for the next release, the master is open for merges from upstream again. 
-First we create a migration directory which later needs to be renamed with the correct versions.
+## Pre-requisite
 
-<pre>
-   $> cd schema/spacewalk/upgrade/
-   $> mkdir susemanager-schema-next
-</pre>
+Before you can deploy to a remote machine into a podman Container, you need to setup a podman remote connection.
 
-After every merge we need to do the following:
+``` console
+$> ssh-copy-id root@container-host.domain.top
 
-* look for new upstream migrations in spacewalk-schema-&lt;oldversion&gt;-to-spacewalk-schema-&lt;nextversion&gt;
-* if the migration comes from SUSE Manager, because we 'upstreamed' a feature, nothing needs to be done, otherwise:
-* copy new scripts to susemanager-schema-next
-* change the prefix number to keep the correct order
-* check, if we did changes on this table,package,procedure,function,whatever which need to be kept. If yes:
-* merge our changes into the update script
+$> podman system connection add dev ssh://root@container-host.domain.top
+```
 
-## List of Uyuni specific changes
+This create a connection named `dev` which can be used for mgrctl commands
 
-Here is a list of Uyuni specific changes we need to care about while copying schema migration
-scripts. Patches are available in git at _schema/sm-specific-schema-patches/_
+You also need to install `mgrctl` from Uyuni Container Utils:
 
-1. available_family_subscriptions feature introduced changes in **rhn_channel package**. This affects the body and header (.pkb and .pks files).
-    * rhn_channel-pks.oracle.dif
-    * rhn_channel-pkb.oracle.dif
-    * rhn_channel-pkb.postgresql.dif
+```console
+$> zypper ar -f https://download.opensuse.org/repositories/systemsmanagement:/Uyuni:/Stable:/ContainerUtils/openSUSE_Leap_15.5/ uyuni-container-utils
+$> zypper in mgrctl
+```
+Check https://download.opensuse.org/repositories/systemsmanagement:/Uyuni:/Stable:/ContainerUtils/ for other OSes
 
-2. bare metal - introduce the bootstrap entitelement. This affects:
-    * rhn_entitlements.pkb
-    * rhn_server.pkb
-    * create_first_org
-    * create_new_org
 
-3. speedup inter DB link (postgres only)
-    * pg_dblink_exec
+## Copy files into the container and apply the schema upgrade
 
-## helper script scopy.sh
+To copy any file from your local workstation into the container you can call:
 
-I wrote a helper script to copy the schema migration automatically from upstream to SUMA. This script
-is named **scopy.sh** and is part of the git repo in git at _schema/sm-specific-schema-patches/_ .
+```console
+$> CONTAINER_CONNECTION=dev mgrctl cp /path/to/local.file server:/path/to/place/in.container
+```
 
-### How to use scopy.sh
+You can open a remote terminal session and apply the schema upgrade with:
 
-Go to the update directory:
-
-> cd schema/spacewalk/update
-
-Call scopy.sh from here:
-
-> ../../sm-specific-schema-patches/scopy.sh
-
-Check the output. It copies new scripts, and if a script changed it prints a warning with 
-a `diff` command. Check it and if needed, copy the upstream changes manually.
-
-Call scopy.sh a second time:
-
-> ../../sm-specific-schema-patches/scopy.sh
-
-For the files above scopy.sh do not copy the upstream migration, but the merged file for the initial
-setup. This produce a _NEED CHECK_ on the second run. If you have verified, that this is ok, you can
-create a template to prefent this message.
-
-Store the diff as _schema/sm-specific-schema-patches/template/&lt;schema-mig-file&gt;.dif_ .
-If the real diff is equal to the stored one, scopy.sh will not print this warning.
+```console
+$> CONTAINER_CONNECTION=dev mgrctl term
+CONTAINER> spacewalk-sql --select-mode /path/to/schema/file.sql
+```
