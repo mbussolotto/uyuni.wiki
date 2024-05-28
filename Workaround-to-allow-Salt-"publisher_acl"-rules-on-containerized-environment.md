@@ -1,4 +1,4 @@
-## The problem:
+## The problem
 Some users are making use of `publisher_acl` configuration from Salt master, to allow local non-root users in the Uyuni server to call `salt` CLI and being able to target certain minions with only some allowed functions, as there is currently no way to do this from the Uyuni web UI / API (as all commands are triggered by user "admin" and we cannot restrict which commands are allowed for different users).
 
 As mentioned, some users decided to use the `publisher_acl` configuration for Salt Master (see [documentation](https://docs.saltproject.io/en/latest/ref/publisheracl.html)) , which is meant to control the access to the `salt` CLI for local non-root users and define which commands are allowed. This worked fine for them in previous Uyuni environments, where customer can create local users in the host where `salt-master` is running, and define these rules.
@@ -9,7 +9,7 @@ In Uyuni containarized environment, this is not possible:
 - The "uyuni-server" container, where "salt-master" is running, does not contain the users definition from the host, needed for ACL.
 - The `uyuni-server` container is only visible for "root" in the Uyuni containerized server, so other non-root users cannot access to it to execute commands.
 
-## A workaround:
+## A workaround
 
 In Salt Master, such ACL rules can be defined via `publisher_acl` but also via `external_auth` configuration (used for Salt API). In this sense, a possible working workaround for these users could be based on setting the ACL rules via `external_auth` and use Salt API instead of CLI.
 
@@ -58,7 +58,7 @@ pepe:ANOTHER_SHA512_HASH
 pablo:ONE_MORE_SHA512_HASH
 ```
 
-## Example of usage:
+## Example of usage
 
 In order to use `pepper`, you can take it from this OBS repository: https://build.opensuse.org/package/show/systemsmanagement:saltstack/salt-pepper
 
