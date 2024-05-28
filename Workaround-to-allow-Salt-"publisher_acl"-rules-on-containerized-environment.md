@@ -22,7 +22,7 @@ These are the instructions for this workaround:
 - Restar your Uyuni server container.
 - Use `pepper` directly on the Uyuni server host, passing your user / passwd to execute commands via this particular users through the Salt API.
 
-So, the `/etc/salt/master.d/zz-custom.conf` file would look like:
+So, the `/etc/salt/master.d/zz-custom.conf` file would look like as something similar to this:
 
 ```
 # Redefine cherrypy
