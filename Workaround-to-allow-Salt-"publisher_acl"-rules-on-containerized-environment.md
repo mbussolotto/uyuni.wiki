@@ -87,7 +87,7 @@ SALTAPI_USER=pablo
 SALTAPI_EAUTH=file
 ```
 
-Then you can use it more easy:
+Then you can use it more easily without passing the auth parameters:
 
 ```console
 # pepper \* test.ping
