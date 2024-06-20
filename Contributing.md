@@ -17,6 +17,17 @@ If you want to add support for a new OS or a new OS version, please have a look 
   - add product synchronization (add the client to the relevant features inside the `reposync` folder)
   - update YAML file(s) inside `run_sets`
 
+# Always work in forks!
+
+Forks are good because:
+- You work in an isolated repository where you can mess things without affecting others.
+- GitHub actions running in your fork don't count to the limit for the Uyuni project, meaning we can run more actions in parallel.
+- You can still collaborate in forks:
+  * People can send suggestions via the PR UI and you can accept them,
+  * Or to allow direct contributions, you can still add collaborators to your fork
+
+Check the [GitHub documentation](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/working-with-forks/about-forks) for more information.
+
 # Changelogs
 
 If you change something relevant for the user, a changelog entry must be added to all affected packages. How to do that depends on where the packages are being developed (details below)
