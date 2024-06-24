@@ -11,7 +11,7 @@ Invitations are sent to the [announce](https://lists.opensuse.org/archives/list/
 # Next editions
 
 ## Agenda for 2024.06.28
-- Uyuni 2024.05/06: What's new?
+- Uyuni 2024.05/06: What's new? (Marina / Raúl)
 - Containerized Uyuni: release strategy (Marina / Raúl)
 - Refresh Uyuni website and improve accessibility and responsiveness (Rachael)
 - SUMA + Harvester- Automate node deployment with - almost - no effort (Antoine)
