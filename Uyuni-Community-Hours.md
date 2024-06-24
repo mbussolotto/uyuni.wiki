@@ -10,6 +10,17 @@ Invitations are sent to the [announce](https://lists.opensuse.org/archives/list/
 
 # Next editions
 
+## Agenda for 2024.06.28
+- Uyuni 2024.05/06: What's new?
+- Containerized Uyuni: release strategy (Marina / Raúl)
+- Refresh Uyuni website and improve accessibility and responsiveness (Rachael)
+- SUMA + Harvester- Automate node deployment with - almost - no effort (Antoine)
+- Salt master performance improvements (Victor)
+
+Recording: Not available yet.
+
+# Past editions
+
 ## Agenda for 2024.04.26
 - Uyuni 2024.03. What's new? (Raúl)
 - Native AppStreams support in Uyuni (Can)
@@ -18,8 +29,6 @@ Invitations are sent to the [announce](https://lists.opensuse.org/archives/list/
 - Developing against the containerized server (Cédric)
 
 Recording: [YouTube](https://www.youtube.com/watch?v=0eiQIDTGY-U)
-
-# Past editions
 
 ## Agenda for 2024.02.23
 - Uyuni Community Hours, meeting migration recap (Raúl)
