@@ -64,3 +64,33 @@ The search server https://github.com/uyuni-project/uyuni/blob/master/search-serv
         <AppenderRef ref="SearchAppender" />
     </Logger>
 
+## How to configure Java Debugger Ports
+
+On a containerized Uyuni, you also need to open the debug ports from the container in the service file
+You can adapt `/etc/systemd/system/uyuni-server.service.d/Service.conf` and change the PODMAN_EXTRA_ARGS in the environment
+
+```
+Environment="PODMAN_EXTRA_ARGS=-p 8001:8001 -p 8002:8002 -p 8003:8003"
+```
+
+Call `systemctl daemon-reload` after this modification and restart the container.
+
+
+### Tomcat
+
+```
+$> echo 'JAVA_OPTS=" $JAVA_OPTS -Xdebug -Xrunjdwp:transport=dt_socket,address=*:8003,server=y,suspend=n "' > /etc/tomcat/conf.d/remote_debug.conf
+```
+
+### Taskomatic
+
+```
+$> echo 'JAVA_OPTS="-Xdebug -Xrunjdwp:transport=dt_socket,address=*:8001,server=y,suspend=n "' > /etc/rhn/taskomatic.conf
+```
+
+### Search Daemon
+
+```
+$> echo "JAVA_OPTS='-Xdebug -Xrunjdwp:transport=dt_socket,address=*:8002,server=y,suspend=n'" >> /usr/share/rhn/config-defaults/rhn_search_daemon.conf
+```
+
