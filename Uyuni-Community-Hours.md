@@ -10,12 +10,17 @@ Invitations are sent to the [announce](https://lists.opensuse.org/archives/list/
 
 # Next editions
 
-## Agenda for 2024.06.28
+## Community Hours on 2024.06.28
+**Please note that the session will be live from [openSUSE Conference 2024](https://events.opensuse.org/conferences/oSC24/program/proposals/4551) in Nuremberg and that we are not going to use the usual Jitsi room.**
+* Live stream: [https://www.youtube.com/watch?v=SA-UDtE97hc](https://www.youtube.com/watch?v=SA-UDtE97hc)
+
+### Agenda for 2024.06.28
 - Uyuni 2024.05/06: What's new? (Marina / Raúl)
 - Containerized Uyuni: release strategy (Marina / Raúl)
-- Refresh Uyuni website and improve accessibility and responsiveness (Rachael)
-- Develop a lazy reposync service (Haroune)
-- Salt master performance improvements (Victor)
+- Google Summer of Code 2024 projects:
+  - Refresh Uyuni website and improve accessibility and responsiveness (Rachael)
+  - Develop a lazy reposync service (Haroune)
+- Salt Master performance improvements (Victor)
 
 Recording: Not available yet.
 
