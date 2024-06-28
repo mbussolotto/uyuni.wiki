@@ -14,7 +14,7 @@ Invitations are sent to the [announce](https://lists.opensuse.org/archives/list/
 **Please note that the session will be live from [openSUSE Conference 2024](https://events.opensuse.org/conferences/oSC24/program/proposals/4551) in Nuremberg and that we are NOT going to use the usual Jitsi room.**
 
 **If you can't join us in person from the conference, you can still participate using one of the following options:**
-* Live stream on the openSUSE YouTube channel: [https://www.youtube.com/watch?v=SA-UDtE97hc](https://www.youtube.com/watch?v=SA-UDtE97hc)
+* Live stream on the openSUSE YouTube channel: [https://www.youtube.com/live/SA-UDtE97hc](https://www.youtube.com/live/SA-UDtE97hc)
 * Live from openSUSE profile on X: [https://x.com/opensuse](https://x.com/opensuse)
 
 ### Agenda for 2024.06.28
