@@ -30,7 +30,9 @@ Check the [GitHub documentation](https://docs.github.com/en/pull-requests/collab
 
 # Always sign your Git commits
 
-Signing commits with a GPG/SSH key is mandatory for contributing. If you are not doing it already, check out the [GitHub documentation](https://docs.github.com/en/authentication/managing-commit-signature-verification/about-commit-signature-verification)
+Signing commits with a GPG/SSH key is mandatory for contributing. That way your commits will be marked as verified on GitHub so other people can be confident that the changes come from a trusted source.
+
+If you are not doing it already, check out the [GitHub documentation](https://docs.github.com/en/authentication/managing-commit-signature-verification/about-commit-signature-verification).
 
 # Changelogs
 
