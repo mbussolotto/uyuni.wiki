@@ -28,6 +28,10 @@ Forks are good because:
 
 Check the [GitHub documentation](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/working-with-forks/about-forks) for more information.
 
+# Always sign your Git commits
+
+Signing commits with a GPG/SSH key is mandatory for contributing. If you are not doing it already, check out the [GitHub documentation](https://docs.github.com/en/authentication/managing-commit-signature-verification/about-commit-signature-verification)
+
 # Changelogs
 
 If you change something relevant for the user, a changelog entry must be added to all affected packages. How to do that depends on where the packages are being developed (details below)
