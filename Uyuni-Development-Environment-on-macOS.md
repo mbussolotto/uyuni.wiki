@@ -1,14 +1,4 @@
 The below setup has been tested on macOS Catalina (10.15) through Ventura (13.3).  
- 
-
-# Hardware requirements
-
-Hardware requirements largely depend on how many machines you want to use in your development setup. For a detailed overview, see [SUSE Manager Hardware Requirements](https://documentation.suse.com/external-tree/en-us/suma/4.1/suse-manager/installation/hardware-requirements.html).  
-The recommended minimal values are:  
-- for a server: at least 2 processor cores, at least 4GB memory
-- for a client and a minion: at least 1 processor core, at least 2GB memory
-
-The default configuration uses three machines: one server, one client and one minion.
 
 # Tooling & system configuration
 
@@ -84,11 +74,11 @@ The below steps are written referencing SLE Micro, but should carry over cleanly
 
 - Open VMWare Fusion, select File → New and use the ISO you downloaded
 - Before the finish step, choose Customize Settings
-- Open the Processors & Memory settings pane
-  - for a server: at least 2 processor cores, at least 4GB memory
-  - for a client and a minion: at least 1 processor core, at least 2GB memory
+- Open the Processors & Memory settings pane and update the specs. See [Hardware Requirements in the docs](https://documentation.suse.com/suma/4.3/en/suse-manager/installation-and-upgrade/hardware-requirements.html) for recommended minimal values.  
+  - For a server: at least 2 processor cores, at least 4GB memory for a server
+  - For a client and a minion: at least 1 processor core, at least 2GB memory
 - Open the Advanced settings pane, turn on Disable Side Channel Mitigations
-- Open Hard Disk and increase the disk size, at least 400GB dynamically allocated (see Hardware Requirements in the docs for an updated figure)
+- Open Hard Disk and increase the disk size, at least 400GB dynamically allocated for a server
 - Start the VM
 
 **Handy tip:** VMware Fusion captures your mouse and keyboard by default, the key combination to break out is <kbd>cmd</kbd> + <kbd>ctrl</kbd>.
