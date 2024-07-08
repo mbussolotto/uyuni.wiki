@@ -204,7 +204,27 @@ $ mgradm install podman server.local
 
 After the installation, your system should be ready for development. Take a snapshot of the VM.  
 Opening `server.local` in your browser, you should see the product login page.  
-You can see [the Java development guide](https://github.com/uyuni-project/uyuni/wiki/Java-Development-Environment) and [the frontend development guide](https://github.com/uyuni-project/uyuni/wiki/Frontend-Development-Environment) for instructions on how to test and deploy changes.
+You can see [the Java development guide](https://github.com/uyuni-project/uyuni/wiki/Java-Development-Environment) and [the frontend development guide](https://github.com/uyuni-project/uyuni/wiki/Frontend-Development-Environment) for instructions on how to test and deploy changes.  
+
+As a quickstart, you can run the frontend proxy from the host:
+
+```sh
+$ yarn proxy https://server.local
+```
+
+Or deploy changes into the container:
+
+```sh
+# TODO: Document
+```
+
+## SSH without the password
+
+You can copy your public key from the host to the VM so you don't have to use password login. You can disable SSH password login after that.
+
+```sh
+$ ssh-copy-id -i ~/.ssh/id_rsa root@server.local
+```
 
 ## Managing virtual machines
 
