@@ -106,7 +106,6 @@ $ SUSEConnect -e <YOUR_SCC_EMAIL> -r <REGISTRATION_CODE>
 
 The server's FQDN is tied to the SSL certificate it uses to securely communicate with clients. Below we're going to configure the VM as `server.local`, if you want to use a different setup, change the values accordingly.  
 
-**In the VM**, set the system's hostname:
 ```sh
 $ sysctl kernel.hostname=server
 $ echo "server" | sudo tee /etc/hostname
