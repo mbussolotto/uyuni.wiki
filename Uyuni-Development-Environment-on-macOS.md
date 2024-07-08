@@ -94,7 +94,7 @@ Choose installation, the default setup suffices, but notably:
 Once your installation is successful, you'll be greeted by a login prompt, log in as root with the password you just set.  
 If you prefer, you can `ip addr` to get the IP of the VM and then SSH in from the host as root, this way copy-paste will work etc and it's generally more convenient to work.  
 
-If you use SSH, you must [fix locale names not matching](https://github.com/uyuni-project/uyuni/wiki/Uyuni-Development-Environment-on-macOS#mgradm-install-fails-due-to-format-mismatch) between macOS and Linux.
+If you use SSH, you might need to [disable locale forwarding for SSH](https://github.com/uyuni-project/uyuni/wiki/Uyuni-Development-Environment-on-macOS#mgradm-install-fails-due-to-format-mismatch).
 
 ## Register your system with SCC
 
