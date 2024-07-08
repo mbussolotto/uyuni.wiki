@@ -83,10 +83,11 @@ The below steps are written referencing SLE Micro, but should carry over cleanly
 
 **Handy tip:** VMware Fusion captures your mouse and keyboard by default, the key combination to break out is <kbd>cmd</kbd> + <kbd>ctrl</kbd>.
 
-If you have correctly inserted the disk image, you'll be greeted with the boot menu.
-- Choose installation, the default setup suffices, but notably:
-    - Be sure to choose the correct keyboard layout for your keyboard
-    - Take note of the root password you choose, you will need this
+If you have correctly inserted the disk image, you'll be greeted with the boot menu. 
+
+Choose installation, the default setup suffices, but notably:
+ - Be sure to choose the correct keyboard layout for your keyboard
+ - Take note of the root password you choose
 
 # Configuring the virtual machine
 
