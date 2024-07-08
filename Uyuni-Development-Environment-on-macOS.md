@@ -192,8 +192,7 @@ $ transactional-update pkg install mgradm
 $ reboot
 ```
 
-After the reboot, TODO: write tutorial
-Make sure to use the FQDN you configured earlier.
+After the reboot, install the product. Make sure to use the FQDN you configured earlier.  
 
 ```sh
 $ mgradm install podman server.local
