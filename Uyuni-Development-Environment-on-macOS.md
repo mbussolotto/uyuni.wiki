@@ -200,9 +200,9 @@ $ mgradm install podman server.local
 
 # Next steps
 
-After the installation, your system should be ready for development.  
+After the installation, your system should be ready for development. Take a snapshot of the VM.  
 Opening `server.local` in your browser, you should see the product login page.  
-You can see [the Java development guide](https://github.com/uyuni-project/uyuni/wiki/Java-Development-Environment) for instructions on how to test and deploy changes.
+You can see [the Java development guide](https://github.com/uyuni-project/uyuni/wiki/Java-Development-Environment) and [the frontend development guide](https://github.com/uyuni-project/uyuni/wiki/Frontend-Development-Environment) for instructions on how to test and deploy changes.
 
 ## Managing virtual machines
 
