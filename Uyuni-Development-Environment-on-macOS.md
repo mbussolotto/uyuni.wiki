@@ -256,7 +256,7 @@ Note that there will be a delay between the machine starting and the operating s
 Error: cannot inspect host values: cannot inspect host data: cannot read config: While parsing config: line `[...]` doesn't match format
 ```
 
-Try [turning off locale forwarding for SSH](https://stackoverflow.com/a/29609673/1470607), see [this Slack thread](https://suse.slack.com/archives/C02D78LLS04/p1717492081101599) for more context.  
+Try [turning off locale forwarding for SSH](https://stackoverflow.com/a/29609673/1470607), see [this Slack thread](https://suse.slack.com/archives/C02D78LLS04/p1717492081101599) for more context. In short, SSH forwards your locale by default, but locale names between macOS and Linux don't match, leading to parsing issues.  
 
 # Notes
 
