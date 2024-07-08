@@ -220,10 +220,16 @@ Or deploy changes into the container:
 
 ## SSH without the password
 
-You can copy your public key from the host to the VM so you don't have to use password login. You can disable SSH password login after that.
+You can copy your public key from the host to the VM so you don't have to use password login. From the host:
 
 ```sh
 $ ssh-copy-id -i ~/.ssh/id_rsa.pub root@server.local
+```
+
+You can disable SSH password login after that. In the VM, edit `/etc/ssh/sshd_config`:
+
+```sh
+PasswordAuthentication no
 ```
 
 ## Managing virtual machines
