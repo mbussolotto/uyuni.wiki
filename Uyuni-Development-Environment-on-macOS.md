@@ -209,13 +209,16 @@ You can see [the Java development guide](https://github.com/uyuni-project/uyuni/
 As a quickstart, you can run the frontend proxy from the host:
 
 ```sh
+$ yarn install
 $ yarn proxy https://server.local
 ```
 
 Or deploy changes into the container:
 
 ```sh
-# TODO: Document
+# TODO: Fix
+# $ ant -f java/manager-build.xml ivy
+# $ ant -f java/manager-build.xml clean refresh-branding-jar deploy-static-resources-container deploy-container -Ddeploy.host=server.local -Ddeploy.port=22 -Ddeploy.user=root restart-tomcat restart-taskomatic
 ```
 
 ## SSH without the password
