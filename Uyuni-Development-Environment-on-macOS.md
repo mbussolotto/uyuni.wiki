@@ -99,7 +99,7 @@ If you prefer, you can `ip addr` to get the IP of the VM and then SSH in from th
 If you're using SLE Micro, you **must** register your system. You can get the product key from SCC under My Organizations → Organization → Subscriptions → search for `micro` and then copy the Registration Code for the architecture you're using.
 
 ```sh
-$ SUSEConnect -e <YOUR_EMAIL> -r <PRODUCT_KEY>
+$ SUSEConnect -e <YOUR_SCC_EMAIL> -r <REGISTRATION_CODE>
 ```
 
 ## Give the VM a fully qualified domain name (FQDN)
