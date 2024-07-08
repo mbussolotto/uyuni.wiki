@@ -1,12 +1,3 @@
-The general architecture for developing Uyuni on macOS consists of an Uyuni server in a virtual machine that's controlled by Terraform on the host. The rest of the tooling is set up natively.  
-
-A fully native development environment on macOS is not possible as of this writing.  
-Remaining known showstoppers are:  
- - [libvirt #75: no functional network driver on macOS](https://gitlab.com/libvirt/libvirt/-/issues/75)
-
-As a possible future alternative, nested virtualization is currently blocked by the following tickets:  
- - [VirtualBox #19245: nested virtualization greyed out](https://www.virtualbox.org/ticket/19245)
-
 The below setup has been tested on macOS Catalina (10.15) through Ventura (13.3).  
  
 
@@ -21,7 +12,7 @@ The default configuration uses three machines: one server, one client and one mi
 
 # Tooling & system configuration
 
-From the setup side, Xcode command line tools and [Homebrew](https://brew.sh/) are used for tooling dependencies, while [VMware Fusion](https://www.vmware.com/products/fusion.html) is used for virtualization. Alternative setups are also possible, but are not addressed in this guide.  
+Xcode command line tools and [Homebrew](https://brew.sh/) are used for tooling dependencies, while [VMware Fusion](https://www.vmware.com/products/fusion.html) is used for virtualization. Alternative setups are also possible, but are not addressed in this guide.  
 
 - Install Xcode command line tools
     - Open Terminal and run `$ xcode-select --install`. If the service times out, you can also download the tools from [the Apple Developer portal](https://developer.apple.com/download/more/?name=for%20Xcode).
@@ -77,90 +68,79 @@ Then in your `.bashrc` or equivalent:
 export PATH="<path to parent directory>/obs-to-maven:$PATH"
 ```
 
-Edit `obs-to-maven/obs_maven > core.py` and update the shebang to use Homebrew's Python and the related packages, note the addition of `local`:
+Edit `obs-to-maven/obs_maven/core.py` and update the shebang to use Homebrew's Python and the related packages, note the addition of `local`:
 ```
 #!/usr/local/bin/python3
 ```
 
 # Creating a virtual machine
-- Download [the openSUSE Leap DVD image](https://software.opensuse.org/distributions/leap)
-- Open VMWare Fusion, select File → New and then drag-n-drop the ISO onto the window
-- Create the VM, then open the Processors & Memory settings pane
+
+- Download the base OS ISO. If you have SSO access, you can use SCC via Okta → SUSE Okta B2C → SUSE Customer Center.  
+**NB! Check the docs for which specific OS version you need to use, not all versions are supported.**  
+  - For SUMA, use the SLE Micro self-install image
+  - For Uyuni, use the openSUSE Leap Micro self-install image
+
+The below steps are written referencing SLE Micro, but should carry over cleanly to openSUSE Leap Micro.
+
+- Open VMWare Fusion, select File → New and use the ISO you downloaded
+- Before the finish step, choose Customize Settings
+- Open the Processors & Memory settings pane
   - for a server: at least 2 processor cores, at least 4GB memory
   - for a client and a minion: at least 1 processor core, at least 2GB memory
 - Open the Advanced settings pane, turn on Disable Side Channel Mitigations
+- Open Hard Disk and increase the disk size, at least 400GB dynamically allocated (see Hardware Requirements in the docs for an updated figure)
 - Start the VM
 
 **Handy tip:** VMware Fusion captures your mouse and keyboard by default, the key combination to break out is <kbd>cmd</kbd> + <kbd>ctrl</kbd>.
 
-If you have correctly inserted the disk image, you'll be greeted with the openSUSE boot menu.
-- Choose Installation
-- Follow the Green Next Button, most default settings suffice, but notably:  
-    - Under "Language, Keyboard and License Agreement", choose the correct keyboard layout for your keyboard
-    - In "System Role", choose Server
-    - Be sure to note down and remember your user and password, you will need those later
-- Once you've confirmed the installation, grab a snack because the installation may take a while
-    - If you're having trouble connecting to repositories and are using a VPN, retry without the VPN  
-
-If everything's correct, you'll now have a functional openSUSE virtual machine set up.  
-
-## Take a snapshot of your virtual machine 
-It is a good idea to take a snapshot of your VM before proceeding with further configuration, and in general, periodically when you're done with bigger changes. Use the menu item Virtual Machine → Snapshots.
+If you have correctly inserted the disk image, you'll be greeted with the boot menu.
+- Choose installation, the default setup suffices, but notably:
+    - Be sure to choose the correct keyboard layout for your keyboard
+    - Take note of the root password you choose, you will need this
 
 # Configuring the virtual machine
 
-Once your installation is successful, you'll be greeted by a login prompt, you can log in with the username and password you set during the installation.
+Once your installation is successful, you'll be greeted by a login prompt, log in as root with the password you just set.  
+If you prefer, you can `ip addr` to get the IP of the VM and then SSH in from the host as root, this way copy-paste will work etc and it's generally more convenient to work.
 
-## Open ports in your firewall
+## Register your system with SCC
 
-Open YaST
+If you're using SLE Micro, you **must** register your system. You can get the product key from SCC.
 
+```sh
+$ SUSEConnect -e <YOUR_EMAIL> -r <PRODUCT_KEY>
 ```
-$ sudo yast
-```
-
-To navigate in YaST, use arrow keys and enter to navigate within a section, tab to navigate between sections and menus, space to choose checklist items, and F-key shortcuts outlined at the bottom of the layout.  
-
-Go to Security and Users → Firewall → Zones → Public (this is the default zone).  
-From the list of services on the left, add to the allowed list on the right:
-
-- SSH (TCP port 22)
-- DNS (UDP port 53)
-- mDNS (UDP port 5353)
-
-Choose Accept to save your changes and quit YaST.
-
-If you want to use different ports for services, you can switch to the Ports tab and manually open ports as needed.  
 
 ## Give the VM a fully qualified domain name (FQDN)
 
-The server's FQDN is tied to the SSL certificate it uses to securely communicate with clients. Below we're going to configure the VM as `server.tf.local`, if you want to use a different setup, change the values accordingly.  
+The server's FQDN is tied to the SSL certificate it uses to securely communicate with clients. Below we're going to configure the VM as `server.local`, if you want to use a different setup, change the values accordingly.  
 
 **In the VM**, set the system's hostname:
 ```sh
-$ sudo sysctl kernel.hostname=server
+$ sysctl kernel.hostname=server
 $ echo "server" | sudo tee /etc/hostname
-$ echo -e ".local\n.tf.local" | sudo tee -a /etc/mdns.allow
+$ echo -e ".local" | sudo tee -a /etc/mdns.allow
 ```
 
-Install [Avahi](https://www.avahi.org/):
+Install [Avahi](https://www.avahi.org/), then reboot the system:
 ```
-$ sudo zypper install avahi
+$ transactional-update pkg install avahi
+$ reboot
 ```
 
 Edit the Avahi configuration
 ```
-$ sudo vim /etc/avahi/avahi-daemon.conf
+$ vim /etc/avahi/avahi-daemon.conf
 ```
 
 Uncomment and set the following fields as below:
 ```sh
 host-name=server
-domain-name=tf.local 
-browse-domains=local,tf.local
+domain-name=local 
+browse-domains=local
 
 use-ipv4=yes
-use-ipv6=no
+use-ipv6=yes
 allow-interfaces=eth0
 deny-interfaces=
 
@@ -171,7 +151,7 @@ publish-domain=yes
 
 Edit the NSS configuration:
 ```
-$ sudo vim /etc/nsswitch.conf
+$ vim /etc/nsswitch.conf
 ```
 
 Uncomment and set the following fields as shown:
@@ -180,94 +160,62 @@ hosts: files mdns dns
 networks: files mdns dns
 ```
 
-Open YaST
-
+Enable Avahi and start it up:
 ```
-$ sudo yast
-```
-
-Navigate to System → Network Settings. Under Global Options, disable IPv6. Save the settings and exit YaST.  
-This change requires a system reboot:
-
-```
-$ sudo reboot
+$ systemctl enable avahi-daemon
+$ systemctl start avahi-daemon
 ```
 
-After the reboot, enable Avahi and start it up:
-```
-$ sudo systemctl enable avahi-daemon
-$ sudo systemctl start avahi-daemon
-```
-
-Run a status check and confirm the host name is configured as expected (should be `server.tf.local`):
+Run a status check and confirm the host name is configured as expected (should be `server.local`):
 ```
 $ systemctl status avahi-daemon
 ● avahi-daemon.service - Avahi mDNS/DNS-SD Stack
    Loaded: loaded (/usr/lib/systemd/system/avahi-daemon.service; enabled; vendor preset: enabled)
    Active: active (running) since Wed 2020-10-07 14:43:03 CEST; 1 day 8h ago
  Main PID: 5143 (avahi-daemon)
-   Status: "Server startup complete. Host name is server.tf.local. Local service cookie is 4268603158."
+   Status: "Server startup complete. Host name is server.local. Local service cookie is 4268603158."
     Tasks: 1
    CGroup: /system.slice/avahi-daemon.service
-           └─5143 avahi-daemon: running [server.tf.local]
+           └─5143 avahi-daemon: running [server.local]
 ```
 
 Confirm that everything works as expected by pinging the VM by its name **from the host**:
 ```
-$ ping server.tf.local
+$ ping server.local
 ```
 
 If the daemon status is correct as shown above but you cannot ping the machine, firstly check whether you can ping the machine by the IP. If that doesn't work, make sure the VM network is set to Bridged Adapter and the firewall isn't blocking you. If you can ping the VM by IP but not by the hostname, try [flushing the DNS](https://osxdaily.com/2020/08/27/how-flush-dns-cache-macos-catalina-macos-big-sur/) on the host. If you're having trouble connecting after waking the host from sleep, restarting the Avahi daemon may help.
 
-If everything works as expected, take a snapshot of your VM.  
+## Take a snapshot of your virtual machine
 
-## Configure the SSH server
+If everything works as expected, take a snapshot of your VM via the menu item Virtual Machine → Snapshots.  
 
-SSH will allow Terraform to control your virtual machine to reconfigure it as needed.  
-Your installation should come with an SSH server already installed and running. To confirm this, run
+It is a good idea to take a snapshot of your VM periodically when you're done with bigger changes.  
 
-```
-$ systemctl status sshd
-```
+## Set Uyuni up in a container
 
-The status check should return that the SSH daemon is active. If it's inactive or no such daemon is found, see [this guide](https://en.opensuse.org/SDB:OpenSSH_basics).  
+[`uyuni-tools`](https://github.com/uyuni-project/uyuni-tools) is a set of commands to manage the containerized setup of Uyuni. Add the repository, then install `mgradm`:
 
-The default server setup should already have all the correct configuration values set. To confirm this, try SSHing into the machine as root **from the host**:
-
-```
-$ ssh root@server.tf.local
+```sh
+$ zypper ar https://download.opensuse.org/repositories/systemsmanagement:/Uyuni:/Stable:/ContainerUtils/openSUSE_Leap_Micro_5.5/ uyuni-container-utils
+$ transactional-update pkg install mgradm
+$ reboot
 ```
 
-If everything works as expected, take a snapshot of your VM state, and move to the next section.  
+After the reboot, TODO: write tutorial
+Make sure to use the FQDN you configured earlier.
 
-If you can ping the machine but not SSH into it, edit the SSH daemon config **in the VM** with your editor of choice, for example
-
-```
-$ sudo vim /etc/ssh/sshd_config
-```
-
-Find, uncomment, and set the following configuration options as below:  
-
-```
-PermitRootLogin yes
-PasswordAuthentication yes
+```sh
+$ mgradm install podman server.local
 ```
 
-After saving the file, restart the daemon.
+# Next steps
 
-```
-$ sudo systemctl restart sshd
-```
+After the installation, your system should be ready for development.  
+Opening `server.local` in your browser, you should see the product login page.  
+You can see [the Java development guide](https://github.com/uyuni-project/uyuni/wiki/Java-Development-Environment) for instructions on how to test and deploy changes.
 
-## Make the VM a salt minion  
-
-[Salt](https://github.com/saltstack/salt) will allow the host machine to configure our virtual machine further over the SSH setup we've previously configured.  
-In the VM:  
-```
-$ sudo zypper install salt-minion
-```
-
-# Managing virtual machines
+## Managing virtual machines
 
 If you've successfully trot through the previous steps, your virtual machines are ready for regular use and don't need to be run in windowed mode anymore. The following functions in your `.bashrc` or similar can help manage VMs.  
 
@@ -309,117 +257,18 @@ $ vm-start server client minion
 
 Note that there will be a delay between the machine starting and the operating system booting to being fully functional to handle your requests.  
 
-# Set up Sumaform on the host machine
+# Troubleshooting
 
-[Sumaform](https://github.com/uyuni-project/sumaform) is a collection of [Terraform](https://www.terraform.io/) configurations and scripts tailored for Uyuni and SUSE Manager.  
-
-On the host machine, add to your `.bashrc` or similar:
-```
-export GODEBUG=netdns=cgo
-```
-
-This turns on the [cgo resolver](https://golang.org/pkg/net/#hdr-Name_Resolution) which will allow Terraform to correctly resolve your VM's name.  
-
-Source your rc or relaunch your terminal session to ensure the environment is correct.  
-
-Install [tfenv](https://github.com/tfutils/tfenv) from Homebrew, then install Terraform 1.0.10:
-```
-$ brew install tfenv
-$ tfenv install 1.0.10
-$ tfenv use 1.0.10
-```
-
-## Configuring Sumaform
-
-In a location of your choice, clone Sumaform:
-```
-$ git clone git@github.com:uyuni-project/sumaform.git
-```
-
-Next, we're going to configure Sumaform to use the SSH connection we used earlier. For more examples and detailed explanations, see [the SSH backend guide](https://github.com/uyuni-project/sumaform/blob/master/backend_modules/ssh/README.md).
-```
-$ cd sumaform
-$ cp main.tf.ssh.example main.tf
-$ cd modules
-$ ln -sfn ../backend_modules/ssh backend
-```
-
-Editing `main.tf` in an editor of your choice, fill in your SCC credentials in `cc_username` and `cc_password` in the base module.  
-If you only plan to use a fixed set of machines, you can fill in `images` in the base module to save space as well, for example `images = ["opensuse153o"]`
-
-Configure the `server` module as below:
-```
-module "server" {
-  source = "./modules/server"
-  base_configuration = module.base.configuration
-
-  name = "server"
-  image = "opensuse152o"
-  product_version = "uyuni-master"
-
-  provider_settings = {
-    host = "server.tf.local"
-    port = "22"
-    user = "root"
-    password = <YOUR_PASSWORD>
-  }
-}
-```
-
-or configure the `containerized server` module as below:
+## `mgradm install` fails due to format mismatch
 
 ```
-module "base" {
-  source = "./modules/base"
-
-  cc_username = <SCC_ORG_NAME>
-  cc_password = <SCC_ORG_PASSWORD>
-
-  images = ["opensuse155o"]
-  ssh_key_path = <SSH_PUBLIC_KEY_PATH>
-}
-
-module "server" {
-  source = "./modules/server_containerized"
-  base_configuration = module.base.configuration
-
-  name = "server"
-  product_version = "uyuni-master"
-  image = "opensuse155o"
-
-  provider_settings = {
-    host = "server.tf.local"
-    port = "22"
-    user = "root"
-    password = <YOUR_PASSWORD>
-  }
-}
+Error: cannot inspect host values: cannot inspect host data: cannot read config: While parsing config: line `[...]` doesn't match format
 ```
 
-Update, add and/or remove client and minion definitions as needed, depending on how many VMs you configured.  
-Module definitions for clients and minions need to be updated with image configuration, provider settings etc in the same manner as shown above for the server.  
+Try [turning off locale forwarding for SSH](https://stackoverflow.com/a/29609673/1470607), see [this Slack thread](https://suse.slack.com/archives/C02D78LLS04/p1717492081101599) for more context.  
 
-It is crucial that the source property is configured correspondingly to what you expect the machine to do:  
-- for a server: `source = "./modules/server"`
-- for a client: `source = "./modules/client"`
-- for a minion: `source = "./modules/minion"`
+# Notes
 
-Once the configuration is set up, run Terraform in the repository root:
-```
-$ terraform init
-```
-
-For any errors, the Sumaform repository has [a thorough troubleshooting guide](https://github.com/uyuni-project/sumaform/blob/master/TROUBLESHOOTING.md).  
-
-If init was successful, ensure all the required virtual machines are running, then apply the changes. Before doing so, make sure you have made a recent snapshot of your VMs.  
-
-For debugging purposes it may be handy to store the output [along with any errors](https://www.gnu.org/savannah-checkouts/gnu/bash/manual/bash.html#Pipelines) in a file as well.  
-```
-$ terraform apply |& tee /tmp/terraform_apply.log
-```
-
-# Next steps
-
-After successfully terraforming, your system should now be ready for development.  
-Opening `server.tf.local` in your browser, you should see the product login page.  
-You can see [the Java development guide](https://github.com/uyuni-project/uyuni/wiki/Java-Development-Environment) for instructions on how to test and deploy changes.
+A fully native development environment on macOS is not possible as of this writing.  
+Remaining known showstoppers are:  
+ - [libvirt #75: no functional network driver on macOS](https://gitlab.com/libvirt/libvirt/-/issues/75)
