@@ -104,9 +104,9 @@ If you're using SLE Micro, you **must** register your system. You can get the pr
 $ SUSEConnect -e <YOUR_SCC_EMAIL> -r <REGISTRATION_CODE>
 ```
 
-## SSH without the password
+## SSH public key authentication
 
-You can copy your public key from the host to the VM so you don't have to use password login. From the host:
+Both managing and deploying to your server will be easier if you don't need to use password login. To copy your public key from the host to the VM, you can use `ssh-copy-id` **from the host**:
 
 ```sh
 $ ssh-copy-id -i ~/.ssh/id_rsa.pub root@server.local
