@@ -66,7 +66,35 @@ Edit `obs-to-maven/obs_maven/core.py` and update the shebang to use Homebrew's P
 
 ## Container management
 
+[`uyuni-tools`](https://github.com/uyuni-project/uyuni-tools) is a set of commands to manage the containerized setup of Uyuni, we need those tools both on the host and in the VM. Since `uyuni-tools` doesn't provide a macOS build, we need to build it ourselves.
 
+Install the Go version required, as of this writing it's 1.20:
+
+```sh
+$ brew install go@1.20
+```
+
+In your .bashrc or equivalent, add or combine:
+
+```sh
+export PATH="/usr/local/opt/go@1.20/bin:$PATH"
+```
+
+Clone the tools repository, then build it:
+
+```sh
+$ cd ~/Repositories
+$ git clone git@github.com:uyuni-project/uyuni-tools.git
+$ cd uyuni-tools
+$ mkdir bin
+$ go build -o ./bin ./...
+```
+
+Then in your .bashrc or equivalent:
+
+```sh
+export PATH="<path to parent directory>/uyuni-tools/bin:$PATH"
+```
 
 # Creating a virtual machine
 
@@ -205,7 +233,7 @@ It is a good idea to take a snapshot of your VM periodically when you're done wi
 
 ## Set Uyuni up in a container
 
-[`uyuni-tools`](https://github.com/uyuni-project/uyuni-tools) is a set of commands to manage the containerized setup of Uyuni. Add the repository, then install `mgradm`:
+Inside the VM, add the repository for `uyuni-tools`, then install `mgradm`:
 
 ```sh
 $ zypper ar https://download.opensuse.org/repositories/systemsmanagement:/Uyuni:/Stable:/ContainerUtils/openSUSE_Leap_Micro_5.5/ uyuni-container-utils
