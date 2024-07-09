@@ -8,8 +8,8 @@ Xcode command line tools and [Homebrew](https://brew.sh/) are used for tooling d
     - Open Terminal and run `$ xcode-select --install`. If the service times out, you can also download the tools from [the Apple Developer portal](https://developer.apple.com/download/more/?name=for%20Xcode).
     - Once done, run `$ sudo xcodebuild -license` to accept the license agreement neither one of us read.
 - Download and install [Homebrew](https://brew.sh/) and [Homebrew Cask](https://github.com/Homebrew/homebrew-cask)
-- Download and install [VMware Fusion](https://www.vmware.com/products/fusion.html)  
 - Download and install [Podman](https://podman.io/)
+- Download and install [VMware Fusion](https://www.vmware.com/products/fusion.html)  
 
 After VMWare Fusion is installed, give it escalated security permissions. Open System Preferences → Privacy & Security → Accessibility, then add and enable VMWare Fusion.
 
