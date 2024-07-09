@@ -8,7 +8,6 @@ Xcode command line tools and [Homebrew](https://brew.sh/) are used for tooling d
     - Open Terminal and run `$ xcode-select --install`. If the service times out, you can also download the tools from [the Apple Developer portal](https://developer.apple.com/download/more/?name=for%20Xcode).
     - Once done, run `$ sudo xcodebuild -license` to accept the license agreement neither one of us read.
 - Download and install [Homebrew](https://brew.sh/)
-- Download and install [Podman](https://podman.io/)
 - Download and install [VMware Fusion](https://www.vmware.com/products/fusion.html)  
 
 After VMWare Fusion is installed, give it escalated security permissions. Open System Preferences → Privacy & Security → Accessibility, then add and enable VMWare Fusion.
@@ -67,6 +66,12 @@ Edit `obs-to-maven/obs_maven/core.py` and update the shebang to use Homebrew's P
 ```
 
 ## Container management
+
+Install [Podman](https://podman.io/), we use it to communicate with remote containers.
+
+```sh
+$ brew install podman
+```
 
 [`uyuni-tools`](https://github.com/uyuni-project/uyuni-tools) is a set of commands to manage the containerized setup of Uyuni, we need those tools both on the host and in the VM. Since `uyuni-tools` doesn't provide a macOS build, we need to build it ourselves.
 
