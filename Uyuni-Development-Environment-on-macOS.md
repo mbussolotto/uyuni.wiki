@@ -104,6 +104,20 @@ If you're using SLE Micro, you **must** register your system. You can get the pr
 $ SUSEConnect -e <YOUR_SCC_EMAIL> -r <REGISTRATION_CODE>
 ```
 
+## SSH without the password
+
+You can copy your public key from the host to the VM so you don't have to use password login. From the host:
+
+```sh
+$ ssh-copy-id -i ~/.ssh/id_rsa.pub root@server.local
+```
+
+You can disable SSH password login after that. In the VM, edit `/etc/ssh/sshd_config`:
+
+```sh
+PasswordAuthentication no
+```
+
 ## Give the VM a fully qualified domain name (FQDN)
 
 The server's FQDN is tied to the SSL certificate it uses to securely communicate with clients. Below we're going to configure the VM as `server.local`, if you want to use a different setup, change the values accordingly.  
@@ -219,20 +233,6 @@ Or deploy changes into the container:
 # TODO: Fix
 # $ ant -f java/manager-build.xml ivy
 # $ ant -f java/manager-build.xml clean refresh-branding-jar deploy-static-resources-container deploy-container -Ddeploy.host=server.local -Ddeploy.port=22 -Ddeploy.user=root restart-tomcat restart-taskomatic
-```
-
-## SSH without the password
-
-You can copy your public key from the host to the VM so you don't have to use password login. From the host:
-
-```sh
-$ ssh-copy-id -i ~/.ssh/id_rsa.pub root@server.local
-```
-
-You can disable SSH password login after that. In the VM, edit `/etc/ssh/sshd_config`:
-
-```sh
-PasswordAuthentication no
 ```
 
 ## Managing virtual machines
