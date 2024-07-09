@@ -59,6 +59,8 @@ Then in your `.bashrc` or equivalent:
 export PATH="<path to parent directory>/obs-to-maven:$PATH"
 ```
 
+Then source your rc or start a new terminal session.
+
 Edit `obs-to-maven/obs_maven/core.py` and update the shebang to use Homebrew's Python and the related packages, note the addition of `local`:
 ```
 #!/usr/local/bin/python3
@@ -80,6 +82,8 @@ In your .bashrc or equivalent, add or combine:
 export PATH="/usr/local/opt/go@1.20/bin:$PATH"
 ```
 
+Source your rc or start a new terminal session.  
+
 Clone the tools repository, then build it:
 
 ```sh
@@ -94,6 +98,15 @@ Then in your .bashrc or equivalent:
 
 ```sh
 export PATH="<path to parent directory>/uyuni-tools/bin:$PATH"
+```
+
+Then source your rc or start a new terminal session.  
+
+To test everything is running correctly, try running `mgrctl`:  
+
+```sh
+$ mgrctl --version
+mgrctl version 0.0.0
 ```
 
 # Creating a virtual machine
