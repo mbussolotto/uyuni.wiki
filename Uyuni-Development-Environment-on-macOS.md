@@ -230,9 +230,9 @@ $ yarn proxy https://server.local
 Or deploy changes into the container:
 
 ```sh
-# TODO: Fix
-# $ ant -f java/manager-build.xml ivy
-# $ ant -f java/manager-build.xml clean refresh-branding-jar deploy-static-resources-container deploy-container -Ddeploy.host=server.local -Ddeploy.port=22 -Ddeploy.user=root restart-tomcat restart-taskomatic
+$ podman system connection add server.local ssh://root@server.local
+$ ant -f java/manager-build.xml ivy
+$ CONTAINER_CONNECTION=server.local ant -f java/manager-build.xml refresh-branding-jar deploy-static-resources-container deploy-restart-container
 ```
 
 ## Managing virtual machines
