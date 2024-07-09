@@ -9,6 +9,7 @@ Xcode command line tools and [Homebrew](https://brew.sh/) are used for tooling d
     - Once done, run `$ sudo xcodebuild -license` to accept the license agreement neither one of us read.
 - Download and install [Homebrew](https://brew.sh/) and [Homebrew Cask](https://github.com/Homebrew/homebrew-cask)
 - Download and install [VMware Fusion](https://www.vmware.com/products/fusion.html)  
+- Download and install [Podman](https://podman.io/)
 
 After VMWare Fusion is installed, give it escalated security permissions. Open System Preferences → Privacy & Security → Accessibility, then add and enable VMWare Fusion.
 
@@ -62,6 +63,10 @@ Edit `obs-to-maven/obs_maven/core.py` and update the shebang to use Homebrew's P
 ```
 #!/usr/local/bin/python3
 ```
+
+## Container management
+
+
 
 # Creating a virtual machine
 
