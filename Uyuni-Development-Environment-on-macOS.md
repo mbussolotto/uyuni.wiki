@@ -200,12 +200,6 @@ $ ping server.local
 
 If the daemon status is correct as shown above but you cannot ping the machine, firstly check whether you can ping the machine by the IP. If that doesn't work, make sure the VM network is set to Bridged Adapter and the firewall isn't blocking you. If you can ping the VM by IP but not by the hostname, try [flushing the DNS](https://osxdaily.com/2020/08/27/how-flush-dns-cache-macos-catalina-macos-big-sur/) on the host. If you're having trouble connecting after waking the host from sleep, restarting the Avahi daemon may help.
 
-## Take a snapshot of your virtual machine
-
-If everything works as expected, take a snapshot of your VM via the menu item Virtual Machine → Snapshots.  
-
-It is a good idea to take a snapshot of your VM periodically when you're done with bigger changes.  
-
 ## Set Uyuni up in a container
 
 Inside the VM, add the repository for `uyuni-tools`, then install `mgradm`:
@@ -223,10 +217,18 @@ After the reboot, install the product. Make sure to use the FQDN you configured 
 $ mgradm install podman server.local
 ```
 
+Opening `server.local` in your browser, you should see the product login page.  
+
+## Take a snapshot of your virtual machine
+
+If everything works as expected, take a snapshot of your VM via the menu item Virtual Machine → Snapshots.  
+
+It is a good idea to take a snapshot of your VM periodically when you're done with bigger changes.  
+
 # Next steps
 
-After the installation, your system should be ready for development. Take a snapshot of the VM.  
-Opening `server.local` in your browser, you should see the product login page.  
+After the installation, your system should be ready for development.  
+
 You can see [the Java development guide](https://github.com/uyuni-project/uyuni/wiki/Java-Development-Environment) and [the frontend development guide](https://github.com/uyuni-project/uyuni/wiki/Frontend-Development-Environment) for instructions on how to test and deploy changes.  
 
 As a quickstart, you can run the frontend proxy from the host:
