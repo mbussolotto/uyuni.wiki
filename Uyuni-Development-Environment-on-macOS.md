@@ -112,20 +112,6 @@ If you're using SLE Micro, you **must** register your system. You can get the pr
 $ SUSEConnect -e <YOUR_SCC_EMAIL> -r <REGISTRATION_CODE>
 ```
 
-## SSH public key authentication
-
-Both managing and deploying to your server will be easier if you don't need to use password login. To copy your public key from the host to the VM, you can use `ssh-copy-id` **from the host**:
-
-```sh
-$ ssh-copy-id -i ~/.ssh/id_rsa.pub root@server.local
-```
-
-You can disable SSH password login after that. In the VM, edit `/etc/ssh/sshd_config`:
-
-```sh
-PasswordAuthentication no
-```
-
 ## Give the VM a fully qualified domain name (FQDN)
 
 The server's FQDN is tied to the SSL certificate it uses to securely communicate with clients. Below we're going to configure the VM as `server.local`, if you want to use a different setup, change the values accordingly.  
@@ -199,6 +185,20 @@ $ ping server.local
 ```
 
 If the daemon status is correct as shown above but you cannot ping the machine, firstly check whether you can ping the machine by the IP. If that doesn't work, make sure the VM network is set to Bridged Adapter and the firewall isn't blocking you. If you can ping the VM by IP but not by the hostname, try [flushing the DNS](https://osxdaily.com/2020/08/27/how-flush-dns-cache-macos-catalina-macos-big-sur/) on the host. If you're having trouble connecting after waking the host from sleep, restarting the Avahi daemon may help.
+
+## SSH public key authentication
+
+Both managing and deploying to your server will be easier if you don't need to use password login. To copy your public key from the host to the VM, you can use `ssh-copy-id` **from the host**:
+
+```sh
+$ ssh-copy-id -i ~/.ssh/id_rsa.pub root@server.local
+```
+
+You can disable SSH password login after that. In the VM, edit `/etc/ssh/sshd_config`:
+
+```sh
+PasswordAuthentication no
+```
 
 ## Set Uyuni up in a container
 
