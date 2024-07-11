@@ -12,7 +12,7 @@ Xcode command line tools and [Homebrew](https://brew.sh/) are used for tooling d
 
 After VMWare Fusion is installed, give it escalated security permissions. Open System Preferences → Privacy & Security → Accessibility, then add and enable VMWare Fusion.
 
-## Java tooling
+## Host tooling
 
 Download and install [JDK 11](https://www.oracle.com/java/technologies/javase-jdk11-downloads.html).
 
@@ -65,53 +65,10 @@ Edit `obs-to-maven/obs_maven/core.py` and update the shebang to use Homebrew's P
 #!/usr/local/bin/python3
 ```
 
-## Container management
-
 Install [Podman](https://podman.io/), we use it to communicate with remote containers.
 
 ```sh
 $ brew install podman
-```
-
-[`uyuni-tools`](https://github.com/uyuni-project/uyuni-tools) is a set of commands to manage the containerized setup of Uyuni, we need those tools both on the host and in the VM. Since `uyuni-tools` doesn't provide a macOS build, we need to build it ourselves.
-
-Install the Go version required, as of this writing it's 1.20:
-
-```sh
-$ brew install go@1.20
-```
-
-In your .bashrc or equivalent, add or combine:
-
-```sh
-export PATH="/usr/local/opt/go@1.20/bin:$PATH"
-```
-
-Source your rc or start a new terminal session.  
-
-Clone the tools repository, then build it:
-
-```sh
-$ cd ~/Repositories
-$ git clone git@github.com:uyuni-project/uyuni-tools.git
-$ cd uyuni-tools
-$ mkdir bin
-$ go build -o ./bin ./...
-```
-
-Then in your .bashrc or equivalent:
-
-```sh
-export PATH="<path to parent directory>/uyuni-tools/bin:$PATH"
-```
-
-Then source your rc or start a new terminal session.  
-
-To test everything is running correctly, try running `mgrctl`:  
-
-```sh
-$ mgrctl --version
-mgrctl version 0.0.0
 ```
 
 # Creating a virtual machine
@@ -282,9 +239,8 @@ $ yarn proxy https://server.local
 Or deploy changes into the container:
 
 ```sh
-$ podman system connection add server.local ssh://root@server.local
 $ ant -f java/manager-build.xml ivy
-$ CONTAINER_CONNECTION=server.local ant -f java/manager-build.xml refresh-branding-jar deploy-static-resources-container deploy-restart-container
+$ ant -f java/manager-build.xml -Ddeploy.mode=remote-container -Ddeploy.host=server.local deploy deploy-static-resources restart-tomcat restart-taskomatic
 ```
 
 ## Managing virtual machines
