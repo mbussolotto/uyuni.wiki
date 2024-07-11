@@ -256,6 +256,7 @@ Inside the VM, add the repository for `uyuni-tools`, then install `mgradm`:
 ```sh
 $ zypper ar https://download.opensuse.org/repositories/systemsmanagement:/Uyuni:/Stable:/ContainerUtils/openSUSE_Leap_Micro_5.5/ uyuni-container-utils
 $ transactional-update pkg install mgradm
+$ transactional-update pkg install mgrctl
 $ reboot
 ```
 
