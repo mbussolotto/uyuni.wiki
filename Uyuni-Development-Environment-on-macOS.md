@@ -217,7 +217,7 @@ After the reboot, install the product. Make sure to use the FQDN you configured 
 $ mgradm install podman server.local
 ```
 
-Opening `server.local` in your browser, you should see the product login page.  
+Opening `https://server.local` in your browser, you should see the product login page.  
 
 ## Take a snapshot of your virtual machine
 
