@@ -242,7 +242,7 @@ Or deploy changes into the container:
 
 ```sh
 $ ant -f java/manager-build.xml ivy
-$ ant -f java/manager-build.xml -Ddeploy.mode=remote-container -Ddeploy.host=server.local deploy deploy-static-resources restart-tomcat restart-taskomatic
+$ ant -f java/manager-build.xml -Ddeploy.mode=remote-container -Ddeploy.host=server.local refresh-branding-jar deploy deploy-static-resources restart-tomcat restart-taskomatic
 ```
 
 ## Managing virtual machines
