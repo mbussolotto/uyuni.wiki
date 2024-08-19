@@ -7,7 +7,10 @@ You need a license for RubyMine when using it commercially.
 
 ## Installation
 
-See https://snapcraft.io/install/rubymine/opensuse
+- Flatpak: https://flathub.org/apps/com.jetbrains.RubyMine
+- JetBrains ToolBox: https://www.jetbrains.com/help/ruby/installation-guide.html#eyw59x_89
+- Snap: https://snapcraft.io/install/rubymine/opensuse (performance degradation, see https://www.jetbrains.com/help/ruby/installation-guide.html#snap)
+
 
 ### Installing Ruby 2.5.9
 
