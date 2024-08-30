@@ -10,6 +10,8 @@ Invitations are sent to the [announce](https://lists.opensuse.org/archives/list/
 
 # Next editions
 
+# Past editions
+
 ## Community Hours on 2024.06.28
 **Please note that the session will be live from [openSUSE Conference 2024](https://events.opensuse.org/conferences/oSC24/program/proposals/4551) in Nuremberg and that we are NOT going to use the usual Jitsi room.**
 
@@ -26,8 +28,6 @@ Invitations are sent to the [announce](https://lists.opensuse.org/archives/list/
 - Salt Master performance improvements (Victor)
 
 Recording: Not available yet.
-
-# Past editions
 
 ## Agenda for 2024.04.26
 - Uyuni 2024.03. What's new? (Raúl)
