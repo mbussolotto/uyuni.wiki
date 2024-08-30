@@ -10,6 +10,8 @@ Invitations are sent to the [announce](https://lists.opensuse.org/archives/list/
 
 # Next editions
 
+## Agenda for 2024.09.27
+
 # Past editions
 
 ## Community Hours on 2024.06.28
