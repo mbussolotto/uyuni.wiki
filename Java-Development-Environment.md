@@ -97,7 +97,28 @@ $> ssh-copy-id root@container-host.domain.top
 $> podman system connection add dev ssh://root@container-host.domain.top
 ```
 
-This create a connection named `dev` which can be used for mgrctl commands
+This create a connection named `dev` which can be used for mgrctl commands.
+
+Check that the connection works, for example:
+
+```
+$> CONTAINER_CONNECTION=dev podman ps
+```
+
+If you receive an error, verify if the container host VM has SELinux enabled:
+
+```
+ssh root@container-host.domain.top getenforce
+Permissive
+```
+
+If the SELinux is set to `Enforcing`, that might cause issues when using Podman socket remotely.
+You can edit the `/etc/sysconfig/selinux-policy` to permanently disable SELinux (reboot after editing the file).
+Alternatively, you can disable SELinux until reboot by using:
+
+```
+ssh root@container-host.domain.top setenforce 0
+```
 
 You also need to install `mgrctl` from Uyuni Container Utils:
 
