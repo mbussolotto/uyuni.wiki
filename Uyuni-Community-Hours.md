@@ -11,6 +11,12 @@ Invitations are sent to the [announce](https://lists.opensuse.org/archives/list/
 # Next editions
 
 ## Agenda for 2024.09.27
+- Uyuni: What's new/coming? (Raúl)
+- Google Summer of Code 2024 projects update
+  - Refresh Uyuni website and improve accessibility and responsiveness (Rachael)
+  - Develop a lazy reposync service (Haroune)
+- AppStreams config through Activation keys (Can)
+- Migration “prepare” command (Cédric/Michele/Ondrej)
 
 # Past editions
 
