@@ -15,8 +15,8 @@ Invitations are sent to the [announce](https://lists.opensuse.org/archives/list/
 - Google Summer of Code 2024 projects update
   - Refresh Uyuni website and improve accessibility and responsiveness (Rachael)
   - Develop a lazy reposync service (Haroune)
-- AppStreams config through Activation keys (Can)
 - Migration “prepare” command (Cédric/Michele/Ondrej)
+- Uyuni migration to containers Q&A (Raúl)
 
 # Past editions
 
