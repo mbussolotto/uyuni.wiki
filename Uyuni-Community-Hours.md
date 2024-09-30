@@ -10,6 +10,10 @@ Invitations are sent to the [announce](https://lists.opensuse.org/archives/list/
 
 # Next editions
 
+## Agenda for 2024.10.XX
+
+# Past editions
+
 ## Agenda for 2024.09.27
 - Uyuni: What's new/coming? (Raúl)
 - Google Summer of Code 2024 projects update
@@ -18,7 +22,7 @@ Invitations are sent to the [announce](https://lists.opensuse.org/archives/list/
 - Migration “prepare” command (Cédric/Michele/Ondrej)
 - Uyuni migration to containers Q&A (Raúl)
 
-# Past editions
+Recording: [YouTube](https://youtu.be/rYv9sUAI8gA)
 
 ## Community Hours on 2024.06.28
 **Please note that the session will be live from [openSUSE Conference 2024](https://events.opensuse.org/conferences/oSC24/program/proposals/4551) in Nuremberg and that we are NOT going to use the usual Jitsi room.**
