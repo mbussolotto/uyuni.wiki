@@ -11,6 +11,7 @@ Invitations are sent to the [announce](https://lists.opensuse.org/archives/list/
 # Next editions
 
 ## Agenda for 2024.10.XX
+* Develop Uyuni with dev container (Michele)
 
 # Past editions
 
