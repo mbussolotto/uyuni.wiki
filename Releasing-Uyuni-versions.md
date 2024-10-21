@@ -84,6 +84,7 @@
     osc release systemsmanagement:Uyuni:Master:openSUSE_Leap_15-Uyuni-Client-Tools
     osc release systemsmanagement:Uyuni:Master:SLE12-Uyuni-Client-Tools
     osc release systemsmanagement:Uyuni:Master:SLE15-Uyuni-Client-Tools
+    osc release systemsmanagement:Uyuni:Master:SLMicro6-Uyuni-Client-Tools
     osc release systemsmanagement:Uyuni:Master:CentOS7-Uyuni-Client-Tools
     osc release systemsmanagement:Uyuni:Master:EL8-Uyuni-Client-Tools
     osc release systemsmanagement:Uyuni:Master:EL9-Uyuni-Client-Tools
