@@ -17,7 +17,7 @@ In doubt? Just ask.
 
  - Multiple commits? Pull target branch, rebase PR branch, push, click **"Create a merge commit"**
  - Single commit? Use **"Rebase and Merge"**
- - Just want to squash all commits into one? Use **"Squash and Merge"**
+ - **Only if the PR author is the same person merging the PR:** Just want to squash all commits into one? Use **"Squash and Merge"**
 
 In doubt? Use `gitk` to take a look.
 
