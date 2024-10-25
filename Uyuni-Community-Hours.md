@@ -13,6 +13,7 @@ Invitations are sent to the [announce](https://lists.opensuse.org/archives/list/
 ## Agenda for 2024.10.31
 * Develop Uyuni with dev container (Michele)
 * AppStreams with Activation Keys (Can)
+* Get to know SonarCloud to create cleaner code (Cédric)
 * TBD...
 
 # Past editions
