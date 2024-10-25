@@ -1,6 +1,6 @@
 # Introduction
 
-Uyuni Community Hours are held every last Friday of the month at 16.00 CET/CEST. 
+Uyuni Community Hours are held every last **Thursday** of the month at 16.00 CET/CEST. 
 
 The latest developments around Uyuni are presented and the community can ask question, provide feedback, request or suggest features or enhancements, etc to the Product Owner and members of the development team.
 
@@ -10,7 +10,7 @@ Invitations are sent to the [announce](https://lists.opensuse.org/archives/list/
 
 # Next editions
 
-## Agenda for 2024.10.XX
+## Agenda for 2024.10.31
 * Develop Uyuni with dev container (Michele)
 * AppStreams with Activation Keys (Can)
 * TBD...
