@@ -10,6 +10,10 @@ Invitations are sent to the [announce](https://lists.opensuse.org/archives/list/
 
 # Next editions
 
+## Agenda for 2024.11.28
+
+# Past editions
+
 ## Agenda for 2024.10.31
 - Uyuni Community hours organization (Raúl)
 - Uyuni 2024.10: What's new? (Raúl)
@@ -19,8 +23,7 @@ Invitations are sent to the [announce](https://lists.opensuse.org/archives/list/
   - AppStreams with Activation Keys (Can)
   - Get to know SonarCloud to create cleaner code (Cédric)
 - Uyuni migration to containers Q&A (Raúl)
-
-# Past editions
+- Hackweek 24 projects
 
 ## Agenda for 2024.09.27
 - Uyuni: What's new/coming? (Raúl)
