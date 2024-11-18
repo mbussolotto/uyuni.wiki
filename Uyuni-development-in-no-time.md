@@ -58,7 +58,7 @@ More details can also be found in the specific page: https://github.com/uyuni-pr
 Sumaform is a developer's tool helping to install the server and optional client virtual machines.
 It leverages terraform and Salt to create and configure them.
 
-Walk through the sumaform project [https://github.com/uyuni-project/sumaform/](README) to install and use it.
+Walk through the sumaform project [https://github.com/uyuni-project/sumaform/](https://github.com/uyuni-project/sumaform/) to install and use it.
 
 ## Containerized server
 
