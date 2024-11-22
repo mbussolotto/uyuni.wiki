@@ -17,7 +17,7 @@ Two PRs produced:
 
 ## on Tumbleweed and MicroOS
 
-- Applying the highstate, as one of the state fails:
+- **[STILL VALID AS OF HACKWEEK 24]** Applying the highstate, as one of the state fails:
   ```
   ----------
             ID: mgr_install_products
