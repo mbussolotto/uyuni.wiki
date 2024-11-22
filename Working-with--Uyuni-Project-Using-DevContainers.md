@@ -14,14 +14,14 @@ While we provide examples for these tools, we welcome contributions for other to
 
 ### 1. Clone the Project
 
-You can clone the **uyuni-tools** project using any method you prefer (e.g., through GitHub's web interface, using GitHub Desktop, or via the command line). Here's an example using the command line:
+You can clone the **uyuni** project using any method you prefer (e.g., through GitHub's web interface, using GitHub Desktop, or via the command line). Here's an example using the command line:
 
 - **Example: Clone the Project Using CLI**  
-  Clone the **uyuni-tools** repository from GitHub:
+  Clone the **uyuni** repository from GitHub:
 
   ```bash
-  git clone https://github.com/uyuni-project/uyuni-tools.git
-  cd uyuni-tools
+  git clone https://github.com/uyuni-project/uyuni.git
+  cd uyuni
 
 ## Download the Precompiled Container or Create the DevContainer from Cloned Code
 
@@ -36,7 +36,7 @@ You have two options to get started with the DevContainer:
 - **Option 1: Download Precompiled Container**  
   If you prefer a preconfigured environment, you can download the precompiled DevContainer image from GitHub Container Registry (GHCR). This image includes all necessary dependencies and tools for the **uyuni** project.
    ```
-   docker pull ghcr.io/uyuni-project/uyuni-tools/devcontainer:latest
+   docker pull ghcr.io/uyuni-project/uyuni/devcontainer:latest
    ```
 
 - **Option 2: Create the DevContainer from Cloned Code**  
