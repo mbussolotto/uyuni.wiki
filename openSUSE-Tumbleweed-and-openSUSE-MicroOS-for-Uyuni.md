@@ -9,13 +9,13 @@ Two PRs produced:
 # What was tested and works
 
 - Onboarding via WebUI, bootstrap script as regular Salt minions, and as Salt SSH minions
-- Running Salt Commands as both regular minions and Salt SSH minions
-- Installing/Removing/Updating packages (on Tumbleweed it seems the package refresh does not happen automatically after such operations, or does not work as expected, see below)
-- Applying formulas (locale formula). Worked only on Tumbleweed (see below for MicroOS)
+- Running Salt Commands as both regular minions and Salt SSH minions (**Tested for Hack Week 23, didn't retest for Hack Week 24, but for sure broken for MicroOS, see below**)
+- Installing/Removing/Updating packages (**Tested for Hack Week 23, didn't retest for Hack Week 24, but for sure broken for MicroOS, see below**)
+- Applying formulas (locale formula). Worked only on Tumbleweed (**Tested for Hack Week 23, didn't retest for Hack Week 24, but for sure broken for MicroOS, see below**)
 
 # What does not work
 
-## on Tumbleweed and MicroOS
+## on Tumbleweed and (probably) MicroOS
 
 - **[STILL VALID AS OF HACKWEEK 24]** Applying the highstate, as one of the state fails:
   ```
@@ -57,8 +57,32 @@ Two PRs produced:
 
 ## on MicroOS
 
-- Package operations on Salt SSH Minions, as such minions are not detected as transactional systems.
-- Applying formulas or at least the locale formula on regular Salt minions, but I wonder if it's because a reboot was missing, as it worked fine on a Salt SSH minion
+- **[VALID AS OF HACKWEEK 24]:** The bundle does not start:
+  ```
+  localhost:/var/log # journalctl -f
+  Nov 22 14:15:43 localhost.localdomain systemd[1]: venv-salt-minion.service: Main process exited, code=exited, status=203/EXEC
+  Nov 22 14:15:43 localhost.localdomain systemd[1]: venv-salt-minion.service: Failed with result 'exit-code'.
+  Nov 22 14:15:43 localhost.localdomain systemd[1]: Failed to start The venvjailed Salt Minion.
+  Nov 22 14:15:59 localhost.localdomain systemd[1]: venv-salt-minion.service: Scheduled restart job, restart counter is at 12.
+  Nov 22 14:15:59 localhost.localdomain systemd[1]: Starting The venvjailed Salt Minion...
+  Nov 22 14:15:59 localhost.localdomain (t-minion)[1275]: venv-salt-minion.service: Failed to execute /usr/lib/venv-salt-minion/bin/salt-minion: Permission denied
+  Nov 22 14:15:59 localhost.localdomain (t-minion)[1275]: venv-salt-minion.service: Failed at step EXEC spawning /usr/lib/venv-salt-minion/bin/salt-minion: Permission denied
+  Nov 22 14:15:59 localhost.localdomain systemd[1]: venv-salt-minion.service: Main process exited, code=exited, status=203/EXEC
+  Nov 22 14:15:59 localhost.localdomain systemd[1]: venv-salt-minion.service: Failed with result 'exit-code'.
+  Nov 22 14:15:59 localhost.localdomain systemd[1]: Failed to start The venvjailed Salt Minion.
+  ^C
+
+  localhost:/var/log # ls -l /usr/lib/venv-salt-minion/bin/salt-minion
+  -rwxr-xr-x. 1 root root 979 Oct 23 14:46 /usr/lib/venv-salt-minion/bin/salt-minion
+  ```
+  And at audit.log:
+  ```
+  type=AVC msg=audit(1732285721.541:287): avc:  denied  { entrypoint } for  pid=1523 comm="(t-minion)" path="/usr/lib/venv-salt-minion/bin/salt-minion" dev="sda2" ino=23099 scontext=system_u:system_r:unconfined_t:s0 tcontext=system_u:object_r:lib_t:s0 tclass=file permissive=0
+  type=SERVICE_START msg=audit(1732285721.548:288): pid=1 uid=0 auid=4294967295 ses=4294967295 subj=system_u:system_r:init_t:s0 msg='unit=venv-salt-minion comm="systemd" exe="/usr/lib/systemd/systemd" hostname=? addr=? terminal=? res=failed'
+  ```
+  Seems like something did a relabel of the bundle, according to https://suse.slack.com/archives/C02CY2CLLH3/p1732285026395769
+- **[WAS VALID AS OF HACKWEEK 23, for 24 I do not know as the bundle does no start]** Package operations on Salt SSH Minions, as such minions are not detected as transactional systems.
+- **[WAS VALID AS OF HACKWEEK 23, for 24 I do not know as the bundle does no start]**  Applying formulas or at least the locale formula on regular Salt minions, but I wonder if it's because a reboot was missing, as it worked fine on a Salt SSH minion
   ```
             ID: mgr_timezone_setting
       Function: timezone.system
@@ -98,7 +122,7 @@ Two PRs produced:
 
 ## Does not work in Tumbleweed
 
-- I updated packages, but it seems that after that the package refresh did not happen (as Salt Minion) or it happen but didn't refresh the UI (Salt-SSH minion), so in both cases I still see the warning about pending updates
+- **[WAS VALID AS OF HACKWEEK 23, not retested for 24]** I updated packages, but it seems that after that the package refresh did not happen (as Salt Minion) or it happen but didn't refresh the UI (Salt-SSH minion), so in both cases I still see the warning about pending updates
 
 # What else should be needed before a Tech preview
 
