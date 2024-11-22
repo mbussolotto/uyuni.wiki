@@ -6,6 +6,7 @@ Welcome to the Uyuni wiki!
 
 * [[Contributing to Uyuni|Contributing]]
 * [[Uyuni development in no time|Uyuni-development-in-no-time]]
+* [Working with Uyuni Project Using DevContainers](https://github.com/uyuni-project/uyuni/wiki/Working-with--Uyuni-Project-Using-DevContainers)
 * [[Getting started hacking Uyuni (includes how to set up a development environment)|https://bosdonnat.fr/slides/openSUSEAsiaSummit19/#/cover-page]]
 * [[DNS and DHCP in libvirt without Avahi|Libvirt-DNS-and-DHCP-without-Avahi]]
 * [[Working with virtual host VMs|Nested-virtualization]]
