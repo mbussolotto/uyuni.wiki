@@ -11,6 +11,8 @@ Invitations are sent to the [announce](https://lists.opensuse.org/archives/list/
 # Next editions
 
 ## Agenda for 2024.11.28
+- Uyuni 2024.12: What's coming? (Raúl)
+- Enhanced changelog validation with GitHub actions (Can)
 
 # Past editions
 
