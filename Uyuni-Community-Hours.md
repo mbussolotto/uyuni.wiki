@@ -12,7 +12,9 @@ Invitations are sent to the [announce](https://lists.opensuse.org/archives/list/
 
 ## Agenda for 2024.11.28
 - Uyuni 2024.12: What's coming? (Raúl)
-- Enhanced changelog validation with GitHub actions (Can)
+- Hackweek 24 projects (Raúl):
+  - Enhanced changelog validation with GitHub actions (Can)
+  - UX/UI: Simplifying User Management section (Richa)
 
 # Past editions
 
