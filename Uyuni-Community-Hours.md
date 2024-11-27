@@ -11,7 +11,7 @@ Invitations are sent to the [announce](https://lists.opensuse.org/archives/list/
 # Next editions
 
 ## Agenda for 2024.11.28
-- Uyuni 2024.12: What's coming? (Raúl)
+- Uyuni 2024.10: Security Update (Raúl)
 - Hackweek 24 projects (Raúl):
   - New distributions as clients for Uyuni (Marina, Julio, Raúl)
   - Enhanced changelog validation with GitHub actions (Can)
