@@ -14,8 +14,8 @@ Invitations are sent to the [announce](https://lists.opensuse.org/archives/list/
 - Uyuni 2024.10: Security Update (Raúl)
 - Hackweek 24 projects (Raúl):
   - New distributions as clients for Uyuni (Marina, Julio, Raúl)
-  - Enhanced changelog validation with GitHub actions (Can)
   - UX/UI: Simplifying User Management section (Richa)
+  - Enhanced changelog validation with GitHub actions (Can)
 
 # Past editions
 
