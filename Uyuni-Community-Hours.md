@@ -9,6 +9,9 @@ The latest developments around Uyuni are presented and the community can ask que
 Invitations are sent to the [announce](https://lists.opensuse.org/archives/list/announce@lists.uyuni-project.org/) mailing list.
 
 # Next editions
+## Agenda for 2024.12.19
+
+# Past editions
 
 ## Agenda for 2024.11.28
 - Uyuni 2024.10: Security Update (Raúl)
@@ -17,7 +20,7 @@ Invitations are sent to the [announce](https://lists.opensuse.org/archives/list/
   - UX/UI: Simplifying User Management section (Richa)
   - Enhanced changelog validation with GitHub actions (Can)
 
-# Past editions
+Recording: [YouTube](https://youtu.be/gd3fpY6Nm4k)
 
 ## Agenda for 2024.10.31
 - Uyuni Community hours organization (Raúl)
