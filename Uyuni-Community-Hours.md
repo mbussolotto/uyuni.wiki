@@ -11,6 +11,8 @@ Invitations are sent to the [announce](https://lists.opensuse.org/archives/list/
 # Next editions
 ## Agenda for 2024.12.19
 
+- Installing Uyuni on Kubernetes the native way (Cédric)
+
 # Past editions
 
 ## Agenda for 2024.11.28
