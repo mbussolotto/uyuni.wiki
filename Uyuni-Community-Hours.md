@@ -9,7 +9,7 @@ The latest developments around Uyuni are presented and the community can ask que
 Invitations are sent to the [announce](https://lists.opensuse.org/archives/list/announce@lists.uyuni-project.org/) mailing list.
 
 # Next editions
-## Agenda for 2024.12.19
+## Agenda for 2025.01.30
 
 - Installing Uyuni on Kubernetes the native way (Cédric)
 
