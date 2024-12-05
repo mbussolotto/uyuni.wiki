@@ -237,7 +237,7 @@ IMPORTANT: You can easily start a test database by running the following command
 Some hints for docker:
 * after install docker verify if docker agent is running `sudo systemctl status docker`
 * your user should be in docker group, to avoid runningit as sudo (may require to restart the machine): sudo usermod -aG docker $USER
-* in file '/etc/docker/daemon.json' (create if not exists) add the following property to be able to connect to suse docker images: `"insecure-registries": ["registry.mgr.suse.de"]`
+* in file '/etc/docker/daemon.json' (create if not exists) add the following property to be able to connect to suse docker images: `"insecure-registries": ["registry.mgr.suse.de", "registry.suse.de"]`
 
 Instructions to run tests:
 
