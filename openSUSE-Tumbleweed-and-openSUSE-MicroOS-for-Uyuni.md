@@ -80,7 +80,7 @@ Two PRs produced:
   type=AVC msg=audit(1732285721.541:287): avc:  denied  { entrypoint } for  pid=1523 comm="(t-minion)" path="/usr/lib/venv-salt-minion/bin/salt-minion" dev="sda2" ino=23099 scontext=system_u:system_r:unconfined_t:s0 tcontext=system_u:object_r:lib_t:s0 tclass=file permissive=0
   type=SERVICE_START msg=audit(1732285721.548:288): pid=1 uid=0 auid=4294967295 ses=4294967295 subj=system_u:system_r:init_t:s0 msg='unit=venv-salt-minion comm="systemd" exe="/usr/lib/systemd/systemd" hostname=? addr=? terminal=? res=failed'
   ```
-  Seems like something did a relabel of the bundle, according to https://suse.slack.com/archives/C02CY2CLLH3/p1732285026395769
+  We need to find out where `entrypoint` is defined/why it wants to use a tcontect with type `lib_t`, according to https://suse.slack.com/archives/C02CY2CLLH3/p1732285026395769
 - **[WAS VALID AS OF HACKWEEK 23, for 24 I do not know as the bundle does no start]** Package operations on Salt SSH Minions, as such minions are not detected as transactional systems.
 - **[WAS VALID AS OF HACKWEEK 23, for 24 I do not know as the bundle does no start]**  Applying formulas or at least the locale formula on regular Salt minions, but I wonder if it's because a reboot was missing, as it worked fine on a Salt SSH minion
   ```
