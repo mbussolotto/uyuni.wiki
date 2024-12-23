@@ -8,12 +8,8 @@ We represent each component's needs for database access and file system access. 
 
 
 
-![2024_09_10_Uyuni Architecture - Server](https://github.com/user-attachments/assets/d847d6f8-cd1b-42ac-b18a-d0db356644e6)
+[![2024_09_10_Uyuni Architecture - Server](https://github.com/user-attachments/assets/d847d6f8-cd1b-42ac-b18a-d0db356644e6)](https://github.com/user-attachments/assets/d847d6f8-cd1b-42ac-b18a-d0db356644e6)
 
 # Uyuni proxy
 
-![2024_12_02_Containerized-Proxy](https://github.com/user-attachments/assets/0ad0c71e-2320-4b52-9ec0-bbc9ca445956)
-
-
-
-
+[![2024_12_02_Containerized-Proxy](https://github.com/user-attachments/assets/0ad0c71e-2320-4b52-9ec0-bbc9ca445956)](https://github.com/user-attachments/assets/0ad0c71e-2320-4b52-9ec0-bbc9ca445956)
