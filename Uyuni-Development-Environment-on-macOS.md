@@ -112,6 +112,18 @@ If you're using SLE Micro, you **must** register your system. You can get the pr
 $ SUSEConnect -e <YOUR_SCC_EMAIL> -r <REGISTRATION_CODE>
 ```
 
+## Install dependencies
+
+We use [Avahi](https://www.avahi.org/) for DNS and [`uyuni-tools`](https://github.com/uyuni-project/uyuni-tools) which provides a set of admin tools.  
+
+```sh
+$ transactional-update -n pkg install avahi
+
+$ zypper ar https://download.opensuse.org/repositories/systemsmanagement:/Uyuni:/Stable:/ContainerUtils/openSUSE_Leap_Micro_5.5/ uyuni-container-utils
+$ transactional-update -n --continue pkg install mgradm mgrctl
+$ reboot
+```
+
 ## Give the VM a fully qualified domain name (FQDN)
 
 The server's FQDN is tied to the SSL certificate it uses to securely communicate with clients. Below we're going to configure the VM as `server.local`, if you want to use a different setup, change the values accordingly.  
@@ -120,12 +132,6 @@ The server's FQDN is tied to the SSL certificate it uses to securely communicate
 $ sysctl kernel.hostname=server
 $ echo "server" | sudo tee /etc/hostname
 $ echo -e ".local" | sudo tee -a /etc/mdns.allow
-```
-
-Install [Avahi](https://www.avahi.org/), then reboot the system:
-```
-$ transactional-update pkg install avahi
-$ reboot
 ```
 
 Edit the Avahi configuration
@@ -202,16 +208,7 @@ PasswordAuthentication no
 
 ## Set Uyuni up in a container
 
-Inside the VM, add the repository for `uyuni-tools`, then install `mgradm`:
-
-```sh
-$ zypper ar https://download.opensuse.org/repositories/systemsmanagement:/Uyuni:/Stable:/ContainerUtils/openSUSE_Leap_Micro_5.5/ uyuni-container-utils
-$ transactional-update pkg install mgradm
-$ transactional-update --continue pkg install mgrctl
-$ reboot
-```
-
-After the reboot, install the product. Make sure to use the FQDN you configured earlier.  
+Install the product, making sure to use the FQDN you configured earlier.  
 
 ```sh
 $ mgradm install podman server.local
