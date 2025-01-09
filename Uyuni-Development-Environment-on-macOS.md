@@ -117,10 +117,10 @@ $ SUSEConnect -e <YOUR_SCC_EMAIL> -r <REGISTRATION_CODE>
 We use [Avahi](https://www.avahi.org/) for DNS and [`uyuni-tools`](https://github.com/uyuni-project/uyuni-tools) which provides a set of admin tools.  
 
 ```sh
-$ transactional-update -n pkg install avahi
+$ transactional-update pkg install avahi
 
 $ zypper ar https://download.opensuse.org/repositories/systemsmanagement:/Uyuni:/Stable:/ContainerUtils/openSUSE_Leap_Micro_5.5/ uyuni-container-utils
-$ transactional-update -n --continue pkg install mgradm mgrctl
+$ transactional-update --continue pkg install mgradm mgrctl
 $ reboot
 ```
 
