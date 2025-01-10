@@ -6,7 +6,7 @@ Xcode command line tools and [Homebrew](https://brew.sh/) are used for tooling d
 
 - Install Xcode command line tools
     - Open Terminal and run `$ xcode-select --install`. If the service times out, you can also download the tools from [the Apple Developer portal](https://developer.apple.com/download/more/?name=for%20Xcode).
-    - Once done, run `$ sudo xcodebuild -license` to accept the license agreement neither one of us read.
+    - Once done, run `$ sudo xcodebuild -license` to accept the license agreement.
 - Download and install [Homebrew](https://brew.sh/)
 - Download and install [VMware Fusion](https://www.vmware.com/products/fusion.html)  
 
