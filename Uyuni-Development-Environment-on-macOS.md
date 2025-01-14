@@ -167,6 +167,7 @@ networks: files mdns dns
 Enable Avahi and start it up:
 ```
 $ systemctl enable avahi-daemon
+$ systemctl stop avahi-daemon
 $ systemctl start avahi-daemon
 ```
 
