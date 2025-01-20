@@ -102,3 +102,4 @@ Discussion topics that can become RFC in the future.
 # Promo
 - [[Uyuni Community Hours]]
 - [[Presentations]]
+- [[Social media]]
