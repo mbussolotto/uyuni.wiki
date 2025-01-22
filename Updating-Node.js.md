@@ -7,7 +7,7 @@ Shortly, **DO** update to Node 10.x, 12.x, 14.x etc. Do **NOT** update to 11.x, 
 To update Node, copy the below checklist to a new issue. When all the checklist items are done, the update is done.
 
 ```
-If you update this checklist, please be sure to update [checklist template](https://github.com/uyuni-project/uyuni/wiki/Updating-Node.js/_edit) too.
+If you update this checklist, please be sure to update [the checklist template](https://github.com/uyuni-project/uyuni/wiki/Updating-Node.js/_edit) too.
 
 ---
 
