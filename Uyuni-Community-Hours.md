@@ -13,6 +13,7 @@ Invitations are sent to the [announce](https://lists.opensuse.org/archives/list/
 
 - SLES to SLES for SAP Migration (Michael)
 - Python API authentication using Uyuni credentials (Ricardo)
+- Adding Saline to Uyuni deployment (Victor)
 
 # Past editions
 
