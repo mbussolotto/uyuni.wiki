@@ -11,7 +11,6 @@ Invitations are sent to the [announce](https://lists.opensuse.org/archives/list/
 # Next editions
 ## Agenda for 2025.01.30
 
-- Installing Uyuni on Kubernetes the native way (Cédric)
 - SLES to SLES for SAP Migration (Michael)
 
 # Past editions
