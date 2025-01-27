@@ -12,7 +12,7 @@ Invitations are sent to the [announce](https://lists.opensuse.org/archives/list/
 ## Agenda for 2025.01.30
 
 - SLES to SLES for SAP Migration (Michael)
-- Python API authentication using SUSE Multi-linux Manager credentials (Ricardo)
+- Python API authentication using Uyuni credentials (Ricardo)
 
 # Past editions
 
