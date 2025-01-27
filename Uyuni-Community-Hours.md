@@ -11,6 +11,7 @@ Invitations are sent to the [announce](https://lists.opensuse.org/archives/list/
 # Next editions
 ## Agenda for 2025.01.30
 
+- Uyuni 2024.12. What is new? (Raúl)
 - SLES to SLES for SAP Migration (Michael)
 - Python API authentication using Uyuni credentials (Ricardo)
 - Adding Saline to Uyuni deployment (Victor)
