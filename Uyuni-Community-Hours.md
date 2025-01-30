@@ -9,6 +9,12 @@ The latest developments around Uyuni are presented and the community can ask que
 Invitations are sent to the [announce](https://lists.opensuse.org/archives/list/announce@lists.uyuni-project.org/) mailing list.
 
 # Next editions
+## Agenda for 2025.02.27
+
+- 
+
+# Past editions
+
 ## Agenda for 2025.01.30
 
 - Uyuni 2024.12. What is new? (Raúl)
@@ -16,7 +22,7 @@ Invitations are sent to the [announce](https://lists.opensuse.org/archives/list/
 - Python API authentication using Uyuni credentials (Ricardo)
 - Adding Saline to Uyuni deployment (Victor)
 
-# Past editions
+Recording: [YouTube](https://youtu.be/lGW6XdfpoD8)
 
 ## Agenda for 2024.11.28
 - Uyuni 2024.10: Security Update (Raúl)
