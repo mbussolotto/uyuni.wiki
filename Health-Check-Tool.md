@@ -15,3 +15,44 @@ Because Health Check is disconnected from a live Uyuni or SUSE Linux Manager nod
 - Take a new support config
 - Reprovision the Health Check tool
 
+## Architecture
+
+Health Check tool consists of the following parts:
+
+- *Loki* - a time-series database for Promtail.
+- *Promtail* - a log parser that parses logs from a support config, and saves it in Loki. 
+- *Supportconfig-exporter* - a config parser that contains HTTP server for parsed configs.
+- *Grafana* - a visualization layer.
+- Manager - code that starts and stops the tool.
+
+<img src="https://github.com/user-attachments/assets/3bfa1c7c-77ac-4589-b616-c70dcb56a6c5" width="80%" />
+
+<details>
+  <summary>Source Code for Diagram</summary>
+<pre>
+graph LR
+    subgraph "Containers"
+        promtail["Promptail"] --> loki["Loki"]
+        grafana["Grafana"] --> loki
+        grafana --> supportconfig-exporter["supportconfig-exporter"]
+    end
+    subgraph "filesystem"
+      supportconfig["supportconfig directory"] --> promtail
+      supportconfig --> supportconfig-exporter
+    end
+    user["User"] --> grafana
+</pre>
+</details>
+
+Currently, the tool uses the following ports:
+
+| Tool      |   External Port  |  Internal Port |
+|---------|:---------------:|:---------------:|
+|Grafana               |`3000`|`3000`|
+|Loki                  |`3100`|`3100`|
+|Promtail              |`9081`|`9081`|
+|supportconfig_exporter|`9000`|`9000`|
+
+
+> [!CAUTION]
+> All ports bind to all network interfaces, and expose potentially sensitive data.
