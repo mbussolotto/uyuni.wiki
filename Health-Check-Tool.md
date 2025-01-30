@@ -85,4 +85,13 @@ $ health-check --supportconfig_path /tmp/supportconfig \
   --since 365 run
 ```
 
+### Navigating Grafana
+
 When Health Check finishes deploying the Health Check tool, open `localhost:3000` in your web browser to see the Grafana interface.
+
+> [!NOTE]
+> If you need to log in, use the `admin:admin` user and password credentials.
+
+In the left `Home` menu, click **Dashboards**, then click **Supportconfig with Logs**. This is a pre-provisioned dashboard that contains data about logs, errors, and configuration parsed from the provided supportconfig directory.
+
+If you see any alerts firing, click **View alert rule** next to the alert, then click **Details**. Alerts typically have a summary that explains why the alert is firing.  
