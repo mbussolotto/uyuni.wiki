@@ -94,4 +94,55 @@ When Health Check finishes deploying the Health Check tool, open `localhost:3000
 
 In the left `Home` menu, click **Dashboards**, then click **Supportconfig with Logs**. This is a pre-provisioned dashboard that contains data about logs, errors, and configuration parsed from the provided supportconfig directory.
 
-If you see any alerts firing, click **View alert rule** next to the alert, then click **Details**. Alerts typically have a summary that explains why the alert is firing.  
+If you see any alerts firing, click **View alert rule** next to the alert, then click **Details**. Alerts typically have a summary that explains why the alert is firing.
+
+## FAQ and Troubleshooting
+
+### I don't see any logs in Grafana
+
+There are multiple causes for this issue, for example:
+
+- Promptail hasn't finished parsing the logs yet.
+- Grafana hasn't finished streaming the logs from Loki yet.
+- Grafana has a time window that filters log errors, for example most errors happened with a year-old timestamp and you are looking at a time window of 6 months.
+- There are no logs with error or warning in the supportconfig.
+- There is a bug in our collecting or filtering mechanisms.
+
+> [!NOTE]
+> Promptail only parses log files specific to Uyuni and MLM, such as Salt logs, HTTPd logs, MLM-specific logs, and similar.
+> Promptail does **not** parse all log files. For example, journalctl logs are not parsed.
+> It is possible the system is experiencing errors even when Grafana shows no errors.
+
+If you have ruled out all of the problems and an error you found in supportconfig is not displayed in Grafana when you believe it should be, please create an [issue](https://github.com/uyuni-project/uyuni/issues).
+
+### Health Check consumes too much system resources
+
+This is a known problem. There are several possible resource-intensive parts of Health Check. Use the `podman stats` command to verify which part of Health Check is the most resource intensive, for example:
+
+```
+$ podman stats --format "{{.Name}}\t{{.MemUsage}}\t{{.AVGCPU}}"
+health-check-grafana			0B / 32.35GB	0.98%
+health_check_loki			0B / 32.35GB	11.95%
+health_check_supportconfig_exporter	0B / 32.35GB	0.04%
+...output omitted...
+```
+
+#### Promtail
+
+Currently, Promtail [contains a memory leak](https://github.com/grafana/loki/issues/8054) that eventually requires restart of the Promtail container.
+
+To work around this problem, after you start seeing logs and other data from the time frame in which you are interested, you can stop the Promtail container:
+
+```
+$ podman stop health_check_promtail
+```
+
+You can start the container at a later date if you need Promtail to resume parsing logs:
+
+```
+$ podman start health_check_promtail
+```
+
+### Grafana
+
+Grafana can be CPU-intensive due to the number of operations and alerts it uses. Currently, Grafana spawns around `22` threads, which might cause problems on some machines. There is no workaround as of yet.
