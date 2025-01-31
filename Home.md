@@ -60,6 +60,7 @@ Welcome to the Uyuni wiki!
 
 ## Enablement
 
+* [[Health Check tool|Health-Check-Tool]]
 * [[New operating system enablement]]
 * [[Next candidate operating systems]]
 * [CIS End of Support Software List](https://www.cisecurity.org/blog/end-of-support-software-report-list-2/)
