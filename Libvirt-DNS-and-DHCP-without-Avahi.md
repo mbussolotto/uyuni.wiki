@@ -110,7 +110,9 @@ And now you will need to destroy and start again your network:
 $ sudo virsh net-destroy default && virsh net-start default
 ```
 
-### Configuring NetworkManager
+## Configuring NetworkManager
+
+### With dnsmasq
 
 If you are using NetworkManager, tell it to control dnsmasq:
 
@@ -127,6 +129,18 @@ But only for the `home.lab` domain:
 $ sudo vi /etc/NetworkManager/dnsmasq.d/libvirt_dnsmasq.conf 
 server=/home.lab/192.168.122.1
 ```
+
+### With systemd-resolved
+
+Create the `/etc/systemd/resolved.conf.d/libvirt-default.conf` file with the following content
+
+```
+[Resolve]
+DNS=192.168.122.1
+Domains=~lab
+```
+
+Restart systemd-resolved with `systemctl restart systemd-resolved` and profit.
 
 ## Alternative: no NetworkManager
 
