@@ -99,7 +99,6 @@ ant -f manager-build.xml checkstyle
 Then, you can deploy Java code with:
 
 ```console
-$> cd java
 $> ant -f manager-build.xml refresh-branding-jar refresh-branding-jar deploy  -Ddeploy.host=<HOSTNAME> -Ddeploy.mode=remote-container restart-tomcat restart-taskomatic
 ```
 
@@ -125,14 +124,13 @@ You dont need to build java if you make a modification only on css/frontend code
 
 All [Frontend Prerequisites](https://github.com/uyuni-project/uyuni/wiki/Frontend-Development-Environment#prerequisites) should be checked before deploy.
 ``` console
-$> cd java
 $> ant -f manager-build.xml refresh-branding-jar deploy-static-resources -Ddeploy.host=<HOSTNAME> -Ddeploy.mode=remote-container
 ```
 
 If you have Javascript/Node.js errors:
 
 ```console
-$> cd web/html/src
+$> cd <path_to_spacewalk>/web/html/src
 $> yarn install
 ```
 
@@ -142,7 +140,7 @@ When you have changes in the salt states, grains, modules, beacons, etc. in suse
 you can deploy them also directly into the container.
 
 ``` console
-$> cd java
+$> cd <path_to_spacewalk>/java
 $> ant -f manager-build.xml deploy-salt-files -Ddeploy.host=<HOSTNAME> -Ddeploy.mode=remote-container
 ```
 
@@ -176,14 +174,14 @@ You dont need to build java if you make a modification only on css/frontend code
 
 All [Frontend Prerequisites](https://github.com/uyuni-project/uyuni/wiki/Frontend-Development-Environment#prerequisites) should be checked before deploy.
 ``` console
-cd java
+cd <path_to_spacewalk>/java
 ant -f manager-build.xml refresh-branding-jar deploy-static-resources -Ddeploy.host=mysuma-devhead.tf.local
 ```
 
 If you have Javascript/Node.js errors:
 
 ```console
-cd web/html/src
+cd <path_to_spacewalk>/web/html/src
 yarn install
 ```
 
