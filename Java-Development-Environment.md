@@ -89,45 +89,6 @@ Compile a first version of the branding jar:
 ___
 ### Deploying Java code or CSS to a remote Container
 
-Before you can deploy to a remote machine into a podman Container, you need to setup a podman remote connection.
-
-``` console
-$> ssh-copy-id root@container-host.domain.top
-
-$> podman system connection add dev ssh://root@container-host.domain.top
-```
-
-This create a connection named `dev` which can be used for mgrctl commands.
-
-Check that the connection works, for example:
-
-```
-$> CONTAINER_CONNECTION=dev podman ps
-```
-
-If you receive an error, verify if the container host VM has SELinux enabled:
-
-```
-ssh root@container-host.domain.top getenforce
-Permissive
-```
-
-If the SELinux is set to `Enforcing`, that might cause issues when using Podman socket remotely.
-You can edit the `/etc/sysconfig/selinux-policy` to permanently disable SELinux (reboot after editing the file).
-Alternatively, you can disable SELinux until reboot by using:
-
-```
-ssh root@container-host.domain.top setenforce 0
-```
-
-You also need to install `mgrctl` from Uyuni Container Utils:
-
-```console
-$> zypper ar -f https://download.opensuse.org/repositories/systemsmanagement:/Uyuni:/Stable:/ContainerUtils/openSUSE_Leap_15.5/ uyuni-container-utils
-$> zypper in mgrctl
-```
-Check https://download.opensuse.org/repositories/systemsmanagement:/Uyuni:/Stable:/ContainerUtils/ for other OSes
-
 Before deploy to test server, run ant checkstyle
 ``` console
 cd <path_to_spacewalk>/java
@@ -138,17 +99,19 @@ ant -f manager-build.xml checkstyle
 Then, you can deploy Java code with:
 
 ```console
-$> CONTAINER_CONNECTION=dev ant -f manager-build.xml refresh-branding-jar deploy-restart-container
+$> cd java
+$> ant -f manager-build.xml refresh-branding-jar refresh-branding-jar deploy  -Ddeploy.host=<HOSTNAME> -Ddeploy.mode=remote-container restart-tomcat restart-taskomatic
 ```
 
 Running that will compile the sources, generate a build/webapp directory, copy it over to the virtual machine, make some additional configuration and restart relevant services.
 
 You might want to monitor different logfiles. To do that you need to open a terminal connection to the container:
 ```console
-$> CONTAINER_CONNECTION=dev mgrctl term
-CONTAINER> tail -f /var/log/rhn/rhn_web_ui.log
+$> ssh <HOSTNAME>
+$> mgrctl term
+$> tail -f /var/log/rhn/rhn_web_ui.log
 ```
-The following logfiles might be of interrest as well:
+The following logfiles might be of interest as well:
 
         tail -f /var/log/tomcat6/catalina.out
         tail -f /var/log/rhn/rhn_taskomatic_daemon.log
@@ -162,14 +125,14 @@ You dont need to build java if you make a modification only on css/frontend code
 
 All [Frontend Prerequisites](https://github.com/uyuni-project/uyuni/wiki/Frontend-Development-Environment#prerequisites) should be checked before deploy.
 ``` console
-$> cd spacewalk/java
-$> CONTAINER_CONNECTION=dev ant -f manager-build.xml refresh-branding-jar deploy-static-resources-container
+$> cd java
+$> ant -f manager-build.xml refresh-branding-jar deploy-static-resources -Ddeploy.host=<HOSTNAME> -Ddeploy.mode=remote-container
 ```
 
 If you have Javascript/Node.js errors:
 
 ```console
-$> cd spacewalk
+$> cd web/html/src
 $> yarn install
 ```
 
@@ -179,8 +142,8 @@ When you have changes in the salt states, grains, modules, beacons, etc. in suse
 you can deploy them also directly into the container.
 
 ``` console
-$> cd spacewalk/java
-$> CONTAINER_CONNECTION=dev ant -f manager-build.xml deploy-salt-files-container
+$> cd java
+$> ant -f manager-build.xml deploy-salt-files -Ddeploy.host=<HOSTNAME> -Ddeploy.mode=remote-container
 ```
 
 
@@ -213,14 +176,14 @@ You dont need to build java if you make a modification only on css/frontend code
 
 All [Frontend Prerequisites](https://github.com/uyuni-project/uyuni/wiki/Frontend-Development-Environment#prerequisites) should be checked before deploy.
 ``` console
-cd spacewalk/java
+cd java
 ant -f manager-build.xml refresh-branding-jar deploy-static-resources -Ddeploy.host=mysuma-devhead.tf.local
 ```
 
 If you have Javascript/Node.js errors:
 
 ```console
-cd spacewalk
+cd web/html/src
 yarn install
 ```
 
