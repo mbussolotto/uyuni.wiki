@@ -19,7 +19,7 @@ If you update this checklist, please be sure to update [the checklist template](
  - [ ] Update `engines.node` in [`susemanager-frontend/package.json`](https://github.com/uyuni-project/uyuni/blob/master/susemanager-frontend/package.json)
  - [ ] Update `node-version` in [all workflows in `.github/workflows` that require it](https://github.com/uyuni-project/uyuni/search?q=node-version)
  - [ ] Update Almalinux project config in [the project configuration in `systemsmanagement:Uyuni:Master`](https://build.opensuse.org/projects/systemsmanagement:Uyuni:Master/prjconf) to use the desired module stream for nodejs.
- - [ ] Check that the right nodejs package is in the [`systemsmanagement:Uyuni:Master:Docker/uyuni-push-to-obs container`](https://build.opensuse.org/package/show/systemsmanagement:Uyuni:Master:Docker/uyuni-push-to-obs). If not, change the Dockerfile to force the installation of the right package.
- - [ ] Same thing for [`Devel:Galaxy:Manager:4.3:Docker/suma-push-to-obs`](https://build.suse.de/package/show/Devel:Galaxy:Manager:4.3:Docker/suma-push-to-obs) and any newer versions if applicable.
+ - [ ] Update the `npm` package in the [`systemsmanagement:Uyuni:Master:Docker/uyuni-push-to-obs` Dockerfile](https://build.opensuse.org/package/show/systemsmanagement:Uyuni:Master:Docker/uyuni-push-to-obs)  
+ - [ ] Update the `npm` package in the [`Devel:Galaxy:Manager:4.3:Docker/suma-push-to-obs` Dockerfile](https://build.suse.de/package/show/Devel:Galaxy:Manager:4.3:Docker/suma-push-to-obs) and any newer versions if applicable  
  - [ ] Backport the changes where necessary
 ```
