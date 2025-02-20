@@ -12,7 +12,8 @@ Invitations are sent to the [announce](https://lists.opensuse.org/archives/list/
 ## Agenda for 2025.02.27
 
 - Simplified Proxy onboarding (Ricardo Mestre)
--
+- Hack Week: Migrate to Maven (Thomas Florio)
+
 
 
 # Past editions
