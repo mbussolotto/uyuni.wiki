@@ -13,6 +13,7 @@ Invitations are sent to the [announce](https://lists.opensuse.org/archives/list/
 
 - Simplified Proxy onboarding (Ricardo Mestre)
 - Hack Week: Migrate to Maven (Thomas Florio)
+- Kubernetes & setup: what is changing (Cédric Bosdonnat)
 
 
 
