@@ -11,7 +11,7 @@ If you update this checklist, please be sure to update [the checklist template](
 
 ---
 
- - [ ] Write down what versions are going to need the backport:  
+ - [ ] Write down what branches need this:  
  - [ ] Test locally
    - [ ] Ensure you're running the version you want to upgrade to: `node --version`
    - [ ] Delete all frontend dependencies: `rm -rf web/html/src/node_modules/`
