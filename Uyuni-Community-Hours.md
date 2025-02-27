@@ -11,7 +11,7 @@ Invitations are sent to the [announce](https://lists.opensuse.org/archives/list/
 # Next editions
 ## Agenda for 2025.02.27
 
-- Uyuni: What's next? (Raúl)
+- Uyuni 2025.0x: What’s next? (Raúl)
 - Simplified Proxy onboarding (Ricardo)
 - Kubernetes & setup: what is changing (Cédric)
 - Hack Week: Migrate to Maven (Thomas)
