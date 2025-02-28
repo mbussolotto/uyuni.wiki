@@ -9,6 +9,13 @@ The latest developments around Uyuni are presented and the community can ask que
 Invitations are sent to the [announce](https://lists.opensuse.org/archives/list/announce@lists.uyuni-project.org/) mailing list.
 
 # Next editions
+
+## Agenda for 2025.03.27
+
+- 
+
+# Past editions
+
 ## Agenda for 2025.02.27
 
 - Uyuni 2025.0x: What’s next? (Raúl)
@@ -16,9 +23,7 @@ Invitations are sent to the [announce](https://lists.opensuse.org/archives/list/
 - Kubernetes & setup: what is changing (Cédric)
 - Hack Week: Migrate to Maven (Thomas)
 
-
-
-# Past editions
+Recording: [YouTube](https://youtu.be/lGW6XdfpoD8)
 
 ## Agenda for 2025.01.30
 
