@@ -72,8 +72,7 @@ To start the tool, first generate a supportconfig from your Uyuni or MLM server,
 Then, use the `start` command to start the Health Check tool:
 
 ```
-$ mgr-health-check --supportconfig_path /tmp/supportconfig \
-  start
+$ mgr-health-check -s /tmp/supportconfig start
 ```
 
 The previous command configures Grafana to filter logs from the past 7 days by default. Use the `--since` parameter to modify the default time window.
@@ -81,8 +80,26 @@ The previous command configures Grafana to filter logs from the past 7 days by d
 The following command configures the default Grafana window to one year:
 
 ```
-$ mgr-health-check --supportconfig_path /tmp/supportconfig \
-  --since 365 start
+$ mgr-health-check -s /tmp/supportconfig --since 365 start
+```
+
+See the full help:
+
+```
+$ mgr-health-check --help
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+┃                                 Health Check                                 ┃
+┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛
+Usage: mgr-health-check [OPTIONS] COMMAND [ARGS]...
+
+Options:
+  -s, --supportconfig_path TEXT  Path to supportconfig path as the data source
+  -v, --verbose                  Show more stdout, including image building
+  --help                         Show this message and exit.
+
+Commands:
+  start  Start execution of Health Check
+  stop   Stop execution of Health Check and clean containers
 ```
 
 ### Navigating Grafana
