@@ -69,11 +69,11 @@ To start the tool, first generate a supportconfig from your Uyuni or MLM server,
 > The Health Check tool requires the MLM supportconfig plugin for a large part of its functionality.
 > Ensure you have installed the MLM supportconfig plugin before generating the supportconfig.
 
-Then, use the `run` command to start the Health Check tool:
+Then, use the `start` command to start the Health Check tool:
 
 ```
-$ health-check --supportconfig_path /tmp/supportconfig \
-  run
+$ mgr-health-check --supportconfig_path /tmp/supportconfig \
+  start
 ```
 
 The previous command configures Grafana to filter logs from the past 7 days by default. Use the `--since` parameter to modify the default time window.
@@ -81,8 +81,8 @@ The previous command configures Grafana to filter logs from the past 7 days by d
 The following command configures the default Grafana window to one year:
 
 ```
-$ health-check --supportconfig_path /tmp/supportconfig \
-  --since 365 run
+$ mgr-health-check --supportconfig_path /tmp/supportconfig \
+  --since 365 start
 ```
 
 ### Navigating Grafana
