@@ -12,7 +12,7 @@ Invitations are sent to the [announce](https://lists.opensuse.org/archives/list/
 
 ## Agenda for 2025.03.27
 
-- 
+- Uyuni SonarCloud error reduction (Carlo)
 
 # Past editions
 
