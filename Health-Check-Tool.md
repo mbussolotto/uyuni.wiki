@@ -159,7 +159,3 @@ You can start the container at a later date if you need Promtail to resume parsi
 ```
 $ podman start health_check_promtail
 ```
-
-#### Grafana Resource Consumption
-
-Grafana can be CPU-intensive due to the number of operations and alerts it uses. Currently, Grafana spawns around `22` threads, which might cause problems on some machines. There is no workaround as of yet.
