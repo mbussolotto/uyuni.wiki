@@ -2,7 +2,10 @@
 
 ## Introducing Health Check Tool
 
-Health Check is a tool based on the [Link to Health Check RFC](https://github.com/uyuni-project/uyuni-rfc/blob/master/accepted/00101-health-check-tool.md). Currently, the tool is in the phase of **disconnected solution**. This means that the tool takes a [Documentation about what is supportconfig](https://documentation.suse.com/smart/systems-management/html/supportconfig/index.html) as an input.
+Health Check is a tool based on the [_A Health Check tool for Uyuni_](https://github.com/uyuni-project/uyuni-rfc/blob/master/accepted/00101-health-check-tool.md) RFC. 
+
+## **Disconnected setup**. 
+The tool takes a [supportconfig](https://documentation.suse.com/smart/systems-management/html/supportconfig/index.html) as an input, reflecting the state of the Uyuni server at a certain point in time. This helps engineers and supporters to analyse and debug issues. 
 
 Based on the supportconfig, use Health Check to:
 
