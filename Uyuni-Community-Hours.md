@@ -23,7 +23,7 @@ Invitations are sent to the [announce](https://lists.opensuse.org/archives/list/
 - Kubernetes & setup: what is changing (Cédric)
 - Hack Week: Migrate to Maven (Thomas)
 
-Recording: [YouTube](https://youtu.be/lGW6XdfpoD8)
+Recording: [YouTube](https://youtu.be/Vo6d7fhhFd8)
 
 ## Agenda for 2025.01.30
 
