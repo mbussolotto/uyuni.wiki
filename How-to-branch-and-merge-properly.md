@@ -4,7 +4,7 @@
 - Try to make an extra effort to keep one commit per (unrelated) change
 - Try to make an extra effort to use a good commit message
 - Please rebase at least once when you are close to merge time
-- Consider [squashing](https://www.cloudbees.com/blog/git-squash-how-to-condense-your-commit-history) your commits:
+- Consider [squashing](https://github.com/uyuni-project/uyuni/wiki/How-to-automatically-squash-Git-commits) your commits:
   - Following a myriad commits with slight changes, especially when commit 3 partially modifies commit 1, is hard
   - Combine all related commits that implement sensible and easy-to-understand changes in one commit
   - But do not squash all your changes together! Only when it makes sense
