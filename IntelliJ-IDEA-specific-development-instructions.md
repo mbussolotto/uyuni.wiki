@@ -94,6 +94,41 @@ These are recommended IDE settings that help respecting style guidelines indepen
  - disabling "star imports": click on *File* -> *Settings...* -> *Editor* -> *Code Style* -> *Java* -> *Imports* -> *Class count to use import with '&ast;'* -> 999 and *Names count to use static import with '&ast;'* -> 999
  - wrapping and braces: *Settings...* -> *Editor* -> *Code Style* -> *Java* -> *Wrapping and Braces*. Under *'try' statement* check *'catch' on new line* and *'finally' on new line*; under *'if' statement* check *'else' on new line*
 
+## SonarQube for IDE integration
+Preliminary step: create access token on SonarCloud
+* Go to SonarCloud Uyuni instance (https://sonarcloud.io/project/overview?id=uyuni-project_uyuni)
+* Log In with GitHub credentials, accept all settings
+* Go to: Account / My Account / Security
+* Generate Tokens:
+  * Enter token name: e.g. SonarCloudMyToken
+  * Generate Token
+  * Copy token value to clipboard (**WARNING: Make sure you copy it now and store it in a safe place, you won't be able to see it again!**)
+
+SonarQube for IDE installation in Intellij
+On Intellij:
+* File > Settings > Plugins
+  * Install SonarQube for IDE
+
+* File > Settings > Tools > SonarQube for IDE 
+  * Click on “+” 
+    * New Connection window
+	Enter connection name: e.g. Sonar Cloud Uyuni
+	Select SonarQube cloud
+	click Next
+
+    * Token: paste token value previously created on https://sonarcloud.io/
+        click Next
+    * Select uyuni-project organisation
+        click Next, Next, Create
+    * On main window, click Apply
+
+* File > Settings > Tools > SonarQube for IDE > Project Settings
+  * Check box: Bind project to SonarQube (server, Cloud)
+  * Connection: choose “Sonar Cloud Uyuni” connection
+  * Project key: choose “uyuni-project_uyuni”
+  * Confirm
+
+
 ## Faster deployments via `manager-build.xml`
  - change the output directory to enable quick `manager-build.xml` deploys:
    - click on *File* -> *Project Structure...* -> *Modules* -> `code` -> *Paths*, click on *Use module compile output path* and set:
