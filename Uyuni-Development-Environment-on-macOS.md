@@ -14,7 +14,7 @@ After VMWare Fusion is installed, give it escalated security permissions. Open S
 
 ## Host tooling
 
-Download and install [JDK 11](https://www.oracle.com/java/technologies/javase-jdk11-downloads.html).
+Download and install [JDK 17](https://www.oracle.com/java/technologies/javase-jdk17-downloads.html).
 
 Install Python, Ant, RPM and [`rpm2cpio`](https://formulae.brew.sh/formula/rpm2cpio):
 ```
