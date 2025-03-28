@@ -10,12 +10,18 @@ Invitations are sent to the [announce](https://lists.opensuse.org/archives/list/
 
 # Next editions
 
+## Agenda for 2025.0x.yy
+
+-
+
+# Past editions
+
 ## Agenda for 2025.03.27
 
 - VEX Consumption in Uyuni (Pablo)
 - Uyuni SonarCloud error reduction (Carlo)
 
-# Past editions
+Recording: [YouTube](https://youtu.be/Qbk0j1o6dk8)
 
 ## Agenda for 2025.02.27
 
