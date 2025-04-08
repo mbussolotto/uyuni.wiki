@@ -15,17 +15,12 @@ In doubt? Just ask.
 
 ### tl;dr
 
- - Multiple commits? Pull target branch, rebase PR branch, push, click **"Create a merge commit"**
- - Single commit? Use **"Rebase and Merge"**
- - **Only if the PR author is the same person merging the PR:**
-
-   Just want to squash all commits into one? Use **"Squash and Merge"**
-
-In doubt? Use `gitk` to take a look.
+Pull target branch, rebase PR branch, push, click **"Create a merge commit"**
 
 ### Reasoning
- - if we need to merge a single commit, or commits which can be squashed into one single commit (ie. cases in which history is very limited or irrelevant), we do not want an extra merge commit
- - otherwise, we want:
+
+- Because we enforce commit signatures, the other merge options are disabled ("Squash and Merge", "Rebase and Merge") as they break the signatures because commits added by GitHub are added.
+- This means we want:
    - the topic branch to be rebased to the latest branch we are merging into (`master`, `4.0`, etc.) in order to simplify history and help `git bisect` to work better
    - the merge to happen in "non-fast-forward" mode, that is retaining the merge commit. Difference is explained below:
 
