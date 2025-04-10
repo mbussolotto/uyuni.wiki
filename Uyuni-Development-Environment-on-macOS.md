@@ -106,7 +106,9 @@ If you use SSH, you might need to [disable locale forwarding for SSH](https://gi
 
 ## Register your system with SCC
 
-If you're using SLE Micro, you **must** register your system. You can get the product key from SCC under My Organizations → Organization → Subscriptions, search for `micro` and then copy the Registration Code for the architecture you're using.
+If you're using SLE Micro, you **must** register your system. If you work at SUSE, you can get the product key from Okta → SUSE Okta B2C → SUSE Customer Center. In SCC, go My Organizations → Organization → Subscriptions, search for `micro` and then copy the Registration Code for the architecture you're using.
+
+If you didn't enter the credentials during the initial setup, you can later provide them from the terminal.
 
 ```sh
 $ SUSEConnect -e <YOUR_SCC_EMAIL> -r <REGISTRATION_CODE>
