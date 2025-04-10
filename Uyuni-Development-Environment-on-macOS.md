@@ -87,6 +87,7 @@ The below steps are written referencing SLE Micro, but should carry over cleanly
   - For a client and a minion: at least 1 processor core, at least 2GB memory
 - Open the Advanced settings pane, turn on Disable Side Channel Mitigations
 - Open Hard Disk and increase the disk size, at least 400GB dynamically allocated for a server
+- Set the network to Bridged
 - Start the VM
 
 **Handy tip:** VMware Fusion captures your mouse and keyboard by default, the key combination to break out is <kbd>cmd</kbd> + <kbd>ctrl</kbd>.
