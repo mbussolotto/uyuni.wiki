@@ -70,9 +70,9 @@ brew install ant python rpm rsync
 
 Then you can install obs-to-maven via pip:
 ```
-wget https://github.com/uyuni-project/obs-to-maven/archive/refs/tags/v1.1.0.tar.gz
-tar xvf v1.1.0.tar.gz
-cd obs-to-maven-1.1.0
+wget https://github.com/uyuni-project/obs-to-maven/archive/refs/tags/v1.1.1.tar.gz
+tar xvf v1.1.1.tar.gz
+cd obs-to-maven-1.1.1
 pip3.9 install .
 ```
 
