@@ -142,13 +142,6 @@ transactional-update pkg install mgradm mgrctl avahi nss-mdns
 reboot
 ```
 
-Enable Avahi and start it up:
-```
-systemctl enable avahi-daemon
-systemctl stop avahi-daemon
-systemctl start avahi-daemon
-```
-
 Run a status check and confirm the host name is configured as expected (should be `server.local`):
 ```
 $ systemctl status avahi-daemon
