@@ -85,8 +85,8 @@ The below steps are written referencing SLE Micro, but should carry over cleanly
 - Open the Processors & Memory settings pane and update the specs. See [Hardware Requirements in the docs](https://documentation.suse.com/suma/4.3/en/suse-manager/installation-and-upgrade/hardware-requirements.html) for recommended minimal values.  
   - For a server: at least 2 processor cores, at least 4GB memory for a server
   - For a client and a minion: at least 1 processor core, at least 2GB memory
-  - Open Hard Disk and increase the disk size, at least 400GB dynamically allocated for a server
-  - Start the VM
+- Open Hard Disk and increase the disk size, at least 400GB dynamically allocated for a server
+- Start the VM
 
 **Handy tip:** VMware Fusion captures your mouse and keyboard by default, the key combination to break out is <kbd>cmd</kbd> + <kbd>ctrl</kbd>.
 
