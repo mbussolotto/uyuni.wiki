@@ -85,10 +85,8 @@ The below steps are written referencing SLE Micro, but should carry over cleanly
 - Open the Processors & Memory settings pane and update the specs. See [Hardware Requirements in the docs](https://documentation.suse.com/suma/4.3/en/suse-manager/installation-and-upgrade/hardware-requirements.html) for recommended minimal values.  
   - For a server: at least 2 processor cores, at least 4GB memory for a server
   - For a client and a minion: at least 1 processor core, at least 2GB memory
-- Open the Advanced settings pane, turn on Disable Side Channel Mitigations
-- Open Hard Disk and increase the disk size, at least 400GB dynamically allocated for a server
-- Set the network to Bridged
-- Start the VM
+  - Open Hard Disk and increase the disk size, at least 400GB dynamically allocated for a server
+  - Start the VM
 
 **Handy tip:** VMware Fusion captures your mouse and keyboard by default, the key combination to break out is <kbd>cmd</kbd> + <kbd>ctrl</kbd>.
 
@@ -112,17 +110,7 @@ If you're using SLE Micro, you **must** register your system. If you work at SUS
 If you didn't enter the credentials during the initial setup, you can later provide them from the terminal.
 
 ```sh
-$ SUSEConnect -e <YOUR_SCC_EMAIL> -r <REGISTRATION_CODE>
-```
-
-## Install dependencies
-
-We use [Avahi](https://www.avahi.org/) for DNS and [`uyuni-tools`](https://github.com/uyuni-project/uyuni-tools) which provides a set of admin tools.  
-
-```sh
-$ zypper ar https://download.opensuse.org/repositories/systemsmanagement:/Uyuni:/Stable:/ContainerUtils/openSUSE_Leap_Micro_5.5/ uyuni-container-utils
-$ transactional-update pkg install mgradm mgrctl avahi
-$ reboot
+SUSEConnect -e <YOUR_SCC_EMAIL> -r <REGISTRATION_CODE>
 ```
 
 ## Give the VM a fully qualified domain name (FQDN)
@@ -130,48 +118,35 @@ $ reboot
 The server's FQDN is tied to the SSL certificate it uses to securely communicate with clients. Below we're going to configure the VM as `server.local`, if you want to use a different setup, change the values accordingly.  
 
 ```sh
-$ sysctl kernel.hostname=server
-$ echo "server" | sudo tee /etc/hostname
-$ echo -e ".local" | sudo tee -a /etc/mdns.allow
+sysctl kernel.hostname=server
+echo "server" | sudo tee /etc/hostname
+echo -e ".local" | sudo tee -a /etc/mdns.allow
+echo "127.0.0.1 server.local server localhost" > /etc/hosts
+hostnamectl set-hostname server.local
 ```
 
-Edit the Avahi configuration
-```
-$ vim /etc/avahi/avahi-daemon.conf
-```
+Check that it works:
 
-Uncomment and set the following fields as below:
 ```sh
-host-name=server
-domain-name=local 
-browse-domains=local
-
-use-ipv4=yes
-use-ipv6=yes
-allow-interfaces=eth0
-deny-interfaces=
-
-publish-hinfo=yes
-publish-workstation=yes
-publish-domain=yes
+hostname -f
+# Should return: server.local
 ```
 
-Edit the NSS configuration:
-```
-$ vim /etc/nsswitch.conf
-```
+## Install dependencies
 
-Uncomment and set the following fields as shown:
-```
-hosts: files mdns dns
-networks: files mdns dns
+We use [Avahi](https://www.avahi.org/) for multicast DNS and [`uyuni-tools`](https://github.com/uyuni-project/uyuni-tools) which provides a set of admin tools.  
+
+```sh
+zypper ar https://download.opensuse.org/repositories/systemsmanagement:/Uyuni:/Stable:/ContainerUtils/openSUSE_Leap_Micro_5.5/ uyuni-container-utils
+transactional-update pkg install mgradm mgrctl avahi nss-mdns
+reboot
 ```
 
 Enable Avahi and start it up:
 ```
-$ systemctl enable avahi-daemon
-$ systemctl stop avahi-daemon
-$ systemctl start avahi-daemon
+systemctl enable avahi-daemon
+systemctl stop avahi-daemon
+systemctl start avahi-daemon
 ```
 
 Run a status check and confirm the host name is configured as expected (should be `server.local`):
@@ -189,7 +164,7 @@ $ systemctl status avahi-daemon
 
 Confirm that everything works as expected by pinging the VM by its name **from the host**:
 ```
-$ ping server.local
+ping server.local
 ```
 
 If the daemon status is correct as shown above but you cannot ping the machine, firstly check whether you can ping the machine by the IP. If that doesn't work, make sure the VM network is set to Bridged Adapter and the firewall isn't blocking you. If you can ping the VM by IP but not by the hostname, try [flushing the DNS](https://osxdaily.com/2020/08/27/how-flush-dns-cache-macos-catalina-macos-big-sur/) on the host. If you're having trouble connecting after waking the host from sleep, restarting the Avahi daemon may help.
@@ -210,10 +185,10 @@ PasswordAuthentication no
 
 ## Set Uyuni up in a container
 
-Install the product, making sure to use the FQDN you configured earlier.  
+Install the product. If you run into installation issues, be sure to check `hostname -f` returns the correct FQDN.
 
 ```sh
-$ mgradm install podman server.local
+$ mgradm install podman
 ```
 
 After the setup is done, you should see the product login page at `https://server.local`.  
