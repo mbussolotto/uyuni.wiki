@@ -10,7 +10,7 @@ Invitations are sent to the [announce](https://lists.opensuse.org/archives/list/
 
 # Next editions
 
-## Agenda for 2025.0x.yy
+## Agenda for 2025.05.29
 
 -
 
