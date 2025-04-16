@@ -13,9 +13,9 @@ The packages need to be based on the latest Uyuni released version.
 For git packages from https://github.com/uyuni-project/uyuni:
 
 - Apply patches to the correct `Uyuni-XXXX.YY` branch
-- Tag there. Since the move of the product to containers, you will need to tag all the containers as well.
+- Tag there. Since the move of the product to containers, you will need to tag all the containers and helm charts as well (use the mock text `Image rebuilt to the newest version with updated dependencies` for that tagging).
 - Backport the changes and the tagging to `master` with a PR and the merge option (**don't use rebase or squash**)
-- Submit using https://ci.suse.de/view/Manager/view/Uyuni/job/uyuni-master-releng-2obs-patch/build?delay=0sec (make sure you check `wipe_project` and specify the packages to be submitted, including all the containers).
+- Submit using https://ci.suse.de/view/Manager/view/Uyuni/job/uyuni-master-releng-2obs-patch/build?delay=0sec (make sure you check `wipe_project` and specify the packages to be submitted, including all the containers and helm charts).
 
 For packages that don't come from https://github.com/uyuni-project/uyuni:
 
