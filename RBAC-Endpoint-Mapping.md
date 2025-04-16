@@ -35,9 +35,9 @@ If you think the endpoints you're adding deserves granularity of access control,
 
 Below are the most common 5 cases that require changes in RBAC data:
 
- 1. [I have a new page/feature](#1-i-have-a-new-page-feature)
- 2. [I made changes to an existing page/feature](#2-i-made-changes-to-an-existing-page-feature)
- 3. [I haven't changed any endpoint URLs](#3-i-havent-changed-my-endpoint-urls)
+ 1. [I have a new page/feature](#1-i-have-a-new-pagefeature)
+ 2. [I made changes to an existing page/feature](#2-i-made-changes-to-an-existing-pagefeature)
+ 3. [I haven't changed any endpoint URLs](#3-i-havent-changed-any-endpoint-urls)
  4. [I implemented a new API endpoint](#4-i-implemented-a-new-api-endpoint)
  5. [I have a special endpoint that doesn't require authentication](#5-i-have-a-special-endpoint-that-doesnt-require-authentication)
 
