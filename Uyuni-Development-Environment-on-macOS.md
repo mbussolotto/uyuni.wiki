@@ -75,8 +75,8 @@ $ brew install podman
 
 - Download the base OS ISO. If you have SSO access, you can use SCC via Okta → SUSE Okta B2C → SUSE Customer Center.  
 **NB! Check the docs for which specific OS version you need to use, not all versions are supported.**  
-  - For SUMA, use the SLE Micro self-install image
-  - For Uyuni, use the openSUSE Leap Micro self-install image
+  - [Uyuni docs for the requirements](https://www.uyuni-project.org/uyuni-docs/en/uyuni/installation-and-upgrade/uyuni-install-requirements.html#_server_requirements)  
+  - [SUSE Multi-Linux Manager docs for the requirements](https://documentation.suse.com/suma/5.0/en/suse-manager/installation-and-upgrade/hardware-requirements.html#server-hardware-requirements)  
 
 The below steps are written referencing SLE Micro, but should carry over cleanly to openSUSE Leap Micro.
 
