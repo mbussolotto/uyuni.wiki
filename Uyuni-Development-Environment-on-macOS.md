@@ -5,8 +5,8 @@ The below setup has been tested on macOS Catalina (10.15) through Ventura (13.3)
 Xcode command line tools and [Homebrew](https://brew.sh/) are used for tooling dependencies, while [VMware Fusion](https://www.vmware.com/products/fusion.html) is used for virtualization. Alternative setups are also possible, but are not addressed in this guide.  
 
 - Install Xcode command line tools
-    - Open Terminal and run `$ xcode-select --install`. If the service times out, you can also download the tools from [the Apple Developer portal](https://developer.apple.com/download/more/?name=for%20Xcode).
-    - Once done, run `$ sudo xcodebuild -license` to accept the license agreement.
+    - Open Terminal and run `xcode-select --install`. If the service times out, you can also download the tools from [the Apple Developer portal](https://developer.apple.com/download/more/?name=for%20Xcode).
+    - Once done, run `sudo xcodebuild -license` to accept the license agreement.
 - Download and install [Homebrew](https://brew.sh/)
 - Download and install [VMware Fusion](https://www.vmware.com/products/fusion.html)  
 
@@ -18,7 +18,7 @@ Download and install [JDK 17](https://www.oracle.com/java/technologies/javase-jd
 
 Install Python, Ant, RPM and [`rpm2cpio`](https://formulae.brew.sh/formula/rpm2cpio):
 ```
-$ brew install python ant rpm rpm2cpio
+brew install python ant rpm rpm2cpio
 ```
 
 In your `.bashrc` or equivalent, add or combine:  
@@ -33,23 +33,23 @@ Source your rc or relaunch your terminal session to ensure the environment is co
 Confirm you're using the Brew version of pip3, the command should be found in `/usr/local/bin`, not `/usr/bin`. If the latter is found instead, `PATH` is incorrectly configured.
 
 ```
-$ which pip3
-/usr/local/bin/pip3
+which pip3
+# /usr/local/bin/pip3
 ```
 
 Install yaml for Python:
 
 ```
-$ pip3 install PyYAML
+pip3 install PyYAML
 ```
 
 In a location of your choice, clone [`obs-to-maven`](https://github.com/uyuni-project/obs-to-maven/), and then add it to `$PATH`:
 ```
-$ cd ~/Repositories
-$ git clone git@github.com:uyuni-project/obs-to-maven.git
-$ cd obs-to-maven
-$ pip3 install setuptools
-$ pip3 install .
+cd ~/Repositories
+git clone git@github.com:uyuni-project/obs-to-maven.git
+cd obs-to-maven
+pip3 install setuptools
+pip3 install .
 ```
 Note: You can also run `python3 setup.py install` instead of `pip3 install .` to install the `obs-to-maven` setup after installing `setuptools`.
 
@@ -68,7 +68,7 @@ Edit `obs-to-maven/obs_maven/core.py` and update the shebang to use Homebrew's P
 Install [Podman](https://podman.io/), we use it to communicate with remote containers.
 
 ```sh
-$ brew install podman
+brew install podman
 ```
 
 # Creating a virtual machine
@@ -144,15 +144,15 @@ reboot
 
 Run a status check and confirm the host name is configured as expected (should be `server.local`):
 ```
-$ systemctl status avahi-daemon
-● avahi-daemon.service - Avahi mDNS/DNS-SD Stack
-   Loaded: loaded (/usr/lib/systemd/system/avahi-daemon.service; enabled; vendor preset: enabled)
-   Active: active (running) since Wed 2020-10-07 14:43:03 CEST; 1 day 8h ago
- Main PID: 5143 (avahi-daemon)
-   Status: "Server startup complete. Host name is server.local. Local service cookie is 4268603158."
-    Tasks: 1
-   CGroup: /system.slice/avahi-daemon.service
-           └─5143 avahi-daemon: running [server.local]
+systemctl status avahi-daemon
+# ● avahi-daemon.service - Avahi mDNS/DNS-SD Stack
+#    Loaded: loaded (/usr/lib/systemd/system/avahi-daemon.service; enabled; vendor preset: enabled)
+#    Active: active (running) since Wed 2020-10-07 14:43:03 CEST; 1 day 8h ago
+#  Main PID: 5143 (avahi-daemon)
+#    Status: "Server startup complete. Host name is server.local. Local service cookie is 4268603158."
+#     Tasks: 1
+#    CGroup: /system.slice/avahi-daemon.service
+#            └─5143 avahi-daemon: running [server.local]
 ```
 
 Confirm that everything works as expected by pinging the VM by its name **from the host**:
@@ -167,7 +167,7 @@ If the daemon status is correct as shown above but you cannot ping the machine, 
 Both managing and deploying to your server will be easier if you don't need to use password login. To copy your public key from the host to the VM, you can use `ssh-copy-id` **from the host**:
 
 ```sh
-$ ssh-copy-id -i ~/.ssh/id_rsa.pub root@server.local
+ssh-copy-id -i ~/.ssh/id_rsa.pub root@server.local
 ```
 
 You can disable SSH password login after that. In the VM, edit `/etc/ssh/sshd_config`:
@@ -181,7 +181,7 @@ PasswordAuthentication no
 Install the product. If you run into installation issues, be sure to check `hostname -f` returns the correct FQDN.
 
 ```sh
-$ mgradm install podman
+mgradm install podman
 ```
 
 After the setup is done, you should see the product login page at `https://server.local`.  
@@ -201,15 +201,15 @@ You can see [the Java development guide](https://github.com/uyuni-project/uyuni/
 As a quickstart, you can run the frontend proxy from the host:
 
 ```sh
-$ yarn install
-$ yarn proxy https://server.local
+yarn install
+yarn proxy https://server.local
 ```
 
 Or deploy changes into the container:
 
 ```sh
-$ ant -f java/manager-build.xml ivy
-$ ant -f java/manager-build.xml -Ddeploy.mode=remote-container -Ddeploy.host=server.local refresh-branding-jar deploy deploy-static-resources restart-tomcat restart-taskomatic
+ant -f java/manager-build.xml ivy
+ant -f java/manager-build.xml -Ddeploy.mode=remote-container -Ddeploy.host=server.local refresh-branding-jar deploy deploy-static-resources restart-tomcat restart-taskomatic
 ```
 
 ## Managing virtual machines
@@ -222,7 +222,7 @@ vm-list () {
   vmrun list
 }
 
-# Start a VM, takes a list of names, for example `$ vm-start server`
+# Start a VM, takes a list of names, for example `vm-start server`
 vm-start () {
   for item in "$@"
   do
@@ -230,7 +230,7 @@ vm-start () {
   done
 }
 
-# Save the current state of a VM and then suspend it, takes a list of names, for example `$ vm-stop-save server`
+# Save the current state of a VM and then suspend it, takes a list of names, for example `vm-stop-save server`
 vm-stop-save () {
   for item in "$@"
   do
@@ -238,7 +238,7 @@ vm-stop-save () {
   done
 }
 
-# Save the current state of a VM and then stop it, takes a list of names, for example `$ vm-stop-shutdown server`
+# Save the current state of a VM and then stop it, takes a list of names, for example `vm-stop-shutdown server`
 vm-stop-shutdown () {
   for item in "$@"
   do
@@ -249,7 +249,7 @@ vm-stop-shutdown () {
 
 Using the above, you can start three virtual machines in headless mode in one line:
 ```
-$ vm-start server client minion
+vm-start server client minion
 ```
 
 Note that there will be a delay between the machine starting and the operating system booting to being fully functional to handle your requests.  
