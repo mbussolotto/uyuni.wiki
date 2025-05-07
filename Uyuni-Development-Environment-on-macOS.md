@@ -273,7 +273,7 @@ tar --version
 # Should return something similar to: tar (GNU tar) 1.35
 ```
 
-If you're on wrong tar, clear ivy cache, reinstall dependencies, and then try again.
+If you're on wrong tar, install it as described earlier in this guide, then clear ivy cache, reinstall dependencies, and try again.
 
 ```sh
 rm -rf ~/.ivy2/
