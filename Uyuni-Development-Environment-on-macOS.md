@@ -18,15 +18,13 @@ Download and install [JDK 17](https://www.oracle.com/java/technologies/javase-jd
 
 Install Python, Ant, RPM and [`rpm2cpio`](https://formulae.brew.sh/formula/rpm2cpio):
 ```
-brew install python ant rpm rpm2cpio
+brew install python ant rpm rpm2cpio gnu-tar libarchive
 ```
 
 In your `.bashrc` or equivalent, add or combine:  
 ```
-export PATH="/usr/local/bin:$PATH"
-export LDFLAGS="-L/usr/local/opt/libarchive/lib"
-export CPPFLAGS="-I/usr/local/opt/libarchive/include"
-export PKG_CONFIG_PATH="/usr/local/opt/libarchive/lib/pkgconfig"
+export PKG_CONFIG_PATH="/opt/homebrew/opt/libarchive/lib/pkgconfig"
+export PATH="/opt/homebrew/opt/gnu-tar/libexec/gnubin:$PATH"
 ```
 
 Source your rc or relaunch your terminal session to ensure the environment is correct.  
