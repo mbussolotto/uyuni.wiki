@@ -262,6 +262,34 @@ Error: cannot inspect host values: cannot inspect host data: cannot read config:
 
 Try [turning off locale forwarding for SSH](https://stackoverflow.com/a/29609673/1470607), see [this Slack thread](https://suse.slack.com/archives/C02D78LLS04/p1717492081101599) for more context. In short, SSH forwards your locale by default, but locale names between macOS and Linux don't match, leading to parsing issues.  
 
+## I get 404 after `ant deploy`
+
+First, ensure you've applied the latest database migrations.
+
+If that's done, ensure you're using GNU tar, not BSD tar which ships out of the box with macOS.
+
+```sh
+tar --version
+# Should return something similar to: tar (GNU tar) 1.35
+```
+
+If you're on wrong tar, clear ivy cache, reinstall dependencies, and then try again.
+
+```sh
+rm -rf ~/.ivy2/
+rm java/lib/*.jar
+ant -Divy.cache.ttl.default=0 -Divy.resolution.fresh=true -f java/manager-build.xml ivy
+```
+
+Followed by a new deploy.
+
+For further debugging, check logs in the container, most likely starting with Tomcat.
+
+```sh
+ssh root@server.local
+mgrctl exec "cat /var/log/tomcat/*"
+```
+
 # Notes
 
 A fully native development environment on macOS is not possible as of this writing.  
