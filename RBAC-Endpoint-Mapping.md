@@ -20,6 +20,10 @@ To browse the existing namespace tree, you can query the `access.namespace` tabl
 When a user requests an endpoint either in the web UI or the API, a Java servlet filter called the authorization filter checks the DB to determine which namespaces this endpoint belongs to,
 and checks if the user has access to this namespace.
 
+User access to namespaces is provided via access groups (formerly "roles"). This relation is defined in `access.accessGroupNamespace` table. Depending on the desired access level, you might want to add the new namespace to any or all of the available access groups. Keep in mind that the initial data in `access.accessGroup` table only includes the predefined access groups, but in a typical setup, there might be extra access groups defined by the administrators.
+
+If you don't add an entry to `access.accessGroupNamespace`, your namespace won't be accessible by any user group, but it will be available to administrators who can provide access to this namespace by creating additional access groups and assigning the namespace to them.
+
 ## Why do I need to add mappings for an endpoint?
 
 As a failsafe mechanism, an RBAC filter automatically rejects any endpoint that is not added to the database with a proper mapping.
@@ -32,6 +36,8 @@ It means that if you are adding or updating an endpoint for an existing page or 
 In that case you only need to add one entry for the endpoint, and one additional entry for the relation between the new endpoint and the existing namespace.
 
 If you think the endpoints you're adding deserves granularity of access control, you should map them to a new namespace at any level of the namespace tree.
+
+A new namespace is only accssible to a user group if a corresponding `access.accessGroupNamespace` entry is also added.
 
 Below are the most common 5 cases that require changes in RBAC data:
 
@@ -59,6 +65,8 @@ You need to add entries to the following DB tables:
        We also plan a full-text search field on this field to make browsing easier.
 
  - `access.endpointNamespace`: The entry for endpoint to namespace relation
+
+ - `access.accessGroupNamespace`: Specifies which access groups have access to the namespace
 
 #### Example
 
@@ -97,6 +105,20 @@ INSERT INTO access.endpointNamespace (namespace_id, endpoint_id)
     SELECT ns.id, ep.id FROM access.namespace ns, access.endpoint ep
     WHERE ns.namespace = 'systems.ansible' AND ns.access_mode = 'W'
     AND ep.endpoint = '/manager/api/systems/details/ansible/paths/save' AND ep.http_method = 'POST';
+
+-- Rule for general access
+-- (relates all access groups to the new 'systems.ansible' namespaces)
+INSERT INTO access.accessGroupNamespace
+    SELECT ag.id, ns.id
+    FROM access.accessGroup ag, access.namespace ns
+    WHERE ns.namespace = 'systems.ansible';
+
+-- Or for access to a specific group
+INSERT INTO access.accessGroupNamespace
+    SELECT ag.id, ns.id
+    FROM access.accessGroup ag, access.namespace ns
+    WHERE ns.namespace = 'systems.ansible'
+    AND ag.label = 'system_group_admin';
 ```
 
 
@@ -130,6 +152,8 @@ The process is very similar to Case 1, with slight changes in the table values:
    - `description`: A short version of the method's apidoc description.
 
  - `access.endpointNamespace`: The 1-to-1 relation between the endpoint and the namespace
+
+ - `access.accessGroupNamespace`: An entry for every access group that's allowed access to the method
 
 ### 5. I have a special endpoint that doesn't require authentication
 
