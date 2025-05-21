@@ -137,6 +137,8 @@ In general there should always be changelogs for all PRs, with some exceptions:
 
 Procedure:
 
+Make sure you read the rules for [changelog](#changelogs)
+
 1. Check what packages your PR is changing. The easiest way is checking the folder `rel-eng/packages`. Each file there represent a package and contains the current version of the package, and the path for the package. Inside that path you will find a `<packagename>.changes` file. If your PR affects any of the paths or children of such paths, you need a changelog entry.
 2. You must not modify the `.changes` file directly. For each package, create a file named as `<packagename>.changes.<author>.<feature>` in the same directory as the `.changes` file and write your entries in it. For example `- Fix taskomatic to avoid crashes when using salt 3000`. Do not add a header with the date, your name and your email.
 3. Make sure you commit the new changelog files. During release, these files are compiled into the master changelog (`.changes`) files.
