@@ -128,6 +128,8 @@ On Intellij:
   * Project key: choose “uyuni-project_uyuni”
   * Confirm
 
+The appearance of how the plugin highlights the errors can be customised in Settings > Editor > Color Scheme > SonarQube for IDE.
+The the effect, the color and the font can be personalised here.
 
 ## Faster deployments via `manager-build.xml`
  - change the output directory to enable quick `manager-build.xml` deploys:
