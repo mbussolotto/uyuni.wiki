@@ -112,14 +112,14 @@ On Intellij:
 * File > Settings > Tools > SonarQube for IDE 
   * Click on “+” 
     * New Connection window
-	Enter connection name: e.g. Sonar Cloud Uyuni
-	Select SonarQube cloud
-	click Next
+      * Enter connection name: e.g. Sonar Cloud Uyuni
+      * Select SonarQube cloud
+      * click Next
 
     * Token: paste token value previously created on https://sonarcloud.io/
-        click Next
+      * click Next
     * Select uyuni-project organisation
-        click Next, Next, Create
+      * click Next, Next, Create
     * On main window, click Apply
 
 * File > Settings > Tools > SonarQube for IDE > Project Settings
