@@ -29,7 +29,27 @@ You can run the same tests locally with your code. Just go do testsuite/podman_r
 
 Note `run` will call `00_setup_env.sh` . This script is only used when running locally to do a clean up, i.e. to kill the containers. This script has a `sleep 10` at the end to wait for all to settle. This usually is enough but if you get some errors that the containers already exist, try increasing that value.
 
-> :warning: You need podman >= 4.1 installed. Also, you need to install cni-plugin-dnsname package. For openSUSE , you can find it at https://download.opensuse.org/repositories/devel:/microos/. Otherwise, containers won't be able to connect to each other. Note we run podman as root, this is why we always prepend `sudo -i` to any podman command. This is so we run containers rootfull. Otherwise, they wouldn't be able to connect to each other nor run the hardware related tests.
+> [!WARNING]
+> You need podman >= 4.1 installed. Also, you need to install cni-plugin-dnsname package. For openSUSE , you can find it at https://download.opensuse.org/repositories/devel:/microos/. Otherwise, containers won't be able to connect to each other. Note we run podman as root, this is why we always prepend `sudo -i` to any podman command. This is so we run containers rootfull. Otherwise, they wouldn't be able to connect to each other nor run the hardware related tests.
+
+> [!IMPORTANT]
+> Ensure your Linux distribution includes Podman version ≥ 4.1 in its package repositories. For example,
+> Ubuntu 22.04 and derivatives only offer Podman 3.4.4, which is outdated. While it is technically possible to install a newer podman version on older distros as mentioned in this [Ask Ubuntu post](https://askubuntu.com/questions/1414446/whats-the-recommended-way-of-installing-podman-4-in-ubuntu-22-04), it can be a hassle.
+> Instead, consider using Ubuntu 24.04 in a Virtual Machine, it’s the same OS used by the GitHub Action runners.
+>
+> After installing Podman ≥ 4.1, you'll also need to install the cni-plugin-dnsname package. For openSUSE users, this has already been covered above, for other Linux distributions (like Ubuntu), follow these steps based on the official dnsname [documentation](https://github.com/containers/dnsname/blob/main/README_PODMAN.md)
+> 1. Install `dnsmasq` (For Ubuntu, `sudo apt install dnsmasq`)
+> 2. Clone the dnsname repository (`git clone https://github.com/containers/dnsname.git --depth 1`)
+> 3. Install Go (`sudo apt install golang-go`)
+> 4. Install make (`sudo apt install make`)
+> 5. Navigate to the dnsname repository (`cd dnsname`)
+> 6. Build it (`make`)
+> 7. Install it system-wide (`sudo make install PREFIX=/usr`)
+>
+> Refer to the official [dnsname documentation](https://github.com/containers/dnsname/blob/main/README_PODMAN.md) if you face any issues during installation.
+>
+> That’s it!
+> Now you’ve got both podman and cni-plugin-dnsname installed, and you're ready to run the PR Acceptance Tests locally 🎉
 
 
 # Enabling cucumber reports
