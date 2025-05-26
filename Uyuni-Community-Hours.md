@@ -12,7 +12,8 @@ Invitations are sent to the [announce](https://lists.opensuse.org/archives/list/
 
 ## Agenda for 2025.05.29
 
--
+- Google Summer of code projects:
+  - Introducing myself: Using AI to help speed up pull request tests (Ahmed)
 
 # Past editions
 
