@@ -12,6 +12,7 @@ Invitations are sent to the [announce](https://lists.opensuse.org/archives/list/
 
 ## Agenda for 2025.05.29
 
+- Uyuni 2025.0x, what's new/next & coming (Raúl)
 - Google Summer of code projects:
   - Introducing myself: Using AI to help speed up pull request tests (Ahmed)
   - Extract and Containerize Uyuni Salt Event Processor (Sywen)
