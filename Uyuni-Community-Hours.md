@@ -15,6 +15,7 @@ Invitations are sent to the [announce](https://lists.opensuse.org/archives/list/
 - Google Summer of code projects:
   - Introducing myself: Using AI to help speed up pull request tests (Ahmed)
   - Extract and Containerize Uyuni Salt Event Processor (Sywen)
+  - Support for Ubuntu Snap Packages in Uyuni (Kathy)
 - Current Status of OpenAPI Evaluation (Welder)
 
 # Past editions
