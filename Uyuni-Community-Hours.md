@@ -1,10 +1,12 @@
 # Introduction
 
-Uyuni Community Hours are held every last **Thursday** of the month at 16.00 CET/CEST at [Jitsi](https://meet.jit.si/moderated/08658cae0e2eefa6e84ef2229a34e339e1b3b473449ae06e4610cfaad5a32b0b)
+Uyuni Community Hours are held every last **Thursday** of the month at 16.00 CET/CEST at [Jitsi](https://meet.jit.si/moderated/08658cae0e2eefa6e84ef2229a34e339e1b3b473449ae06e4610cfaad5a32b0b).
 
 The latest developments around Uyuni are presented and the community can ask question, provide feedback, request or suggest features or enhancements, etc to the Product Owner and members of the development team.
 
 Invitations are sent to the [announce](https://lists.opensuse.org/archives/list/announce@lists.uyuni-project.org/) mailing list.
+
+If you cannot attend, then recordings are shared at our [YouTube channel](https://www.youtube.com/@uyuniproject).
 
 # Next editions
 
