@@ -10,6 +10,10 @@ If you cannot attend, then recordings are shared at our [YouTube channel](https:
 
 # Next editions
 
+## Agenda for 2025.06.26
+
+# Past editions
+
 ## Agenda for 2025.05.29
 
 - Uyuni 2025.05, what's new/next? (Raúl)
@@ -19,7 +23,7 @@ If you cannot attend, then recordings are shared at our [YouTube channel](https:
   - Support for Ubuntu Snap Packages in Uyuni (Kathy)
 - Current Status of OpenAPI Evaluation (Welder)
 
-# Past editions
+Recording: [YouTube](https://youtu.be/i--kLLzDKKg)
 
 ## Agenda for 2025.03.27
 
