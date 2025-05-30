@@ -12,7 +12,7 @@ If you cannot attend, then recordings are shared at our [YouTube channel](https:
 
 ## Agenda for 2025.05.29
 
-- Uyuni 2025.0x, what's new/next & coming (Raúl)
+- Uyuni 2025.05, what's new/next? (Raúl)
 - Google Summer of code projects:
   - Introducing myself: Using AI to help speed up pull request tests (Ahmed)
   - Extract and Containerize Uyuni Salt Event Processor (Sywen)
