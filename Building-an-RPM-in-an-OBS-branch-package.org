@@ -10,6 +10,12 @@ Using the addition of a ~docker logout~ step after interacting with docker regis
 6. ~export OBS_PROJ=home:<username>:branches:systemsmanagement:Uyuni:Master~ where `<username>` is your OBS username.
 7. ~build-packages-for-obs susemanager-sls && push-packages-to-obs~
 
+By default, the ~build-packages-for-obs~ builds a cpio of the sources. *To build tar archives instead of CPIO, set "NOCPIO" environment variable.*
+
+The last line of the previous example will look like:
+~NOCPIO=1 build-packages-for-obs susemanager-sls && push-packages-to-obs~
+
+
 The push step uses the environment variables to know which OBS instance and project combination is used.
 Direnv can be used to handle that (see below).
 
