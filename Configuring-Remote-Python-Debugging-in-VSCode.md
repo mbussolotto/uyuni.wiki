@@ -1,4 +1,4 @@
-This document expects you have a provisioned Uyuni or MLM containerized server. If you do not, see for example [Sumaform Environment](Uyuni-development-in-no-time)
+This document expects you have a provisioned Uyuni or MLM containerized server. If you do not, see for example [Sumaform](https://github.com/uyuni-project/sumaform/).
 
 To set up remote debugging in VSCode for Python parts of Uyuni:
 
