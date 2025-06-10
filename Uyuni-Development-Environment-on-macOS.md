@@ -168,10 +168,10 @@ Both managing and deploying to your server will be easier if you don't need to u
 ssh-copy-id -i ~/.ssh/id_rsa.pub root@server.local
 ```
 
-You can disable SSH password login after that. In the VM, edit `/etc/ssh/sshd_config`:
+You can disable SSH password login after that by editing `/etc/ssh/sshd_config`:
 
 ```sh
-PasswordAuthentication no
+sed -i 's/^#*PasswordAuthentication yes$/PasswordAuthentication no/' /etc/ssh/sshd_config
 ```
 
 ## Set Uyuni up in a container
