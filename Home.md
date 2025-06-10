@@ -18,6 +18,10 @@ Welcome to the Uyuni wiki!
 * [[Taking and interpreting a JVM thread dump|Taking and interpreting a JVM thread dump]]
 * [[How to Setup Debug Logging /Java Logging|Java-Logging]]
 
+## Python
+
+* [[Configuring a remote Debugging of Python code with VSCode|Configuring-Remote-Python-Debugging-in-VSCode]]
+
 ## Java IDEs
 
 * [[VS Code specific development instructions]]
