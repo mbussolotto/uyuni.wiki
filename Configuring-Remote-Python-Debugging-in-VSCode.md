@@ -13,7 +13,7 @@ To set up remote debugging in VSCode for Python parts of Uyuni:
 
 # Expose Container Debug Port
 
-In this document, you'll use the port `5678` for establishing remote connections to the container. By default, the container does not expose such port. To expose said port, modify the `/etc/systemd/system/uyuni-server.service` file:
+Use the port `5678` for establishing remote connections to the container. By default, the container does not expose such port. To expose the port, modify the `/etc/systemd/system/uyuni-server.service` file:
 
 ```sh
 # Make file writable
@@ -22,7 +22,7 @@ chmod +w /etc/systemd/system/uyuni-server.service
 vim /etc/systemd/system/uyuni-server.service
 ```
 
-Once in the file, add the `5678:5678` port:
+When editing the file, add the `5678:5678` port:
 
 ```
 ...file omitted...
@@ -32,7 +32,7 @@ Once in the file, add the `5678:5678` port:
 ...file omitted...
 ```
 
-Save the file, then restart the uyuni server:
+Save the file, then restart the Uyuni server:
 
 ```sh
 systemctl daemon-reload
@@ -76,19 +76,24 @@ python3 -c 'import debugpy' && echo "success"
 # Configuring VSCode
 
 Before you connect to the remote Python code, you must configure path mapping in VSCode.
-This means that VSCode must know that, for example, when you clone the `uyuni` repository and open the `python` directory in VSCode, i.e. `cd uyuni && code python/`, then the contents of `${workspaceFolder}/spacewalk` (which corresponds to the [spacewalk](https://github.com/uyuni-project/uyuni/tree/master/python/spacewalk) directory) exists in the remote server in `/usr/lib/python3.6/site-packages/spacewalk`.
+
+VSCode must know that, for example, when you clone the `uyuni` repository and open the `python` directory in VSCode, i.e. `cd uyuni && code python/`, then the contents of `${workspaceFolder}/spacewalk` (which corresponds to the [spacewalk](https://github.com/uyuni-project/uyuni/tree/master/python/spacewalk) directory) exists on the remote server as `/usr/lib/python3.6/site-packages/spacewalk`.
 
 Note that:
 - Without correct path mapping, VSCode will not be able to pause remote script execution.
 - The local and remote file contents must be identical. Otherwise, VSCode might not be able to pause remote script execution, or it will show different lines from the lines that are actually executed remotely.
 
-To configure the path mapping in VSCode, open the `python` directory in VSCode. Note that if you open the whole Uyuni project in VSCode, you'll have to adapt the path mapping:
+To configure the path mapping in VSCode, open the `python` directory in VSCode:
 
 ```
 git clone https://github.com/uyuni-project/uyuni.git
 cd uyuni
 code python/
 ```
+
+> [!NOTE]
+> If you open the whole Uyuni project in VSCode, for example `code uyuni`, the following path mapping is incorrect.
+> In such case, you must adapt the path mapping.
 
 Then, press `ctrl+shift+d`, click **create a launch.json file** -> **python debugger** -> **remote attach**.
 Enter the hostname or IP address of the host machine that runs the server container, and select port **5678**.
@@ -133,12 +138,15 @@ Continuing with the assumption that we want to debug `reposync.py`, in the serve
 Then, add the following lines into the script:
 
 ```python
+# ...file omitted...
+# Add debugpy
 import debugpy
 debugpy.listen(("0.0.0.0", 5678))
 debugpy.wait_for_client()
+# ...rest of the file...
 import base64
 import configparser
-#...rest of the file...
+...
 ```
 
 This pauses the execution until you connect your remote VSCode debugger to the local script.
@@ -159,9 +167,8 @@ In the case of `reposync.py`, we can execute the file by using the `spacewalk-re
 ```
 /usr/bin/spacewalk-repo-sync --channel sl-micro-6.1-pool-x86_64 --type yum --non-interactive
 ```
+After executing the command, you see no output. This is because the script has paused execution until you connect to it from your VSCode.
 
-Note that after executing the command, you see no output. At this point, the script has paused execution until you connect to it from your VSCode.
-
-From VSCode, press F5 to start the remote execution. If you configured everything correctly, you'll see paused execution in your VSCode:
+In VSCode, press F5 to start the remote execution. If you configured everything correctly, you'll see paused execution in your VSCode:
 
 ![image](https://github.com/user-attachments/assets/9f054f88-0aaf-43cc-867f-c09f047393a6)
