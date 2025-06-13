@@ -10,7 +10,9 @@ If you cannot attend, then recordings are shared at our [YouTube channel](https:
 
 # Next editions
 
-## Agenda for 2025.06.26
+## Agenda for 2025.06.26 (date to be confirmed due to openSUSE conference & Summer season vacation)
+
+- RBAC: Role based access control (Presenter to be nominated)
 
 # Past editions
 
