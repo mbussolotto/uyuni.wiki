@@ -34,6 +34,58 @@ Signing commits with a GPG/SSH key is mandatory for contributing. That way your 
 
 If you are not doing it already, check out the [GitHub documentation](https://docs.github.com/en/authentication/managing-commit-signature-verification/about-commit-signature-verification).
 
+## Manual rebase & merge for signed commits
+
+Since it's mandatory to have signed commits in the Uyuni repository, "Rebase and Merge" option is not available in the GUI.
+This is because GUI rebase operations rewrite the commit history, and lack the mechanism to re-sign commits during the process.
+
+However, rebasing PRs before merging is still a good practice to maintain a clean and readable Git history.
+This section shows you how to manually rebase and merge your PRs using the `git` CLI, ensuring your commits remain signed.
+
+Let's assume you have an open PR with your work on a `feature` branch (the **head** branch) that you want to merge into `master` (the **target** branch).
+
+### The manual rebase & merge procedure
+
+1. **Update your local target branch:**
+   First, ensure your local `master` branch is up-to-date with the remote repository.
+   ```bash
+   $ git checkout master
+   $ git pull
+   ```
+2. **Switch to your feature branch:**
+   Now, move to the branch containing your changes.
+   ```bash
+   $ git checkout feature
+   ```
+3. **Rebase your feature branch onto master:**
+   This step rewrites your `feature` branch's history, so it appears as if you started your work from the latest `master`.
+   ```bash
+   $ git rebase master
+   ```
+   * **Conflict Resolution:** If conflicts arise during the rebase, Git will pause and prompt you to resolve them. After resolving, use `git add <conflicted-files>` and then `git rebase --continue`. To abort the rebase at any point, use `git rebase --abort`.
+   * **Signing Commits:** Ensure your Git configuration (`git config --global commit.gpgsign true`) is set up, or consider using `git rebase --signoff master` if appropriate for your workflow. The rebase process will preserve existing signatures unless the commit content is changed during conflict resolution.
+
+4. **Wait for CI tests:**
+   GitHub will detect the rebase and automatically re-run CI tests on your PR.
+   It's crucial to wait for at least the mandatory tests to pass before proceeding.
+
+5. **Merge your feature branch to master:**
+   Once the tests pass and the PR is ready, switch back to `master` and perform the merge.
+   ```bash
+   $ git checkout master
+   $ git merge --no-ff feature
+   ```
+   * **Using `--no-ff`:** The `--no-ff` (no fast-forward) option is recommended as it forces Git to create a new merge commit, even if a fast-forward merge were possible.
+     This explicitly records the merge event in the history, preserving the logical grouping of your feature branch's commits and contributing to a clearer, more traceable history.
+
+6. **Review and push:**
+   Finally, review the history and push your changes to the remote repository.
+   ```bash
+   $ git log --oneline -20 # Optional: review recent commits
+   $ git push
+   ```
+   Note: For this push to successfully merge your PR on GitHub, the `feature` branch must correspond to an open PR that is ready to be merged.
+
 # Changelogs
 
 If you change something relevant for the user, a changelog entry must be added to all affected packages. How to do that depends on where the packages are being developed (details below)
