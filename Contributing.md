@@ -65,11 +65,16 @@ Let's assume you have an open PR with your work on a `feature` branch (the **hea
    * **Conflict Resolution:** If conflicts arise during the rebase, Git will pause and prompt you to resolve them. After resolving, use `git add <conflicted-files>` and then `git rebase --continue`. To abort the rebase at any point, use `git rebase --abort`.
    * **Signing Commits:** Ensure your Git configuration (`git config --global commit.gpgsign true`) is set up, or consider using `git rebase --signoff master` if appropriate for your workflow. The rebase process will preserve existing signatures unless the commit content is changed during conflict resolution.
 
-4. **Wait for CI tests:**
+4. **Synchronize PR with feature branch:**
+   Your local `feature` branch is now different from the state of your PR. The changes need to be pushed to Github. Since the branch history was rewritten, the pushing the changes requires the `--force-with-lease` flag. This flag ensures you are not missing any updates to the PR (e.g. by other collaborators).
+   ```bash
+   $ git push --force-with-lease
+   ```
+5. **Wait for CI tests:**
    GitHub will detect the rebase and automatically re-run CI tests on your PR.
    It's crucial to wait for at least the mandatory tests to pass before proceeding.
 
-5. **Merge your feature branch to master:**
+6. **Merge your feature branch to master:**
    Once the tests pass and the PR is ready, switch back to `master` and perform the merge.
    ```bash
    $ git checkout master
@@ -78,7 +83,7 @@ Let's assume you have an open PR with your work on a `feature` branch (the **hea
    * **Using `--no-ff`:** The `--no-ff` (no fast-forward) option is recommended as it forces Git to create a new merge commit, even if a fast-forward merge were possible.
      This explicitly records the merge event in the history, preserving the logical grouping of your feature branch's commits and contributing to a clearer, more traceable history.
 
-6. **Review and push:**
+7. **Review and push:**
    Finally, review the history and push your changes to the remote repository.
    ```bash
    $ git log --oneline -20 # Optional: review recent commits
