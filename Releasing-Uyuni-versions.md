@@ -67,8 +67,10 @@
 1. Merge the release notes PR, submit the release notes to [systemsmanagement:Uyuni:Master](https://build.opensuse.org/project/show/systemsmanagement:Uyuni:Master)
 1. Prepare the PR for the [website repository, master branch](https://github.com/uyuni-project/uyuni-project.github.io), including announcement at the main page, updates to the stable page, news page, new doc folder (PDFs) with doc and release notes.
 1. Prepare the email announcement and the twitter announcement, add them as comments to this card.
-1. Prepare a new [snapshot](https://build.opensuse.org/project/show/systemsmanagement:Uyuni:Snapshots) as `systemsmanagement:Uyuni:Snapshots:YYYY.MM`. You can use [systemsmanagement:Uyuni:Snapshots:2023.03](https://build.opensuse.org/project/show/systemsmanagement:Uyuni:Snapshots:2023.03) as base, but make sure you adjust the meta configuration to match the version and the expect Leap version used as base OS.
-1. Modify the [meta configuration](https://build.opensuse.org/projects/systemsmanagement:Uyuni:Stable/meta) for `systemsmanagement:Uyuni:Stable`, so the promotion is done against the new Snapshot.
+1. Prepare a backup snapshot
+    1. Prepare a new [snapshot project](https://build.opensuse.org/project/show/systemsmanagement:Uyuni:Snapshots) as `systemsmanagement:Uyuni:Snapshots:YYYY.MM`. You can use [systemsmanagement:Uyuni:Snapshots:2023.03](https://build.opensuse.org/project/show/systemsmanagement:Uyuni:Snapshots:2023.03) as base, but make sure you adjust the meta configuration to match the version and the expect Leap version used as base OS.
+    1. Modify the [meta configuration](https://build.opensuse.org/projects/systemsmanagement:Uyuni:Stable/meta) for `systemsmanagement:Uyuni:Stable`, so the promotion is done against the new Snapshot. Change the `releasetarget` to the new snapshot version
+    1. After the release to stable, we do a release to the snapshot target
 
 
 ## At the release date
