@@ -12,7 +12,8 @@ If you cannot attend, then recordings are shared at our [YouTube channel](https:
 
 ## Agenda for 2025.07.31
 
-- RBAC: Role based access control (Presenter to be nominated)
+- Uyuni 2025.07, what's new/next? (Marina)
+- RBAC: Role based access control
 - MCP Server Uyuni: Enabling LLMs to interact with Uyuni (Jordy)
 
 # Past editions
