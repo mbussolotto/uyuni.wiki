@@ -10,7 +10,7 @@
 
 6. Select "_Run workflow_"->"_Branch: master_" and click on "_Run workflow_".
 
-7. Once the image has finish building and was successful, create a PR that changes the `PROJECT` variable in `.github/workflows/acceptance_tests_common.yml`, to use your fork. The target should be again the master branch of your fork.
+7. Once the image has finish building and was successful, create a PR that changes the `UYUNI_PROJECT` variable in `.github/workflows/acceptance_tests_base.yml` and `.github/workflows/acceptance_tests_coordinator.yml`, to use your fork. The target should be again the master branch of your fork.
 8. Once tests pass on your PR, it means the image is ready. You can close the above PR.
 
 9. Create a new PR, but this time the target should be the master branch of the upstream `uyuni-project/uyuni` project. That PR should update the version in `https://github.com/uyuni-project/uyuni/blob/master/.github/workflows/build_containers.yml` (what you already did with your first PR in your fork).
