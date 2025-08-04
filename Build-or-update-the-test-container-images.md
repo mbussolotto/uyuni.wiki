@@ -10,20 +10,32 @@
 
 6. Select "_Run workflow_"->"_Branch: master_" and click on "_Run workflow_".
 
-7. Once the image has finish building and was successful, create a PR that changes the `UYUNI_PROJECT` variable in `.github/workflows/acceptance_tests_base.yml` and `.github/workflows/acceptance_tests_coordinator.yml`, to use your fork. The target should be again the master branch of your fork.
-8. Once tests pass on your PR, it means the image is ready. You can close the above PR.
+7. For the recommended tests to work you need the redis container in the github container registry of your fork. You do not need to build this every time. You can check if you have it with `docker pull ghcr.io/USERNAME/uyuni/redis:master` . In case you do not have it, you can get a copy of this container with:
 
-9. Create a new PR, but this time the target should be the master branch of the upstream `uyuni-project/uyuni` project. That PR should update the version in `https://github.com/uyuni-project/uyuni/blob/master/.github/workflows/build_containers.yml` (what you already did with your first PR in your fork).
+```
+docker pull ghcr.io/uyuni-project/uyuni/redis:master
+docker tag ghcr.io/uyuni-project/uyuni/redis:master ghcr.io/YOUR_USERNAME/uyuni/redis:master
+echo $GITHUB_TOKEN | docker login ghcr.io -u YOUR_USERNAME --password-stdin
+docker push ghcr.io/YOUR_USERNAME/uyuni/redis:master
+```
 
-10. Ask a Release Engineer to review and merge.
+Note that GITHUB_TOKEN is Personal access tokens (classic) at https://github.com/settings/tokens.
 
-11. Go to https://github.com/uyuni-project/uyuni/actions/workflows/build_containers.yml
+8. Once the image has finish building and was successful, create a PR that changes the `UYUNI_PROJECT` variable in `.github/workflows/acceptance_tests_base.yml` and `.github/workflows/acceptance_tests_coordinator.yml`, to use your fork. The target should be again the master branch of your fork.
 
-12. Select "_Run workflow_"->"_Branch: master_" and click on "_Run workflow_".
+9. Once tests pass on your PR, it means the image is ready. You can close the above PR.
+
+10. Create a new PR, but this time the target should be the master branch of the upstream `uyuni-project/uyuni` project. That PR should update the version in `https://github.com/uyuni-project/uyuni/blob/master/.github/workflows/build_containers.yml` (what you already did with your first PR in your fork).
+
+11. Ask a Release Engineer to review and merge.
+
+12. Go to https://github.com/uyuni-project/uyuni/actions/workflows/build_containers.yml
+
+13. Select "_Run workflow_"->"_Branch: master_" and click on "_Run workflow_".
 
 ![image](https://github.com/uyuni-project/uyuni/assets/1148215/6c4ee2ba-c973-449e-b922-4e325a10842a)
 
-13. Wait aprox 10 minutes and observe the build to green for all containers.
+14. Wait aprox 10 minutes and observe the build to green for all containers.
 
 ![image](https://github.com/uyuni-project/uyuni/assets/1148215/772070e9-cae5-46d0-a0e3-4cc04c472f56)
 
