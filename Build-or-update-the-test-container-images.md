@@ -21,6 +21,8 @@ docker push ghcr.io/YOUR_USERNAME/uyuni/redis:master
 
 Note that GITHUB_TOKEN is Personal access tokens (classic) at https://github.com/settings/tokens.
 
+Then, make sure the package visibility is public at https://github.com/users/YOUR_USERNAME/packages/container/uyuni%2Fredis/settings
+
 8. Once the image has finish building and was successful, create a PR that changes the `UYUNI_PROJECT` variable in `.github/workflows/acceptance_tests_base.yml` and `.github/workflows/acceptance_tests_coordinator.yml`, to use your fork. The target should be again the master branch of your fork.
 
 9. Once tests pass on your PR, it means the image is ready. You can close the above PR.
