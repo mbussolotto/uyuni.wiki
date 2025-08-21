@@ -12,7 +12,8 @@ If you cannot attend, then recordings are shared at our [YouTube channel](https:
 
 ## Agenda for 2025.08.28
 
--
+- Upcoming changes in the report database (MC)
+- Status of Uyuni on Tumbleweed (?) (MC)
 
 ## Agenda for 2025.07.31
 
