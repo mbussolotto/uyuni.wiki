@@ -10,6 +10,10 @@ If you cannot attend, then recordings are shared at our [YouTube channel](https:
 
 # Next editions
 
+## Agenda for 2025.08.28
+
+-
+
 ## Agenda for 2025.07.31
 
 - Uyuni 2025.07, what's new/next? (Marina)
