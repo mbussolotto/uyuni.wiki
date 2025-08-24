@@ -11,7 +11,7 @@ If you want to add support for a new OS or a new OS version, please have a look 
   - add new image to image list (`null/base/variables.tf`, `cucumber_testsuite/variables.tf`)
   - add new client to controller (`salt/controller/bashrc`, `controller/variables.tf`, `controller/main.tf`)
 - [test suite](https://github.com/uyuni-project/uyuni/tree/master/testsuite)
-  - add new nodes to `twopence_init.rb`, `constants.rb`, `env.rb`
+  - add new nodes to `constants.rb`, `env.rb`
   - add/refactor tests
   - create new features inside `init_clients` to bootstrap as minion/SSH minion (build validation)
   - add product synchronization (add the client to the relevant features inside the `reposync` folder)
