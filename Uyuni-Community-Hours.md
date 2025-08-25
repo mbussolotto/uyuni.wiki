@@ -14,6 +14,7 @@ If you cannot attend, then recordings are shared at our [YouTube channel](https:
 
 - Upcoming changes in the report database (MC)
 - Status of Uyuni on Tumbleweed (?) (MC)
+- Update on using AI to help speed up pull request tests (Ahmed)
 
 ## Agenda for 2025.07.31
 
