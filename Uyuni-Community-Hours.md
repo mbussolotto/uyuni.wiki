@@ -10,6 +10,12 @@ If you cannot attend, then recordings are shared at our [YouTube channel](https:
 
 # Next editions
 
+
+## Agenda for 2025.09.25 
+
+- Support for Ubuntu Snap in Uyuni — Initial Design & Findings (Kathy)
+- Containerized Uyuni Event Processor - what's done so far (Sywen)
+
 ## Agenda for 2025.08.28
 
 - Upcoming changes in the report database (MC)
