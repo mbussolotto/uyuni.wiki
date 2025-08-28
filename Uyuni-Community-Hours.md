@@ -10,11 +10,12 @@ If you cannot attend, then recordings are shared at our [YouTube channel](https:
 
 # Next editions
 
-
 ## Agenda for 2025.09.25 
 
 - Support for Ubuntu Snap in Uyuni — Initial Design & Findings (Kathy)
 - Containerized Uyuni Event Processor - what's done so far (Sywen)
+
+# Past editions
 
 ## Agenda for 2025.08.28
 
@@ -31,8 +32,6 @@ If you cannot attend, then recordings are shared at our [YouTube channel](https:
 ## Agenda for 2025.08.28
 
 - RBAC: Role based access control (Can)
-
-# Past editions
 
 ## Agenda for 2025.05.29
 
