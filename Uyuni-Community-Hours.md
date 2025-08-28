@@ -14,6 +14,7 @@ If you cannot attend, then recordings are shared at our [YouTube channel](https:
 
 - Support for Ubuntu Snap in Uyuni — Initial Design & Findings (Kathy)
 - Containerized Uyuni Event Processor - what's done so far (Sywen)
+- RBAC: Role based access control (Can)
 
 # Past editions
 
@@ -28,10 +29,6 @@ If you cannot attend, then recordings are shared at our [YouTube channel](https:
 
 - Uyuni 2025.07, what's new/next? (Marina)
 - MCP Server Uyuni: Enabling LLMs to interact with Uyuni (Jordi)
-
-## Agenda for 2025.08.28
-
-- RBAC: Role based access control (Can)
 
 ## Agenda for 2025.05.29
 
