@@ -25,6 +25,8 @@ If you cannot attend, then recordings are shared at our [YouTube channel](https:
 - Uyuni root cause analysis with LLMs using MCP tools (Yeray)
 - Backup and restore using mgradm (Ondrej)
 
+Recording: [YouTube](https://youtu.be/nIOGksXet2E)
+
 ## Agenda for 2025.07.31
 
 - Uyuni 2025.07, what's new/next? (Marina)
