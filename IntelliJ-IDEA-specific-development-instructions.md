@@ -1,4 +1,5 @@
 ## Get started
+ - IntelliJ requires `libgthread-2_0-0`, so make sure to have it installed: `sudo zypper in libgthread-2_0-0`
  - download IntelliJ IDEA Community from [the official site](https://www.jetbrains.com/idea/), tarball with bundled JDK for Linux
 - mseidl recommends using the jb  toolbox(https://www.jetbrains.com/toolbox/)  if you use this to install it, it makes upgrading easier.  intellij cannot upgrade it self, nor can you upgrade by untarring the new version.  But the toolbox makes upgrades easy.  
  - create the file `~/.IntelliJIdea*/config/idea64.vmoptions` with `-Xmx4G`
