@@ -1,0 +1,38 @@
+# Hibernate Database Model
+
+Uyuni uses Hibernate to create Java Objects for Database Tables
+
+## Hibernate migration to version 7
+
+To migrate Hibernate from version 5 to 7 we need to do some preparation steps
+
+### Migrate from hbm.xml to annotations
+
+Hibernate uses since a while annotations for the mapping of Database tables to Java Objects.
+In the past this was done in XML files (hbm.xml). Both is supported by Hibernate 5.
+Future versions of hibernate had some problems with this and we decided to first migrate everything to annotations
+before we start to update hibernate to a new major version.
+
+The hbm.xml files have 2 sections:
+
+1. the mapping of tables and columns to variables
+1. Named queries
+
+The mapping will changed to annotations in the java file.
+
+The Queries should be converted to strings directly in Java Factory classes.
+We will change from "Named" Queries to pure Queries. Named Queries have to defined also as annotations in the Java file.
+This mess up the file and makes it hard readable. It is easier to read and understand when the query is directly at the
+place where we also set the parameters and get the results.
+
+We stay with Hibernate version 5 as long as these migration finished. 
+We should run the unit and acceptance tests regular with these changes to find and fix problems as early as possible.
+
+### Migrate to new Hibernate version
+
+We start the migration to a new Hibernate version when we migrated everything to annotations.
+
+- build new hibernate packages
+- check the dependencies if we have them already in openSUSE or OBS
+- If we need to build a packages, try to build it with xmvn style if possible. If this does not work we have to build them with tetra
+
