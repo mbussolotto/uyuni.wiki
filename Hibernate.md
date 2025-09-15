@@ -28,6 +28,36 @@ place where we also set the parameters and get the results.
 We stay with Hibernate version 5 as long as these migration finished. 
 We should run the unit and acceptance tests regular with these changes to find and fix problems as early as possible.
 
+#### Examples
+
+HQL Query:
+
+```java
+getSession().createQuery("""
+    FROM ServerPath
+    WHERE server = :server
+    AND proxyServer = :proxyserver
+    """, ServerPath.class)
+    .setParameter("server", server)
+    .setParameter("proxyserver", proxyServer)
+    .uniqueResultOptional();
+```
+
+
+Native Query;
+
+```java
+getSession().createNativeQuery("""
+    SELECT * from rhnServerPath
+    WHERE server_id = :server
+    AND proxy_server_id = :proxyserver
+    """, ServerPath.class)
+    .setParameter("server", server.getId())
+    .setParameter("proxyserver", proxyServer.getId())
+    .uniqueResultOptional();
+```
+
+
 ### Migrate to new Hibernate version
 
 We start the migration to a new Hibernate version when we migrated everything to annotations.
