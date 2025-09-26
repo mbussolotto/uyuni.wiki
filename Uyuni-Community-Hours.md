@@ -12,7 +12,7 @@ If you cannot attend, then recordings are shared at our [YouTube channel](https:
 
 ## Agenda for 2025.09.25 
 
-- Uyuni Status (Raúl)
+- Uyuni 2025.10: What's new? (Raúl)
 - Support for Ubuntu Snap in Uyuni — Initial Design & Findings (Kathy)
 - Containerized Uyuni Event Processor - what's done so far (Sywen)
 - RBAC: Role based access control (Can)
