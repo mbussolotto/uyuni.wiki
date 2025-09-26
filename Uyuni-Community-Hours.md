@@ -10,6 +10,11 @@ If you cannot attend, then recordings are shared at our [YouTube channel](https:
 
 # Next editions
 
+## Agenda for 2025.10.30
+- TBD 
+
+# Past editions
+
 ## Agenda for 2025.09.25 
 
 - Uyuni 2025.10: What's new? (Raúl)
@@ -17,7 +22,7 @@ If you cannot attend, then recordings are shared at our [YouTube channel](https:
 - Containerized Uyuni Event Processor - what's done so far (Sywen)
 - RBAC: Role based access control (Can)
 
-# Past editions
+Recording: [YouTube](https://youtu.be/B_mqbsHFUP4)
 
 ## Agenda for 2025.08.28
 
