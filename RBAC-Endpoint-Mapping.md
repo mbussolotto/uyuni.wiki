@@ -64,11 +64,12 @@ You need to add entries to the following DB tables:
    - `description`: A short paragraph to describe the purpose of the namespace. RBAC UI will display these descriptions to help users with administration.
        We also plan a full-text search field on this field to make browsing easier.
 
-*In many cases, you'll want to add your new endpoint(s) to an existing namespace. In that case, no changes are required in the `access.namespace` table.*
-
  - `access.endpointNamespace`: The entry for endpoint to namespace relation
 
  - `access.accessGroupNamespace`: Specifies which access groups have access to the namespace
+
+*In many cases, you'll want to add your new endpoint(s) to an existing namespace.
+In that case, most likely no changes are required in the `namespace` and `accessGroupNamespace` tables.*
 
 **Note:** In some cases, one endpoint might be mapped to multiple namespaces.
 This is often necessary for some API endpoints common to multiple pages (e.g. highstate API).
