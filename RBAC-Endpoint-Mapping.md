@@ -64,11 +64,24 @@ You need to add entries to the following DB tables:
    - `description`: A short paragraph to describe the purpose of the namespace. RBAC UI will display these descriptions to help users with administration.
        We also plan a full-text search field on this field to make browsing easier.
 
+*In many cases, you'll want to add your new endpoint(s) to an existing namespace. In that case, no changes are required in the `access.namespace` table.
+
  - `access.endpointNamespace`: The entry for endpoint to namespace relation
 
  - `access.accessGroupNamespace`: Specifies which access groups have access to the namespace
 
-#### Example
+**Note:** In some cases, one endpoint might be mapped to multiple namespaces.
+This is often necessary for some API endpoints common to multiple pages (e.g. highstate API).
+In this case, having access to at least one of the namespaces grants access to the endpoint.
+
+Another case is with Struts dispatch endpoints that handle multiple functions in a single endpoint.
+For example, Search toolbar action is mapped to all of `systems.search`, `software.search` and `patches.search` namespaces.
+Having access to any of these namespaces will grant access to the Search action. Inside the action,
+a helper method called `ensureRoleBasedAccess` further controls the access according to the conditional logic inside the handler.
+
+See: https://github.com/uyuni-project/uyuni/blob/master/java/code/src/com/redhat/rhn/frontend/action/SearchAction.java
+
+#### Examples
 
 ```sql
 -- New endpoints
