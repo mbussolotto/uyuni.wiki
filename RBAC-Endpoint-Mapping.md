@@ -64,7 +64,7 @@ You need to add entries to the following DB tables:
    - `description`: A short paragraph to describe the purpose of the namespace. RBAC UI will display these descriptions to help users with administration.
        We also plan a full-text search field on this field to make browsing easier.
 
-*In many cases, you'll want to add your new endpoint(s) to an existing namespace. In that case, no changes are required in the `access.namespace` table.
+*In many cases, you'll want to add your new endpoint(s) to an existing namespace. In that case, no changes are required in the `access.namespace` table.*
 
  - `access.endpointNamespace`: The entry for endpoint to namespace relation
 
