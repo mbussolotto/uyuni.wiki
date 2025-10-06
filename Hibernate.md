@@ -15,7 +15,7 @@ before we start to update hibernate to a new major version.
 
 The hbm.xml files have 2 sections:
 
-1. the mapping of tables and columns to variables
+1. the mapping of tables and columns to objects
 1. Named queries
 
 The mapping will changed to annotations in the java file.
@@ -29,6 +29,8 @@ We stay with Hibernate version 5 as long as these migration finished.
 We should run the unit and acceptance tests regular with these changes to find and fix problems as early as possible.
 
 #### Examples
+
+##### How to write queries
 
 HQL Query:
 
@@ -56,6 +58,25 @@ getSession().createNativeQuery("""
     .setParameter("proxyserver", proxyServer.getId())
     .uniqueResultOptional();
 ```
+
+##### How to handle cascade type "save-update"?
+
+https://docs.jboss.org/hibernate/orm/7.0/migration-guide/migration-guide.html#session-save-update
+
+```
+Relatedly, org.hibernate.annotations.CascadeType#SAVE_UPDATE has been removed
+in favor of org.hibernate.annotations.CascadeType#PERSIST and/or
+org.hibernate.annotations.CascadeType#MERGE
+```
+
+This means a `cascade="save-update"` will result into `cascade = {CascadeType.PERSIST, CascadeType.MERGE}`
+
+##### How to migrate a "Bag"
+
+Bag is something which does not exist in JPA.
+It was a unordered list which could have duplicates.
+
+When you find a "Bag", check if this is really needed. If not you can migrate it to a ManyToMany releation or similar.
 
 
 ### Migrate to new Hibernate version
