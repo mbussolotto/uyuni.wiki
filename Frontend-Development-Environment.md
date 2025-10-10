@@ -1,88 +1,78 @@
 ## Prerequisites
 
-Node and npm have to be installed, the minimum supported Node version is the [oldest LTS version still in maintenance](https://nodejs.dev/en/about/releases/).
+Node and NPM have to be installed, please see [`engines` in `package.json`](https://github.com/search?q=repo%3Auyuni-project%2Fuyuni+path%3Apackage.json+%22engines%22&type=code) for the required version. Uyuni targets [the Active LTS version of Node](https://nodejs.dev/en/about/releases/).
 
-    zypper in nodejs-default
+```sh
+zypper in nodejs22 npm22
+cd uyuni
+npm install
+```
 
-_Note: multiple node versions can be managed with [nvm](https://github.com/nvm-sh/nvm#intro)._
+> [!NOTE]  
+> If you need to use multiple versions of Node, you can use [nvm](https://github.com/nvm-sh/nvm).
 
-    npm install -g yarn
-    yarn install
-    # Do not run yarn upgrade
+## Frontend development proxy
 
-## Frontend Server - faster development cycle - frontend proxy server - yarn proxy
+The frontend development proxy will serve all local Javascript files with hot reload and proxy the rest of the application to a chosen backend server.
 
-Frontend proxy server that will serve all the local javascript files and proxy the rest for a chosen backend server.
+```sh
+# Don't forget about the https://
+npm run proxy https://server.tf.local
+```
 
-    # Don't forget about the https://
-    yarn proxy https://server.tf.local
+## Style guide of reusable components 
 
+We use a style guide to document reusable components. The guide can be accessed at [https://server.tf.local/rhn/manager/storybook](https://server.tf.local/rhn/manager/storybook) (replace `server.tf.local` with your server FQDN).
 
-## Frontend Server - React hot reload
+The guide automatically loads all files matching `.example.ts` and `.example.tsx` on a full build. Reusable components live in `web/html/src/components`. Development of new reusable components should start with the guide first. You can use the development proxy described above for ease of development.  
 
-React hot reload allows us to see our react changes without refreshing the whole page. For that to work we need to have our "yarn proxy" running and make sure the entry point of the react page we are working on has the hot reloading enabled. You can find an example here: https://github.com/uyuni-project/uyuni/blob/master/web/html/src/manager/content-management/create-project/create-project.js#L59
+<img width="2076" alt="Screenshot of the style guide" src="https://github.com/user-attachments/assets/6fb58423-7352-4b34-84ad-ac216b2a274f" />
 
-Just be aware that this mode doesn't work for all the changes as the components aren't remounted again. If you have new code inside constructor/lifecycle methods, you might need to reload the full page.
+## Scripts
 
-## React style guide of reusable components 
+The following scripts cover most day-to-day uses, see `package.json` for more:  
 
-We use [storybooks](https://storybook.js.org) to document our React reusable components. 
-This can be useful either to find which components can be reused while implementing a new feature or to understand the impact of changing a component. The development of the react reusable components ideally should be styleguide first.
+ - Run lint with autofixer: `npm run lint`
+ - Run unit tests: `npm run test`  
+ - Run the Typescript checker: `npm run tsc`  
+ - Build the web UI: `npm run build`  
+ - Run lint, tests, Typescript checker, and build the application: `npm run all`  
+ - Audit production dependencies: `npm run audit-production-dependencies`
+ - Run a development proxy against a server: `npm run proxy https://server.tf.local`  
 
-Instructions to run the styleguide (this assumes you have the frontend proxy server running):
+## Directory structure
 
-    yarn run storybook
+The `web` subdirectory consists of roughly the following main chunks:  
 
-After this all the files "<component_name<.stories.js" will be loaded as documentation inside the styleguide. You can consult the official docs [storybooks](https://storybook.js.org) for more information.
+ - `web/po`: Translations.
+ - `web/html/javascript`: Legacy scripts, most of them global. Over time we're slowly trying to sunset these piece by piece.  
+ - `web/html/src/branding`: Branding assets, such as stylesheet sources, fonts, images etc.
+ - `web/html/src/build`: Build tooling for the web UI.
+ - `web/html/src/components`, `web/html/src/core`, `web/html/src/manager`, `web/html/src/utils`: Source code for the web UI.
+ - `web/html/dist`: Output directory for the frontend build, do not check this directory in nor modify it directly, your changes will be overwritten by the next build.  
 
 ## Adding a new dependency
 
 To add a new dependency:
 
-    yarn add <depency_name> # For run-time or build-time dependencies
-    yarn add --dev <depency_name> # For development-only dependencies
+```sh
+npm install <depency_name> # For run-time or build-time dependencies
+npm install --save-dev <depency_name> # For development-only dependencies
+```
 
-After running this command run `yarn build` to update any relevant license files and update `spacewalk-web.changes`.
+After adding or removing a dependency, run `npm run build` to update any relevant license files.
 
-## How to add a new react page
+## Misc notes
 
-All the routes exported on the files 'manager/<*folder_name*>/index.js' will be automatically registered as react pages entries.
-Check the file [content-management/index.js](https://github.com/uyuni-project/uyuni/blob/master/web/html/src/manager/content-management/index.js) for an example. Each page there will have their own bundle automatically created and asynchronously fetched by webpack.
+### How to resolve `package-lock.json` conflicts
 
-### Folders Structure
-
-For the sake of organization, each new react page should be inside their own new folder. A good structure for a new React page would be:
-
-    src/manager/dashboard/dashboard.js
-    src/manager/dashboard/dashboard.renderer.js
-
-The file dashboard.renderer.js will provide a renderer function to render the page. This function can be obtained from anywhere using the global function: `spaImportReactPage('dashboard/dashboard').then(function(module) {module.renderer('id')}` 
-
-For an example take a look at the content-management feature.
-
-Bear in mind if the new react page is expected to grow a lot, instead of creating multiple react child pages, you could consider the creation of a Mini SPA react app adding client routing with "react-router" 
-
-## Adding a new Component
-
-All shared components are living in the `components` folder. Ideally for each component the following files should be created withing a sub-folder:
-
-* `<ComponentName>.ts`: contains the `ComponentName` code
-* `<ComponentName>.stories.ts`: holds some demo code to showcase the component in storybook. New story files should be written using the [Component Story Format (CSF)](https://storybook.js.org/docs/formats/component-story-format/).
-* `<ComponentName>.test.ts`: holds the [Jest](https://jestjs.io/docs/en/getting-started) tests for the component.
-
-When writing a component, ensure that every property flow type and component has a [JSDoc](https://jsdoc.app/) comment: those will be rendered by the storybook in the Docs tab. The downside of this is that all the property types of the component need to be defined in the component's file. Default property values are also displayed by Storybook.
-
-## yarn.lock conflicts - What should I do
-
-Conflicts on this file can be hard to solve manually, luckily Yarn has an internal tool to figure out conflicts.  
-
-* run Yarn with no arguments: `yarn`
+`package-lock.json` is a generated file, you generally don't want to resolve conflicts manually. First, try running `npm install` and see if NPM can resolve the conflicts automatically.  
 
 If this doesn't resolve all of the conflicts, you can try the following:  
 
 * solve conflicts with theirs
-* run `yarn add` again with the new dependencies you added
+* run `npm install` again with the new dependencies you added
 
-## Blogpost
+### Historical architecture notes
 
-Blogpost about frontend work on UYUNI until October 2019. In the comments, there might be some useful ideas for the future. https://medium.com/better-programming/dont-be-afraid-of-legacy-how-to-gradually-introduce-react-js-in-a-really-old-application-79876c0dfa42?source=friends_link&sk=5499d4c809b8ccd6af121f61fd7bacd4
+A blogpost about frontend work on Uyuni until October 2019: https://medium.com/better-programming/dont-be-afraid-of-legacy-how-to-gradually-introduce-react-js-in-a-really-old-application-79876c0dfa42?source=friends_link&sk=5499d4c809b8ccd6af121f61fd7bacd4
