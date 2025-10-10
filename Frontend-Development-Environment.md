@@ -64,6 +64,10 @@ After adding or removing a dependency, run `npm run build` to update any relevan
 
 ## Misc notes
 
+### VSCode
+
+If you use VSCode for development, please install [the ESLint extension](https://marketplace.visualstudio.com/items?itemName=dbaeumer.vscode-eslint).
+
 ### How to resolve `package-lock.json` conflicts
 
 `package-lock.json` is a generated file, you generally don't want to resolve conflicts manually. First, try running `npm install` and see if NPM can resolve the conflicts automatically.  
