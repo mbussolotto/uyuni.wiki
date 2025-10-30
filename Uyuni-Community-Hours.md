@@ -10,7 +10,7 @@ If you cannot attend, then recordings are shared at our [YouTube channel](https:
 
 # Next editions
 
-## Agenda for 2025.10.30
+## Agenda for 2025.11.27
 - TBD 
 
 # Past editions
