@@ -1,0 +1,1 @@
+See [`python/README.md`](https://github.com/uyuni-project/uyuni/blob/master/python/README.md) for more information about Python development, testing, and linting.
