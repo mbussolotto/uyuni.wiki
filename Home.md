@@ -20,6 +20,7 @@ Welcome to the Uyuni wiki!
 
 ## Python
 
+* [[Developing Python code|Python-Development]]
 * [[Configuring a remote Debugging of Python code with VSCode|Configuring-Remote-Python-Debugging-in-VSCode]]
 
 ## Java IDEs
