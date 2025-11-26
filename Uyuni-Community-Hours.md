@@ -11,7 +11,11 @@ If you cannot attend, then recordings are shared at our [YouTube channel](https:
 # Next editions
 
 ## Agenda for 2025.11.27
-- TBD 
+
+- Playbook Variable Editor in Ansible UI (Richa)
+- The Maven migration: a quick overview (Thomas)
+- Sumaform adoption of OpenTofu (Paolo)
+- Hack week is coming, remain curious! (Marina)
 
 # Past editions
 
