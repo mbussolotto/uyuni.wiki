@@ -10,6 +10,10 @@ If you cannot attend, then recordings are shared at our [YouTube channel](https:
 
 # Next editions
 
+## Agenda for TBD
+
+# Past editions
+
 ## Agenda for 2025.11.27
 
 - Playbook Variable Editor in Ansible UI (Richa)
@@ -17,7 +21,7 @@ If you cannot attend, then recordings are shared at our [YouTube channel](https:
 - Sumaform adoption of OpenTofu (Paolo)
 - Hack week is coming, remain curious! (Marina)
 
-# Past editions
+Recording: [YouTube](https://youtu.be/bglyjOtfL5Y)
 
 ## Agenda for 2025.09.25 
 
