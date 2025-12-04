@@ -55,7 +55,7 @@ That is because nowadays the major effort for Uyuni is getting a build of the Sa
 
 **TODO: Link to give a bit more of context about the Salt Bundle, if there's any**
 
-## Test existing builds of the bundle
+## Step 1: Try an existing build of the bundle
 
 Therefore the first thing to evaluate is if your new distribution, or the new version for an existing distribution is already compatible with something we have.
 
@@ -65,3 +65,17 @@ Therefore the first thing to evaluate is if your new distribution, or the new ve
 4. Download the package and install it
 5. Run `venv-salt-call --local pkg.list_repos` and Salt should report to you the list of repositories on the system.
 
+Does it work? Then great! There are big chances that the rest of Salt as well as other packages in the client tools will just work!
+
+Does it fail? Then carry on with the rest of the guide, but be aware you won't be able to test your changes for the time being. Don't feel discouraged, however, you will be doing a very important part of the job already, even without the tests!
+
+## Step 2: Add repositories to `spacewalk-common-channels.ini`
+
+Regardless of the situation with this new distribution, new channels will be needed. Even if the distribution reuses repositories from an existing distribution!
+
+Inspect the list of repositories. How to do it depends on your distribution.
+
+In the end you need to add them to https://github.com/uyuni-project/uyuni/blob/master/utils/spacewalk-common-channels.ini
+
+Even if it looks to be trivial, some things to keep in mind:
+- Definition for the channel and the repository 
