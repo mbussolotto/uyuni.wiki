@@ -6,6 +6,7 @@ To know what piece of software is where, you can check https://www.uyuni-project
 
 If you want to add support for a new OS or a new OS version, please have a look at the following places:
 
+- [[Guide: Adding a new client OS to Uyuni]]
 - [sumaform](https://github.com/uyuni-project/sumaform)
   - add client support for libvirt (`base/maint.f`, `host/user_data.yaml`)
   - add new image to image list (`null/base/variables.tf`, `cucumber_testsuite/variables.tf`)
