@@ -12,8 +12,8 @@ If you are able to create the code and code, it's already a big step forward, ev
 
 # What this guide is NOT about (at least for now)
 
-- How to add a new OS that does not use `RPM`/`DEB` as packaging format
-- How to add a new OS that does not use `apt`/`yum`/`dnf`/`zypper` as the package management tool
+- How to add a new GNU/Linux distribution that does not use `RPM`/`DEB` as packaging format
+- How to add a new GNU/Linux distribution that does not use `apt`/`yum`/`dnf`/`zypper` as the package management tool
 - How to build the Salt Bundle for this distribution or new version of an existing distribution
 - How to fully test that your code is working:
   - This will not even be possible if you are adding a new version of a OS, if you can't reuse an existing build of the Salt Bundle
