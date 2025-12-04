@@ -54,7 +54,7 @@ This means such distributions could be added with little effort in terms of code
 That is because nowadays the major effort for Uyuni is getting a build of Salt (used everywhere in Uyuni) in a bundle that is able to manage the relevant GNU/Linux Distribution. You can [learn a bit more about the Salt Bundle at the Uyuni Documentation](https://www.uyuni-project.org/uyuni-docs/en/uyuni/client-configuration/contact-methods-saltbundle.html#_what_is_salt_bundle).
 
 
-## Step 1: Try an existing build of the bundle
+## Try an existing build of the bundle
 
 Therefore the first thing to evaluate is if your new distribution, or the new version for an existing distribution is already compatible with something we have.
 
@@ -68,7 +68,7 @@ Does it work? Then great! There are big chances that the rest of Salt as well as
 
 Does it fail? Then carry on with the rest of the guide, but be aware you won't be able to test your changes for the time being. Don't feel discouraged, however, you will be doing a very important part of the job already, even without the tests!
 
-## Step 2: Add repositories to `spacewalk-common-channels.ini`
+# Step 2: Add repositories to `spacewalk-common-channels.ini`
 
 Regardless of the situation with this new distribution, new channels will be needed. Even if the distribution reuses repositories from an existing distribution!
 
