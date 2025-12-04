@@ -12,7 +12,7 @@ If you are able to create the code and code, it's already a big step forward, ev
 
 # What this guide is NOT about (at least for now)
 
-- How to add a new OS that does not use `RPM`/DEB` as packaging format
+- How to add a new OS that does not use `RPM`/`DEB` as packaging format
 - How to add a new OS that does not use `apt`/`yum`/`dnf`/`zypper` as the package management tool
 - How to fully test that your code is working:
   - This will not even be possible if you are adding a new version of a OS, as you'd need to generate a new Salt Bundle build
