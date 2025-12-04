@@ -1,0 +1,61 @@
+# Last update
+
+December 5th, 2025
+
+# What this guide is about
+
+1. How to create the code to add a new version of a GNU/Linux distribution we already have in Uyuni
+2. How to create the code to add a new GNU/Linux distribution which is based on an GNU/Linux distribution and version we in Uyuni
+3. What pieces of the documentation you need to change depending on the following points above
+
+If you are able to create the code and code, it's already a big step forward, even if it's not 100% complete! :-)
+
+# What this guide is NOT about (at least for now)
+
+- How to add a new OS that does not use `RPM`/DEB` as packaging format
+- How to add a new OS that does not use `apt`/`yum`/`dnf`/`zypper` as the package management tool
+- How to fully test that your code is working:
+  - This will not even be possible if you are adding a new version of a OS, as you'd need to generate a new Salt Bundle build
+  - Still, there will be some hints included for cases where you can resuse an existing bundle!
+
+# Prerequisites
+
+- You are familiar with GNU/Linux
+- You can understand code from programming languages even if you're not familiar with them. Depending on the case, we'll using a bit of:
+  - Python
+  - SLS states
+  - SQL scripts for PostgreSQL
+  - Bash
+  - SPEC files (and OBS)
+  - AsciiDoc
+  - Java
+- You are familiar with Git and GitHub, or at least willing to learn on your own, so you can end up preparing a fork and a Pull Request
+- If you will be doing some testing, you have access to a machine powerful enough to deploy a VM for the server on the bare minimal requirements, as well as at least one VM with the OS you are adding (ideally three so you can test things quicker)
+
+You do not need to be a super experienced Software Engineer for this, do not worry! Pre-sales, Release Engineers, and Engineering Managers we already able to do this kind of contributions! :-)
+
+# Step 1: Is the GNU/Linux distribution you intend to add compatible with anything we already have?
+
+## Why is this important?
+Keep in mind that nowadays a lot of GNU/Linux distributions are based on an existing one, or are even rebuilds, some cases with some extras
+
+A few examples:
+- Rocky Linux and Alma Linux are rebuilds of Red Hat Linux Enterprise
+- Raspberry Pi OS for armh is a rebuild of Debian GNU/Linux, with a couple of extra repositories
+- Raspberry Pi OS for arm64 is a Debian GNU/Linux with an extra repository
+- Amazon Linux 2 (EoL in mid-2026) was based on CentOS7
+- Amazon Linux 2023 is based on CentOS9
+- Alibaba Cloud Linux based on CentOS
+- openEuler is based on CentOS
+
+This means such distributions could be added with little effort in terms of code, does not matter if they were added as completely new or as new versions.
+
+That is because nowadays the major effort for Uyuni is getting a build of the Salt Bundle that is able to manage the GNU/Linux Distribution. Salt is using everywhere in Uyuni, and the bundle allows us to provide a package that works on the each supported system regardless of the python version or python modules provided by the distribution (as well also ignoring some other requirements that could cause problem).
+
+**TODO: Link to give a bit more of context about the Salt Bundle**
+
+## Test existing builds of the bundle
+
+Therefore the first thing to evaluate is if your new distribution, or the new version for an existing distribution is already compatible with something we have.
+
+
