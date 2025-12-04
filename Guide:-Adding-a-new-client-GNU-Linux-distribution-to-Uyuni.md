@@ -59,4 +59,9 @@ That is because nowadays the major effort for Uyuni is getting a build of the Sa
 
 Therefore the first thing to evaluate is if your new distribution, or the new version for an existing distribution is already compatible with something we have.
 
+1. Find if this distribution you want to add is based on something else
+2. Try to match it with one of the distributions listed at https://www.uyuni-project.org/pages/stable-version.html#clienttools
+3. Inspect the repository for that distribution, find the `venv-salt-minion` package. Where exactly depends on the repository format as well as the architecture you want to test.
+4. Download the package and install it
+5. Run `venv-salt-call --local pkg.list_repos` and Salt should report to you the list of repositories on the system.
 
