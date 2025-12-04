@@ -24,7 +24,7 @@ If you are able to create the code and code, it's already a big step forward, ev
 - You are familiar with GNU/Linux
 - You can understand code from programming languages even if you're not familiar with them. Depending on the case, we'll using a bit of:
   - Python
-  - SLS states
+  - Salt states (SLS)
   - SQL scripts for PostgreSQL
   - Bash
   - SPEC files (and OBS)
