@@ -8,7 +8,7 @@ December 5th, 2025
 2. How to create the code to add a new GNU/Linux distribution which is based on an GNU/Linux distribution and version we in Uyuni
 3. What pieces of the documentation you need to change depending on the following points above
 
-If you are able to create the code and code, it's already a big step forward, even if it's not 100% complete! :-)
+If you are able to create the code and documentation and and submit PRs, it's already a big step forward, even if it's not 100% complete! :-)
 
 # What this guide is NOT about (at least for now)
 
