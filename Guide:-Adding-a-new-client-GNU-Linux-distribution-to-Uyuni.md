@@ -77,4 +77,16 @@ Inspect the list of repositories. How to do it depends on your distribution.
 In the end you need to add them to https://github.com/uyuni-project/uyuni/blob/master/utils/spacewalk-common-channels.ini
 
 Even if it looks to be trivial, some things to keep in mind:
-- Definition for the channel and the repository 
+- Definition for the channel and the repository are unified. So in other words, every definition at this file will create one channel with single repository.
+- We always define one repository as parent of all the others.
+- Regarding GPG keys:
+  - DEB based systems do not need a GPG key specified
+  - RPM based system do need a GPG key specified
+  - If the child channels use the same GPG as the parent, you don't need to specify them each time
+  - For channels from the OS, how to get the GPG depends (sometimes is on the repositories, sometimes only locally...)
+  - But the client tools will for sure use a different one, so make sure you include it. You can get it from the repository for the client tools.
+- Regarding architectures:
+  - For RPM based systems, you can specify one channel with multiple architectures
+  - For DEB based systems, each architecture must be on its own channel. So if you have two architectures you need to set of different channels. **TODO: Can't remember why, document if possible**
+
+
