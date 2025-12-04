@@ -51,9 +51,8 @@ A few examples:
 
 This means such distributions could be added with little effort in terms of code, does not matter if they were added as completely new or as new versions.
 
-That is because nowadays the major effort for Uyuni is getting a build of the Salt Bundle that is able to manage the relevant GNU/Linux Distribution. Salt is using everywhere in Uyuni, and the bundle allows us to provide a package that works on the each supported system regardless of the python version or python modules provided by the distribution (as well also ignoring some other requirements that could cause problem).
+That is because nowadays the major effort for Uyuni is getting a build of Salt (used everywhere in Uyuni) in a bundle that is able to manage the relevant GNU/Linux Distribution. You can [learn a bit more about the Salt Bundle at the Uyuni Documentation](https://www.uyuni-project.org/uyuni-docs/en/uyuni/client-configuration/contact-methods-saltbundle.html#_what_is_salt_bundle).
 
-**TODO: Link to give a bit more of context about the Salt Bundle, if there's any**
 
 ## Step 1: Try an existing build of the bundle
 
