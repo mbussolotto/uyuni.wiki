@@ -237,3 +237,6 @@ You should also render the documentation. How to do this, and a lot more of info
 
 # TODO: Step 7: Bonus, identify package vendors via GPG keys
 
+# TODO: Step 8: Testsuite and tests
+
+# TODO: Step 9: Bonus, Java
