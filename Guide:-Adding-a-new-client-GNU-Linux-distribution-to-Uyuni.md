@@ -73,9 +73,8 @@ Does it fail? Then carry on with the rest of the guide, but be aware you won't b
 
 Regardless of the situation with this new distribution, new channels will be needed. Even if the distribution reuses repositories from an existing distribution!
 
-Inspect the list of repositories on a VM. How to do it depends on your distribution.
-
-In the end you need to add them to https://github.com/uyuni-project/uyuni/blob/master/utils/spacewalk-common-channels.ini
+1. Inspect the list of repositories on a VM. How to do it depends on your distribution.
+2. Add them to https://github.com/uyuni-project/uyuni/blob/master/utils/spacewalk-common-channels.ini
 
 Even if it looks to be trivial, some things to keep in mind:
 - Regarding what what repositories to add:
@@ -105,3 +104,40 @@ The easiest way is to push your changes to Git, get the URL for the RAW `spacewa
 Then you can call `spacewalk-common-channels` normally.
 
 **IMPORTANT:** Take note of the channel names you will be using for adding them! You are going to need them later to generate the documentation.
+
+# Step 3: Bootstrap repository definitions
+
+When a client is onboarded to Uyuni, the usual way of doing it is using the WebUI, the API or the bootstrap script.
+
+To do this, Uyuni generates a bootstrap repository that contains only the Salt Bundle and any require dependencies from the OS to be able to install it easily, so the process is fully automated.
+
+1. Find out the what packages are required by the Bundle and not installed by default:
+   - You can install a VM with the most minimalistic option the distribution allows, or as an alternative you could try with a container.
+   - Install the RPM/DEB for the Salt Bundle bundle. If something is missing it will tell you.
+   - Install missing dependencies until you can install the Salt bundle, taking notes during the process.
+2. Add the bootstrap repository information to https://github.com/uyuni-project/uyuni/blob/master/susemanager/src/mgr_bootstrap_data.py
+   - The file starts with list of packages. Depending on the kind of distribution you are trying to add, you can try to reuse an existing list.
+   - In any case, you need to add a repository definition below, as part of the variable `DATA`.
+
+Even if it looks to be trivial, some things to keep in mind:
+- You need on repository definition for each architecture
+- The repository name must end with `<ARCHITECTURE>-uyuni`
+- `BASECHANNEL` will be the parent channel you added at `Step 2` and must end with `-<ARCHITECTURE>`
+- Make sure you use the right `PKGLIST`, reusing an existing one if that was possible, or using the new one you added.
+- `DEST` depends on the distribition. General format is `/pub/repositories/<OS_GRAIN>/<MAJORVERSION>/<MINOR_VERSION>/bootstrap/`
+   - `<OS_GRAIN>` comes as the `os` grain from Salt (some exceptions apply, we'll see later)
+   - Major version is mandatory. For Rolling Release distributions the value is `0`
+   - Minor version is optional, and mostly used for Distributions that maintain several minor versions in paralell (such as Ubuntu, openSUSE or SUSE Linux Enterprise)
+   - There's no need to specify the architecture.
+- If the repository will be DEB based, you need to to specify the type as `"TYPE": "deb"`
+- Repositories not ending with `-uyuni` in the name are intended for SUSE Multi-Linux Manager, you don't need to worry about then.
+
+## How to test your changes
+
+Uyuni Server is now a Container, so you need to deploy `src/mgr_bootstrap_data.py` there. 
+
+The easiest way is to push your changes to Git, get the URL for the RAW `mgr_bootstrap_data.py` file via the UI (or fill `https://raw.githubusercontent.com/<your_Github_username>/<your_repository_name>/<branch_name>/susemanager/src/mgr_bootstrap_data.py`, then from inside the container `curl <URL> -o /etc/rhn/spacewalk-common-channels.ini` to download the file to the right place.
+
+Then you can call `mgr-bootstrap-repository` normally. Make sure you check all the bootstrap repositories you added.
+
+   
