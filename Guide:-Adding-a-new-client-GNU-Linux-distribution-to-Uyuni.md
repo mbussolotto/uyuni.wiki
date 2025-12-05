@@ -163,7 +163,7 @@ When you bootstrap again, the log `/var/log/salt-ssh.log` at the future client w
 
 You could also inspect the logs `/var/log/salt/api` and `/var/log/salt/master` at the Uyuni Server, as well as the logs at `/var/log/rhn`
 
-## Failures as a regular Salt client
+## Failures bootstrapping from WebUI
 
 Most usual situations:
 
@@ -171,9 +171,22 @@ Most usual situations:
   Assuming the Salt Bundle is installable, we recommend creating a new VM for a client to play around, install the Salt Bundle and calling `venv-salt-call --local get.grains` to inspect the Salt grains, in particular `os`, `oscodename`, `osrelease_info` and `os_family`.
   In particular, Salt defines a map of Families  at https://github.com/vzhestkov/salt-saltstack/blob/master/salt/grains/core.py
   If your new distribution is part of a family, but not correctly identified. You'd need a patch for Salt (something similar to https://github.com/saltstack/salt/pull/67796/files or even https://github.com/saltstack/salt/pull/66991/files if the new distribution is just a spin of another one). This is important because otherwise Salt identifies the distribution as something completely new. In most situations this all that's needed.
+  **NOTE:** How to prepare a fix for Salt is out of the scope of this guide, but we encourage you to have a look [Salt Guide for Contributors](https://github.com/saltstack/salt/blob/master/CONTRIBUTING.rst)
 
 - Salt identifies the new distribution, but the bootstrap repository URL is not calculated correctly
   Could be [`logic at the bootstrap salt states`](https://github.com/uyuni-project/uyuni/blob/master/susemanager-utils/susemanager-sls/salt/bootstrap/init.sls needs to be extended.
 
 - Something else is failing on the Salt states
   Could be you need to adapt some other Salt states at https://github.com/uyuni-project/uyuni/tree/master/susemanager-utils/susemanager-sls/salt
+
+In the last to cases, you can deploy your changes to test them in a way similar to the way you deployed changes for `Step 2` and `Step 3` (only paths on the server will be different, but you can use the `find` command to find them easily)
+
+Salt SSH client do not have anything really special, 
+
+## Failures bootstrapping from Bootstrap script
+
+The bootstrap script uses some states WebUI uses, but not https://github.com/uyuni-project/uyuni/blob/master/susemanager-utils/susemanager-sls/salt/bootstrap/init.sls.
+
+The logic for this is at https://github.com/uyuni-project/uyuni/blob/master/spacewalk/certs-tools/rhn_bootstrap_strings.py and it's quite similar, with the difference that it uses `/etc/os-release` to build the path for the Bootstrap repository.
+
+In this case, you can deploy your changes to test them in a way similar to the way you deployed changes for `Step 2` and `Step 3`, with the path on the Server being in this case `/usr/lib/python3.6/site-packages/certs/rhn_bootstrap_strings.py`. Then follow the [Uyuni documentation](https://www.uyuni-project.org/uyuni-docs/en/uyuni/client-configuration/registration-bootstrap.html) as usual.
