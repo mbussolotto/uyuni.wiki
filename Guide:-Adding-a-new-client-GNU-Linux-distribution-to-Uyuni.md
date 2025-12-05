@@ -105,6 +105,8 @@ Then you can call `spacewalk-common-channels` normally.
 
 **IMPORTANT:** Take note of the channel names you will be using for adding them! You are going to need them later to generate the documentation.
 
+## TODO: Talk about adding GPG keys
+
 # Step 3: Bootstrap repository definitions
 
 When a client is onboarded to Uyuni, the usual way of doing it is using the WebUI, the API or the bootstrap script.
@@ -190,3 +192,48 @@ The bootstrap script uses some states WebUI uses, but not https://github.com/uyu
 The logic for this is at https://github.com/uyuni-project/uyuni/blob/master/spacewalk/certs-tools/rhn_bootstrap_strings.py and it's quite similar, with the difference that it uses `/etc/os-release` to build the path for the Bootstrap repository.
 
 In this case, you can deploy your changes to test them in a way similar to the way you deployed changes for `Step 2` and `Step 3`, with the path on the Server being in this case `/usr/lib/python3.6/site-packages/certs/rhn_bootstrap_strings.py`. Then follow the [Uyuni documentation](https://www.uyuni-project.org/uyuni-docs/en/uyuni/client-configuration/registration-bootstrap.html) as usual.
+
+# Step 5: Run some smoke tests
+
+If you could bootstrap at least one client, it's time to run some tests to verify that basic things are working, namely:
+
+- Package management: try to install, remove and update a package
+- Patching: see if Uyuni detects any patch to be applied to the client, and if you can apply said patch
+  - Could be you need to wait a few days
+  - Keep in mind not all GNU/Linux Distributions offer patches
+- [Enable a formula](https://www.uyuni-project.org/uyuni-docs/en/uyuni/reference/systems/system-details/sd-formulas.html) (for example the one for locale) and adjust it (for locale: change the timezone to UTC or  adifferent one), then apply the highstate. Verify that there are no errors.
+- Use [salt remote commands](https://www.uyuni-project.org/uyuni-docs/en/uyuni/reference/salt/salt-remote-commands.html) at least once
+
+Take not of all results.
+
+# TODO: Step 6: Documentation
+
+The Uyuni documentation is stored at github.com/uyuni-project/uyuni-docs/
+
+At this stage, you are ready to prepare a PR for the documentation.
+
+1. Familiarize yourself with https://github.com/uyuni-project/uyuni-docs/blob/master/parameters.yml. It is important as you should always use a parameter when talking about the Distribution. For example at the doc you will be using `{oracle}` and not `Oracle Linux`
+  - This is important as if for example Oracle changes the company name, we don't need to change doces of documents. We change just this file and a rebuild of the documentation will see the change.
+2. If you new distribution is not there, you need to add at least one new parameter to that file. Say for example you want to add `My Awesome Linux`. You'd crate a key `myawesome`, with value `My Awesome Linux`.
+3. All the other files you will need to change are at https://github.com/uyuni-project/uyuni-docs/tree/master/modules/client-configuration
+
+There are now two possibilities:
+1. You are adding just a new version of an Distribution that is already at Uyuni, so you need to modify.
+   - `pages/clients-<distribution>.adoc`
+   - `pages/supported-features-<distribution>.adoc`
+   - `pages/supported-features.adoc`
+2. You are adding a completely new Distribution (does not matter if it's based on something else, as long as it's not a spinoff), so you need to:
+   - Create new files:
+     - `pages/registration-overview-<distribution>.adoc`   
+     - `pages/clients-<distribution>.adoc`
+     - `pages/supported-features-<distribution>.adoc`
+     - `pages/supported-features.adoc`
+   - Add the files to the table of contents by changing:
+     - `nav-client-configuration-guide.adoc`
+
+Finally, in all cases, you need to add an entry to https://github.com/uyuni-project/uyuni-docs/blob/master/CHANGELOG.md
+
+You should also render the documentation. How to do this, and a lot more of information about how to contribute to the Documentation is at the [Documentation Wiki](https://github.com/uyuni-project/uyuni-docs/wiki)
+
+# TODO: Step 7: Bonus, identify package vendors via GPG keys
+
