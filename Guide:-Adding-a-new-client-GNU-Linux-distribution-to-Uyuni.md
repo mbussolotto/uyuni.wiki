@@ -83,11 +83,13 @@ Even if it looks to be trivial, some things to keep in mind:
 - Regarding GPG keys:
   - DEB based systems do not need a GPG key specified
   - RPM based system do need a GPG key specified
-  - If the child channels use the same GPG as the parent, you don't need to specify them each time
-  - For channels from the OS, how to get the GPG depends (sometimes is on the repositories, sometimes only locally...)
-  - But the client tools will for sure use a different one, so make sure you include it. You can get it from the repository for the client tools.
+  - If the child channels use the same GPG as the parent, you don't need to specify them each time. By not specifying it, the GPG key will be inherited automatically
+  - For channels from the distribution, how to get the GPG depends on the distribution (sometimes is on the repositories, sometimes only locally...)
+  - What's certain is that the client tools will for sure use a different one, so make sure you include it. You can get it from the repository for the client tools.
 - Regarding architectures:
   - For RPM based systems, you can specify one channel with multiple architectures
   - For DEB based systems, each architecture must be on its own channel. So if you have two architectures you need to set of different channels. **TODO: Can't remember why, document if possible**
+- Regarding substitutions
+  - You will see it's possible to use [basic interpolation](https://docs.python.org/3/library/configparser.html#interpolation-of-values) (such as `%(base_channel)s`). Use it to make maintenance of the file easier.
 
 
