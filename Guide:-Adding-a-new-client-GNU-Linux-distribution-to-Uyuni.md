@@ -105,7 +105,7 @@ Then you can call `spacewalk-common-channels` normally.
 
 **IMPORTANT:** Take note of the channel names you will be using for adding them! You are going to need them later to generate the documentation.
 
-## TODO: Talk about adding GPG keys
+## TODO: Talk about adding GPG keys for reposync, as it's a classical problem
 
 # Step 3: Bootstrap repository definitions
 
