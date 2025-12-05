@@ -124,8 +124,8 @@ Even if it looks to be trivial, some things to keep in mind:
 - The repository name must end with `<ARCHITECTURE>-uyuni`
 - `BASECHANNEL` will be the parent channel you added at `Step 2` and must end with `-<ARCHITECTURE>`
 - Make sure you use the right `PKGLIST`, reusing an existing one if that was possible, or using the new one you added.
-- `DEST` depends on the distribition. General format is `/pub/repositories/<OS_GRAIN>/<MAJORVERSION>/<MINOR_VERSION>/bootstrap/`
-   - `<OS_GRAIN>` comes as the `os` grain from Salt (some exceptions apply, we'll see later)
+- `DEST` depends on the distribition. General format is `/pub/repositories/<OS>/<MAJORVERSION>/<MINOR_VERSION>/bootstrap/`
+   - `<OS>` is calculated at https://github.com/uyuni-project/uyuni/blob/master/susemanager-utils/susemanager-sls/salt/bootstrap/init.sls (as `os_base`)
    - Major version is mandatory. For Rolling Release distributions the value is `0`
    - Minor version is optional, and mostly used for Distributions that maintain several minor versions in paralell (such as Ubuntu, openSUSE or SUSE Linux Enterprise)
    - There's no need to specify the architecture.
@@ -140,4 +140,40 @@ The easiest way is to push your changes to Git, get the URL for the RAW `mgr_boo
 
 Then you can call `mgr-bootstrap-repository` normally. Make sure you check all the bootstrap repositories you added.
 
-   
+# Step 4: Try to bootstrap
+
+Now that we have repositories synced and bootstrap repositories, we need to try to bootstrap a client in three ways:
+- [From WebUI as a regular Salt client](https://www.uyuni-project.org/uyuni-docs/en/uyuni/client-configuration/registration-webui.html)
+- [From WebUI as a Salt SSH client (`Manage System Completely via SSH`)](https://www.uyuni-project.org/uyuni-docs/en/uyuni/client-configuration/registration-webui.html)
+- [Using a bootstrap script at the future Uyuni client](https://www.uyuni-project.org/uyuni-docs/en/uyuni/client-configuration/registration-bootstrap.html).
+
+Testing this does not require at this stage any special steps.
+
+If any of the methods is failing, there can be several things that could be causing the problem.
+
+## How to get the real failure
+
+Sometimes the error can be clear on the logs, be it at the UI or the boostrap script.
+
+But sometimes you get a more generic error, and you need to do some debugging, in particular if you are bootstrapping from UI.
+
+The easiest way is to enable debguging for debugging WebUI issues is editing `/etc/salt/master.d/salt-ssh-logging.conf` at the Uyuni Server Container and change `log_level: warning` to `log_level: debug`.  Then restart the `salt-api` and `salt-master` services using `systemctl`.
+
+When you bootstrap again, the log `/var/log/salt-ssh.log` at the future client will have way more information.
+
+You could also inspect the logs `/var/log/salt/api` and `/var/log/salt/master` at the Uyuni Server, as well as the logs at `/var/log/rhn`
+
+## Failures as a regular Salt client
+
+Most usual situations:
+
+- Salt does not identify the new distribution.
+  Assuming the Salt Bundle is installable, we recommend creating a new VM for a client to play around, install the Salt Bundle and calling `venv-salt-call --local get.grains` to inspect the Salt grains, in particular `os`, `oscodename`, `osrelease_info` and `os_family`.
+  In particular, Salt defines a map of Families  at https://github.com/vzhestkov/salt-saltstack/blob/master/salt/grains/core.py
+  If your new distribution is part of a family, but not correctly identified. You'd need a patch for Salt (something similar to https://github.com/saltstack/salt/pull/67796/files or even https://github.com/saltstack/salt/pull/66991/files if the new distribution is just a spin of another one). This is important because otherwise Salt identifies the distribution as something completely new. In most situations this all that's needed.
+
+- Salt identifies the new distribution, but the bootstrap repository URL is not calculated correctly
+  Could be [`logic at the bootstrap salt states`](https://github.com/uyuni-project/uyuni/blob/master/susemanager-utils/susemanager-sls/salt/bootstrap/init.sls needs to be extended.
+
+- Something else is failing on the Salt states
+  Could be you need to adapt some other Salt states at https://github.com/uyuni-project/uyuni/tree/master/susemanager-utils/susemanager-sls/salt
