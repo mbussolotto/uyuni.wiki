@@ -73,13 +73,17 @@ Does it fail? Then carry on with the rest of the guide, but be aware you won't b
 
 Regardless of the situation with this new distribution, new channels will be needed. Even if the distribution reuses repositories from an existing distribution!
 
-Inspect the list of repositories. How to do it depends on your distribution.
+Inspect the list of repositories on a VM. How to do it depends on your distribution.
 
 In the end you need to add them to https://github.com/uyuni-project/uyuni/blob/master/utils/spacewalk-common-channels.ini
 
 Even if it looks to be trivial, some things to keep in mind:
-- Definition for the channel and the repository are unified. So in other words, every definition at this file will create one channel with single repository.
-- We always define one repository as parent of all the others.
+- Regarding what what repositories to add:
+  - Add only repositories for binaries (no debuginfo or sources)
+  - Add disable binary repositories
+- Regarding to the structure of the file:
+   - Definition for the channel and the repository are unified. So in other words, every definition at this file will create one channel with single repository.
+   - We always define one repository as parent of all the others, which are children
 - Regarding GPG keys:
   - DEB based systems do not need a GPG key specified
   - RPM based system do need a GPG key specified
@@ -92,4 +96,12 @@ Even if it looks to be trivial, some things to keep in mind:
 - Regarding substitutions
   - You will see it's possible to use [basic interpolation](https://docs.python.org/3/library/configparser.html#interpolation-of-values) (such as `%(base_channel)s`). Use it to make maintenance of the file easier.
 
+## How to test your changes
 
+Uyuni Server is now a Container, so you need to deploy `spacewalk-common-channels.ini` there. 
+
+The easiest way is to push your changes to Git, get the URL for the RAW `spacewalk-common-channels.ini` file via the UI (or fill `https://raw.githubusercontent.com/<your_Github_username>/<your_repository_name>/<branch_name>/utils/spacewalk-common-channels.ini`, then from inside the container `curl <URL> -o /etc/rhn/spacewalk-common-channels.ini` to download the file to the right place.
+
+Then you can call `spacewalk-common-channels` normally.
+
+**IMPORTANT:** Take note of the channel names you will be using for adding them! You are going to need them later to generate the documentation.
