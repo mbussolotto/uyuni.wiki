@@ -11,7 +11,7 @@ If you cannot attend, then recordings are shared at our [YouTube channel](https:
 # Next editions
 
 ## Agenda for 2026.01.27
-- Hack Week 25: New distributions as clients for Uyuni
+- Hack Week 25: New distributions as clients for Uyuni (Julio)
 
 # Past editions
 
