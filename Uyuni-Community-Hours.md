@@ -14,7 +14,7 @@ If you cannot attend, then recordings are shared at our [YouTube channel](https:
 - Hack Week 25: New distributions as clients for Uyuni (Julio)
 - Hack Week 25: Ansible to Salt Integration (Victor)
 - Hack week 25: Latest improvements in testing z/VM clients (Éric)
-- Public available Uyuni Test Reports
+- Public available Uyuni Test Reports (Óscar)
 
 # Past editions
 
