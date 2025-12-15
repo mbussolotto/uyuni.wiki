@@ -12,6 +12,7 @@ If you cannot attend, then recordings are shared at our [YouTube channel](https:
 
 ## Agenda for 2026.01.29
 - Hack Week 25: New distributions as clients for Uyuni (Julio)
+- Hack Week 25: Ansible to Salt Integration (Victor)
 
 # Past editions
 
