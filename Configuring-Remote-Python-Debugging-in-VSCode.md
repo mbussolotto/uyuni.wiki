@@ -45,6 +45,22 @@ You can verify that the port is now exposed:
 podman ps | grep 5678
 ```
 
+Note, in some environments (e.g. behind a VPN), exposing the `5678` port to all interfaces might cause severe slowdown (e.g. it might take >2 minutes to connect to the debugger). In such cases, you can restrict the exposed port to localhost:
+
+```
+...file omitted...
+        -p [::]:8002:8002 \
+        -p 127.0.0.1:5678:5678 \
+        -v var-cobbler:/var/lib/cobbler
+...file omitted...
+```
+
+Because the interface is exposed for the localhost only, you must create an SSH tunnel to connect debugpy to it, e.g.:
+
+```
+ssh -L 5678:localhost:5678 root@IP_OF_VM
+```
+
 # Installing Debugpy
 
 First, ssh to your server and execute `mgrctl term` to gain access to the container.
@@ -116,7 +132,7 @@ The full JSON file might look as such:
             "type": "debugpy",
             "request": "attach",
             "connect": {
-                "host": "192.127.5.5",
+                "host": "192.127.5.5", // or "localhost" if you use the SSH tunnel
                 "port": 5678
             },
             "justMyCode": false,
