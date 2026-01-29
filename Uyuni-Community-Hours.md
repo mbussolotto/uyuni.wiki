@@ -10,6 +10,11 @@ If you cannot attend, then recordings are shared at our [YouTube channel](https:
 
 # Next editions
 
+## Agenda for 2026.02.26
+- TBD
+
+# Past editions
+
 ## Agenda for 2026.01.29
 - Uyuni 2026.01: The Latest & Greatest & a "Pardon Our Dust" Warning (Marina) 
 - Hack Week 25: New distributions as clients for Uyuni (Julio)
@@ -18,7 +23,7 @@ If you cannot attend, then recordings are shared at our [YouTube channel](https:
 - Hack week 25: Latest improvements in testing z/VM clients (Éric)
 - Public available [Uyuni Test Reports](https://test-reports.uyuni-project.org/) (Óscar)
 
-# Past editions
+Recording: [YouTube](https://youtu.be/xASWCcPUA8Q)
 
 ## Agenda for 2025.11.27
 
