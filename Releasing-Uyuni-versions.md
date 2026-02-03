@@ -103,6 +103,8 @@
     ``` 
     osc release systemsmanagement:Uyuni:Stable
     ```
+    (No snapshots for the Uyuni Client Tools)
+
 1. Merge the PRs for the site, the main doc and ReportDB, and the API doc.
 1. Review that the [site](https://github.com/uyuni-project/uyuni-project.github.io/actions/workflows/pages/pages-build-deployment), [main doc and ReportDB](https://github.com/uyuni-project/uyuni-docs/actions/workflows/pages/pages-build-deployment), and the [API doc](https://github.com/uyuni-project/uyuni-docs-api/actions/workflows/pages/pages-build-deployment) were published
 1. Create a git branch (`Uyuni-XXXX.YY`), and push it
