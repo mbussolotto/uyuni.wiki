@@ -87,11 +87,12 @@
     osc release systemsmanagement:Uyuni:Master:Tumbleweed-Uyuni-Client-Tools
     osc release systemsmanagement:Uyuni:Master:SLE12-Uyuni-Client-Tools
     osc release systemsmanagement:Uyuni:Master:SLE15-Uyuni-Client-Tools
+    osc release systemsmanagement:Uyuni:Master:SLE16-Uyuni-Client-Tools
     osc release systemsmanagement:Uyuni:Master:SLMicro6-Uyuni-Client-Tools
     osc release systemsmanagement:Uyuni:Master:CentOS7-Uyuni-Client-Tools
     osc release systemsmanagement:Uyuni:Master:EL8-Uyuni-Client-Tools
     osc release systemsmanagement:Uyuni:Master:EL9-Uyuni-Client-Tools
-    osc release systemsmanagement:Uyuni:Master:Ubuntu2004-Uyuni-Client-Tools
+    EOL: osc release systemsmanagement:Uyuni:Master:Ubuntu2004-Uyuni-Client-Tools
     osc release systemsmanagement:Uyuni:Master:Ubuntu2204-Uyuni-Client-Tools
     osc release systemsmanagement:Uyuni:Master:Ubuntu2404-Uyuni-Client-Tools
     osc release systemsmanagement:Uyuni:Master:Debian12-Uyuni-Client-Tools
