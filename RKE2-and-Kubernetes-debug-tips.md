@@ -22,6 +22,40 @@ The rest is common with installation without selinux:
 * Install RKE2: `curl -sfL https://get.rke2.io | INSTALL_RKE2_VERSION=v1.35.0+rke2r1 sh -`
 * Enable and start it: `systemctl enable --now rke2-server`
 
+If using the `local-path-provisioner` some more tuning is needed [See this upstream issue](https://github.com/rancher/local-path-provisioner/issues/362).
+Create a custom policy file: `/root/localpathpoicy.te`
+
+```
+module localpathpolicy 1.0;
+
+require {
+    type usr_t;
+    type init_t;
+    type container_t;
+    type container_var_lib_t;
+    class dir { search write add_name create remove_name rmdir setattr getattr };
+    class file { create open write append read unlink setattr getattr };
+}
+
+#============= container_t ==============
+allow container_t container_var_lib_t:file { create open write append read setattr getattr unlink };
+allow container_t container_var_lib_t:dir { add_name create remove_name rmdir setattr write search };
+allow container_t init_t:dir search;
+allow container_t usr_t:dir { add_name create remove_name rmdir setattr getattr write };
+allow container_t usr_t:file { create unlink write setattr getattr };
+allow container_t init_t:file { read open };
+```
+
+And apply it (replace `/opt/local-path-provisioner` with the path used by the provisioner if different from the default after a tarball installation):
+
+```bash
+checkmodule -M -m -o /root/localpathpolicy.mod /root/localpathpolicy.te
+semodule_package -o /root/localpathpolicy.pp -m /root/localpathpolicy.mod
+semodule -i /root/localpathpolicy.pp
+semanage fcontext -a -t container_file_t "/opt/local-path-provisioner(/.*)?"
+restorecon -R -v /opt/local-path-provisioner
+```
+
 # Debug what happens with Traefik
 
 Add the following to the `/var/lib/rancher/rke2/server/manifests/uyuni-traefik.yaml` file:
