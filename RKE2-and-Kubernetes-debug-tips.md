@@ -13,7 +13,7 @@ EOF
 mkdir -p /var/lib/{rancher,kubelet}
 ```
 
-* Get the `rke2-selinux-VERSION-.slemicro.noarch.rpm` RPM package from the release in https://github.com/rancher/rke2-selinux/releases.
+* Get the `rke2-selinux-VERSION.slemicro.noarch.rpm` RPM package from the release in https://github.com/rancher/rke2-selinux/releases.
 * run `transactional-update pkg install rke2-selinux-XXX.rpm` and reboot
 * Configure rke2-server before installing it by adding `selinux: true` to `/etc/rancher/rke2/config.yaml`
 
