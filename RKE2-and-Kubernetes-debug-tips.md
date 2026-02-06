@@ -1,3 +1,27 @@
+# Enable selinux with RKE2
+
+Installing RKE2 with selinux enabled on SL Micro 6.2 requires some tricks:
+
+* Add the rke2 folders to transactional-update mounts:
+
+```sh
+mkdir /etc/tukit.conf.d/
+cat >/etc/tukit.conf.d/rancher.conf <<EOF
+BINDDIRS[rancher]="/var/lib/rancher"
+BINDDIRS[kubelet]="/var/lib/kubelet"
+EOF
+mkdir -p /var/lib/{rancher,kubelet}
+```
+
+* Get the `rke2-selinux` RPM package from the release in https://github.com/rancher/rke2-selinux/releases.
+* run `transactional-update pkg install rke2-selinux-XXX.rpm` and reboot
+* Configure rke2-server before installing it by adding `selinux: true` to `/etc/rancher/rke2/config.yaml`
+
+The rest is common with installation without selinux:
+
+* Install RKE2: `curl -sfL https://get.rke2.io | INSTALL_RKE2_VERSION=v1.35.0+rke2r1 sh -`
+* Enable and start it: `systemctl enable --now rke2-server`
+
 # Debug what happens with Traefik
 
 Add the following to the `/var/lib/rancher/rke2/server/manifests/uyuni-traefik.yaml` file:
