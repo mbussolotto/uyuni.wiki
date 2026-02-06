@@ -25,7 +25,7 @@ The rest is common with installation without selinux:
 If using the `local-path-provisioner` some more tuning is needed [See this upstream issue](https://github.com/rancher/local-path-provisioner/issues/362).
 Create a custom policy file: `/root/localpathpoicy.te`
 
-```
+```sepolicy
 module localpathpolicy 1.0;
 
 require {
