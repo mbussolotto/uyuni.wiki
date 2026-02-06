@@ -53,7 +53,6 @@ Welcome to the Uyuni wiki!
 * [[Proofs of Concept (PoC) repositories|PoC repositories]]
 * [[Devel environment for PXE booting|Devel-environment-for-PXE-booting]]
 * [[Performance and scalability questionnaire]]
-* [[Cluster Provider Development|Cluster-Provider-development]]
 * [[Channel Subscribing Flow|Channel-subscribe-flow]]
 * [[Package Dependency Handling|Package-dependencies]]
 * [[Writing Documentation for the API|Writing-documentation-for-the-API]]
@@ -62,6 +61,7 @@ Welcome to the Uyuni wiki!
 * [[Action chains implementation|Action-chains-implementation]]
 * [[Salt SSH integration|Salt-SSH-integration]]
 * [[Salt formulas integration|Salt-formulas-integration]]
+* [[RKE2 and Kubernetes debug tips|kubernetes-debug-tips]]
 
 ## Enablement
 
