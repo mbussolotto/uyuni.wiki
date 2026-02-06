@@ -1,3 +1,7 @@
+# Debug running containers
+
+`kubectl exec` is obviously one way to see what happens in a running container, but if the image lacks tools for debugging, use [ephemeral containers](https://kubernetes.io/docs/tasks/debug/debug-application/debug-running-pod/#ephemeral-container)
+
 # Enable selinux with RKE2
 
 Installing RKE2 with selinux enabled on SL Micro 6.2 requires some tricks:
