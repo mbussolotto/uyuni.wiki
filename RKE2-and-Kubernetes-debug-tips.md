@@ -26,6 +26,8 @@ The rest is common with installation without selinux:
 * Install RKE2: `curl -sfL https://get.rke2.io | INSTALL_RKE2_VERSION=v1.35.0+rke2r1 sh -`
 * Enable and start it: `systemctl enable --now rke2-server`
 
+#### Apply local path provisioner policy
+
 If using the `local-path-provisioner` some more tuning is needed [See this upstream issue](https://github.com/rancher/local-path-provisioner/issues/362).
 Create a custom policy file: `/root/localpathpolicy.te`
 
@@ -59,6 +61,18 @@ semodule -i /root/localpathpolicy.pp
 semanage fcontext -a -t container_file_t "/opt/local-path-provisioner(/.*)?"
 restorecon -R -v /opt/local-path-provisioner
 ```
+
+#### Apply SELinux policy to RKE2
+If `journalctl -xeu rke2-server` shows this warning
+```
+SELinux is enabled for rke2 but process is not running in context 'container_runtime_t', rke2-selinux policy may need to be applied
+```
+run
+```
+restorecon /opt/rke2/bin/rke2
+systemctl restart rke2-server
+```
+Installing RKE2 then `rke2-selinux` should prevents it, but it needs to be tested.
 
 # Debug what happens with Traefik
 
