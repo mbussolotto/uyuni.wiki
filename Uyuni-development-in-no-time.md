@@ -68,7 +68,7 @@ For this, deploy a virtual machine and follow the instructions on: https://githu
 
 # How to manually set up your development environment
 
-1. Fork the Uyuni source code (https://github.com/uyuni-project/uyuni/) into your own repo (e.g. https://github.com/<USER>/uyuni).
+1. Fork the Uyuni source code (https://github.com/uyuni-project/uyuni/)
 2. Clone the Uyuni upstream repository: `git clone git@github.com:uyuni-project/uyuni.git`
 3. Add your own fork as a remote: `git remote add USER git@github.com:<USER>/uyuni.git`
 4. Follow the instructions in http://bosdonnat.fr/slides/openSUSEAsiaSummit19/ to develop. 
