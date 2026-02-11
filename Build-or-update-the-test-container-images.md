@@ -27,17 +27,20 @@ Then, make sure the package visibility is public at https://github.com/users/YOU
 
 9. Once tests pass on your PR, it means the image is ready. You can close the above PR.
 
-10. Create a new PR, but this time the target should be the master branch of the upstream `uyuni-project/uyuni` project. That PR should update the version in `https://github.com/uyuni-project/uyuni/blob/master/.github/workflows/build_containers.yml` (what you already did with your first PR in your fork).
+10. Now go to `https://github.com/YOUR_USERNAME/uyuni/actions/workflows/acceptance_tests_scheduler.yml` and trigger the tests. Once they are green, you can
+continue with the next step.
 
-11. Ask a Release Engineer to review and merge.
+11. Create a new PR, but this time the target should be the master branch of the upstream `uyuni-project/uyuni` project. That PR should update the version in `https://github.com/uyuni-project/uyuni/blob/master/.github/workflows/build_containers.yml` (what you already did with your first PR in your fork).
 
-12. Go to https://github.com/uyuni-project/uyuni/actions/workflows/build_containers.yml
+12. Ask a Release Engineer to review and merge.
 
-13. Select "_Run workflow_"->"_Branch: master_" and click on "_Run workflow_".
+13. Go to https://github.com/uyuni-project/uyuni/actions/workflows/build_containers.yml
+
+14. Select "_Run workflow_"->"_Branch: master_" and click on "_Run workflow_".
 
 ![image](https://github.com/uyuni-project/uyuni/assets/1148215/6c4ee2ba-c973-449e-b922-4e325a10842a)
 
-14. Wait aprox 10 minutes and observe the build to green for all containers.
+15. Wait aprox 10 minutes and observe the build to green for all containers.
 
 ![image](https://github.com/uyuni-project/uyuni/assets/1148215/772070e9-cae5-46d0-a0e3-4cc04c472f56)
 
