@@ -23,7 +23,8 @@ The easiest way to install the Uyuni server is to install it in a virtual machin
 
 First thing is to prepare the virtual network. Uyuni server requires a proper DNS setup. Here we will use libvirt's `dnsmasq` for this: it will automatically get the DNS entries for all VMs in the virtual network.
 Save the following as `default-net.xml`:
-```
+
+```xml
 <network>
   <name>default</name>
   <forward mode='nat'/>
@@ -41,7 +42,7 @@ Save the following as `default-net.xml`:
 
 Then run the following commands to define and start the network. If the network is already present on your machine, you can edit it and replace the content of it using `virsh net-edit default`.
 
-```
+```bash
 virsh net-define default-net.xml
 virsh net-autostart default
 virsh net-start default
