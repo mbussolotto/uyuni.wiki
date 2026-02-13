@@ -61,7 +61,7 @@ Welcome to the Uyuni wiki!
 * [[Action chains implementation|Action-chains-implementation]]
 * [[Salt SSH integration|Salt-SSH-integration]]
 * [[Salt formulas integration|Salt-formulas-integration]]
-* [[RKE2 and Kubernetes debug tips|kubernetes-debug-tips]]
+* [[RKE2 and Kubernetes debug tips|RKE2-and-Kubernetes-debug-tips]]
 
 ## Enablement
 
