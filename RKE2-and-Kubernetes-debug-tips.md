@@ -109,3 +109,8 @@ The dashboard is not exposed to the outside of the cluster.
 To get access to it, run this command: `kubectl port-forward -n kube-system $(kubectl get pod -n kube-system -l app.kubernetes.io/name=rke2-traefik -o name) 8080:8080` and point your browser to http://localhost:8080/dashboard.
 
 Traefik access and debug logs are available with ` kubectl logs -n kube-system $(kubectl get pod -n kube-system -l app.kubernetes.io/name=rke2-traefik -o name)`
+
+# Reinstalling gotchas
+
+Wait until all the server or proxy persistent volumes are gone after uninstalling the helm release.
+If running helm install again too fast would lead to some PVC never being created.
