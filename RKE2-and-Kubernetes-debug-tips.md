@@ -39,8 +39,11 @@ require {
     type init_t;
     type container_t;
     type container_var_lib_t;
+    type cgroup_t; 
+    
     class dir { search write add_name create remove_name rmdir setattr getattr };
     class file { create open write append read unlink setattr getattr };
+    class filesystem getattr;
 }
 
 #============= container_t ==============
@@ -50,6 +53,9 @@ allow container_t init_t:dir search;
 allow container_t usr_t:dir { add_name create remove_name rmdir setattr getattr write };
 allow container_t usr_t:file { create unlink write setattr getattr };
 allow container_t init_t:file { read open };
+allow container_t cgroup_t:dir { add_name create remove_name rmdir setattr write search getattr };
+allow container_t cgroup_t:file { create open write append read setattr getattr unlink };
+allow container_t cgroup_t:filesystem getattr;
 ```
 
 And apply it (replace `/opt/local-path-provisioner` with the path used by the provisioner if different from the default after a tarball installation):
