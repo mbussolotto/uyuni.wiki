@@ -10,8 +10,8 @@ registries. The only impact this has is on which package needs to be re-built wi
 2. ~cd susemanager-utils/susemanager-sls~ (path can be read from =rel-eng/packages/susemanager-sls=)
 3. ~osc branch systemsmanagement:Uyuni:Master susemanager-sls~
 4. (not needed when [[#direnv-heading][direnv]] is used) ~export OSCAPI=https://api.opensuse.org TEST=1 OBS_PROJ=home:agraul:branches:systemsmanagement:Uyuni:Master~
-5. ~build-packages-for-obs.sh susemanager-sls~ (set =NOCPIO=1= to create  tar archives instead of cpio archives )
-6. ~push-packages-to-obs.sh susemanager-sls~
+5. ~build-packages-for-obs susemanager-sls~ (set =NOCPIO=1= to create  tar archives instead of cpio archives )
+6. ~push-packages-to-obs susemanager-sls~
 
 *** Direnv .envrc for =*-packages-*-obs.sh=
 :PROPERTIES:
