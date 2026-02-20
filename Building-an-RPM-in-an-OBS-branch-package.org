@@ -81,4 +81,4 @@ Find the image repository for your =server-image= in the container registry.
 3. Click on the container image for the wanted architecture
 4. In the row for the =latest= tag, click on "Copy to clipboard"
 5. ~ssh root@uyuni-server-vm.virt~
-6. ~mgradm upgrade podman --image=<insert from clipboard, remove the leading podman pull>~
+6. ~mgradm upgrade podman --pullPolicy=Always --image=<insert from clipboard, remove the leading podman pull>~
