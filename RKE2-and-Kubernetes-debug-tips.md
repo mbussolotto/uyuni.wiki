@@ -79,7 +79,7 @@ require {
     type cgroup_t; 
     
     class dir { search write add_name create remove_name rmdir setattr getattr };
-    class file { create open write append read unlink setattr getattr };
+    class file { create open write append read unlink setattr getattr watch };
     class filesystem getattr;
 }
 
