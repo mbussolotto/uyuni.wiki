@@ -26,7 +26,7 @@ The rest is common with installation without selinux:
 * Install RKE2: `curl -sfL https://get.rke2.io | INSTALL_RKE2_VERSION=v1.35.0+rke2r1 sh -`
 * Enable and start it: `systemctl enable --now rke2-server`
 
-#### Apply local path provisioner policy
+## Apply local path provisioner policy
 
 If using the `local-path-provisioner` some more tuning is needed [See this upstream issue](https://github.com/rancher/local-path-provisioner/issues/362).
 Create a custom policy file: `/root/localpathpolicy.te`
@@ -39,11 +39,9 @@ require {
     type init_t;
     type container_t;
     type container_var_lib_t;
-    type cgroup_t; 
     
     class dir { search write add_name create remove_name rmdir setattr getattr };
     class file { create open write append read unlink setattr getattr };
-    class filesystem getattr;
 }
 
 #============= container_t ==============
@@ -53,9 +51,6 @@ allow container_t init_t:dir search;
 allow container_t usr_t:dir { add_name create remove_name rmdir setattr getattr write };
 allow container_t usr_t:file { create unlink write setattr getattr };
 allow container_t init_t:file { read open };
-allow container_t cgroup_t:dir { add_name create remove_name rmdir setattr write search getattr };
-allow container_t cgroup_t:file { create open write append read setattr getattr unlink };
-allow container_t cgroup_t:filesystem getattr;
 ```
 
 And apply it (replace `/opt/local-path-provisioner` with the path used by the provisioner if different from the default after a tarball installation):
@@ -68,7 +63,41 @@ semanage fcontext -a -t container_file_t "/opt/local-path-provisioner(/.*)?"
 restorecon -R -v /opt/local-path-provisioner
 ```
 
-#### Apply SELinux policy to RKE2
+## Add SELinux policy for the server
+
+The server container runs systemd and thus requires a cgroup mount.
+This needs to be allowed with an SELinux policy.
+**Note that this policy is not needed on a proxy.**
+
+Create a custom policy file: `/root/systemdcontainerpolicy.te`
+
+```sepolicy
+module systemdcontainerpolicy 1.0;
+
+require {
+    type container_t;
+    type cgroup_t; 
+    
+    class dir { search write add_name create remove_name rmdir setattr getattr };
+    class file { create open write append read unlink setattr getattr };
+    class filesystem getattr;
+}
+
+#============= container_t ==============
+allow container_t cgroup_t:dir { add_name create remove_name rmdir setattr write search getattr };
+allow container_t cgroup_t:file { create open write append read setattr getattr unlink };
+allow container_t cgroup_t:filesystem getattr;
+```
+
+And apply it:
+
+```bash
+checkmodule -M -m -o /root/systemdcontainerpolicy.mod /root/systemdcontainerpolicy.te
+semodule_package -o /root/systemdcontainerpolicy.pp -m /root/systemdcontainerpolicy.mod
+semodule -i /root/systemdcontainerpolicy.pp
+```
+
+## Apply SELinux policy to RKE2
 If `journalctl -xeu rke2-server` shows this warning
 ```
 SELinux is enabled for rke2 but process is not running in context 'container_runtime_t', rke2-selinux policy may need to be applied
