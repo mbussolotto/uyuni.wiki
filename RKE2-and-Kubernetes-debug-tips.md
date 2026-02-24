@@ -85,7 +85,7 @@ require {
 
 #============= container_t ==============
 allow container_t cgroup_t:dir { add_name create remove_name rmdir setattr write search getattr };
-allow container_t cgroup_t:file { create open write append read setattr getattr unlink };
+allow container_t cgroup_t:file { create open write append read setattr getattr unlink watch };
 allow container_t cgroup_t:filesystem getattr;
 ```
 
