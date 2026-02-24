@@ -11,7 +11,8 @@ If you cannot attend, then recordings are shared at our [YouTube channel](https:
 # Next editions
 
 ## Agenda for 2026.02.26
-- TBD
+- How to set up pgp-encrypted custom system information (Alex)
+- How the server can now be installed on Kubernetes (Cédric)
 
 # Past editions
 
