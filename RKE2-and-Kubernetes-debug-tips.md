@@ -2,6 +2,22 @@
 
 `kubectl exec` is obviously one way to see what happens in a running container, but if the image lacks tools for debugging, use [ephemeral containers](https://kubernetes.io/docs/tasks/debug/debug-application/debug-running-pod/#ephemeral-container)
 
+# Network debugging
+
+There are container images out there packed with network tools. `jonlabelle/network-tools` is one of them.
+
+Running a temporary container with that image:
+
+```
+kubectl run -ti -n uyuni --image jonlabelle/network-tools -- bash
+```
+
+It can also be used to debug another container with an ephemeral container like:
+
+```
+kubectl debug -it -n uyuni uyuni-proxy-tftp-66dbdbb6d-nc9zf --image jonlabelle/network-tools -- tcpdump -i any -vvv -n udp
+```
+
 # Enable selinux with RKE2
 
 Installing RKE2 with selinux enabled on SL Micro 6.2 requires some tricks:
