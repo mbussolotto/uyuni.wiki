@@ -179,3 +179,10 @@ Traefik access and debug logs are available with ` kubectl logs -n kube-system $
 
 Wait until all the server or proxy persistent volumes are gone after uninstalling the helm release.
 If running helm install again too fast would lead to some PVC never being created.
+
+# The traefik config is not picked up
+
+RKE2 uses addons to check for changes in the `/var/lib/rancher/rke2/server/manifests` files.
+If a change is not picked up, check the corresponding addon resource for errors: `kubectl describe -n kube-system addon uyuni-traefik` for example.
+Refer to https://docs.rke2.io/add-ons/helm for the full details on how it works.
+Note that removing a file doesn't clean up the addon, first empty the file, wait for the change to be updated and then remove it.
