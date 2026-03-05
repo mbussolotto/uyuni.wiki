@@ -186,3 +186,32 @@ RKE2 uses addons to check for changes in the `/var/lib/rancher/rke2/server/manif
 If a change is not picked up, check the corresponding addon resource for errors: `kubectl describe -n kube-system addon uyuni-traefik` for example.
 Refer to https://docs.rke2.io/add-ons/helm for the full details on how it works.
 Note that removing a file doesn't clean up the addon, first empty the file, wait for the change to be updated and then remove it.
+
+# Installing Traefik with Gateway API on RKE2
+
+RKE2 doesn't ship the experimental CRDs of Gateway API: they need to be manually installed.
+
+```sh
+curl -LO https://raw.githubusercontent.com/kubernetes-sigs/gateway-api/refs/heads/release-1.4/config/crd/experimental/gateway.networking.k8s.io_tlsroutes.yaml
+curl -LO https://raw.githubusercontent.com/kubernetes-sigs/gateway-api/refs/heads/release-1.4/config/crd/experimental/gateway.networking.k8s.io_tcproutes.yaml
+kubectl apply -f gateway.networking.k8s.io_tlsroutes.yaml
+kubectl apply -f gateway.networking.k8s.io_tcproutes.yaml
+```
+
+Then edit the `/var/lib/rancher/rke2/server/manifests/uyuni-traefik.yaml` file on the rke2 node and add:
+
+```yaml
+apiVersion: helm.cattle.io/v1
+kind: HelmChartConfig
+metadata:
+  name: rke2-traefik
+  namespace: kube-system
+spec:
+  valuesContent: |-
+
+    # This is the section to add
+    providers:
+      kubernetesGateway:
+        enabled: true
+        experimentalChannel: true
+```
