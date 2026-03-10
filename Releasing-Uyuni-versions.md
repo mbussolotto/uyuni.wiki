@@ -85,7 +85,8 @@
     osc release systemsmanagement:Uyuni:Master:CentOS7-Uyuni-Client-Tools
     osc release systemsmanagement:Uyuni:Master:ContainerUtils
     osc release systemsmanagement:Uyuni:Master:Debian12-Uyuni-Client-Tools
-    ?osc release systemsmanagement:Uyuni:Master:EL10-Uyuni-Client-Tools
+    osc release systemsmanagement:Uyuni:Master:Debian13-Uyuni-Client-Tools
+    osc release systemsmanagement:Uyuni:Master:EL10-Uyuni-Client-Tools
     osc release systemsmanagement:Uyuni:Master:EL8-Uyuni-Client-Tools
     osc release systemsmanagement:Uyuni:Master:EL9-Uyuni-Client-Tools
     osc release systemsmanagement:Uyuni:Master:SLE12-Uyuni-Client-Tools
@@ -97,8 +98,6 @@
     osc release systemsmanagement:Uyuni:Master:Ubuntu2404-Uyuni-Client-Tools
     osc release systemsmanagement:Uyuni:Master:openSUSE_Leap_15-Uyuni-Client-Tools
     osc release systemsmanagement:Uyuni:Master:openSUSE_Leap_16-Uyuni-Client-Tools
-
-    EOL: osc release systemsmanagement:Uyuni:Master:Ubuntu2004-Uyuni-Client-Tools
     ```
 1. Wait until all packages are released, then release to the Snapshot:
     ``` 
