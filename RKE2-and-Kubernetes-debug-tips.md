@@ -81,51 +81,7 @@ restorecon -R -v /opt/local-path-provisioner
 
 ## Add SELinux policy for the server
 
-The server container runs systemd and thus requires a cgroup mount.
-This needs to be allowed with an SELinux policy.
-**Note that this policy is not needed on a proxy.**
-
-Create a custom policy file: `/root/systemdcontainerpolicy.te`
-
-```sepolicy
-module systemdcontainerpolicy 1.0;
-
-require {
-    type container_t;
-    type cgroup_t;
-    type tmpfs_t;
-    type proc_t;
-    
-    class dir { search write add_name create remove_name rmdir setattr getattr mounton search };
-    class file { create open write append read unlink setattr getattr watch };
-    class filesystem { mount getattr relabelfrom relabelto };
-}
-
-#============= container_t ==============
-allow container_t cgroup_t:dir { add_name create remove_name rmdir setattr write search getattr };
-allow container_t cgroup_t:file { create open write append read setattr getattr unlink watch };
-allow container_t cgroup_t:filesystem { mount getattr relabelfrom relabelto };
-
-# Allow systemd's credential helper (sd-mkdcreds) to use /dev/shm as a mount point for service credentials.
-allow container_t tmpfs_t:dir mounton;
-
-# Standard lookups and attributes for the mount point
-allow container_t tmpfs_t:dir { getattr search };
-
-# Allow systemd to mount/remount the proc filesystem for namespacing
-allow container_t proc_t:filesystem { mount remount unmount };
-
-# Required to use directories as mount points
-allow container_t proc_t:dir mounton;
-```
-
-And apply it:
-
-```bash
-checkmodule -M -m -o /root/systemdcontainerpolicy.mod /root/systemdcontainerpolicy.te
-semodule_package -o /root/systemdcontainerpolicy.pp -m /root/systemdcontainerpolicy.mod
-semodule -i /root/systemdcontainerpolicy.pp
-```
+See the [server-helm chart README](https://github.com/uyuni-project/uyuni/tree/master/containers/server-helm#selinux).
 
 ## Apply SELinux policy to RKE2
 If `journalctl -xeu rke2-server` shows this warning
@@ -215,3 +171,8 @@ spec:
         enabled: true
         experimentalChannel: true
 ```
+
+# IP exhaustion
+
+When getting the `failed to allocate for range 0: no IP addresses available in range set` error in a pod event, take a look at the [RKE2 known issues](https://docs.rke2.io/known_issues#canal-and-ip-exhaustion).
+Installing `iptables` or `nftables`, removing the content of `/var/lib/cni/networks/k8s-pod-network` and restarting rke2-server service usually solves the problem.
