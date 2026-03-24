@@ -27,7 +27,7 @@ ___
 
 ## Configure the development machine 
 
-The project is using maven to build. If you are looking for the old ant/ivy approach see Configuring the development environment with ant and ivy
+The project is using maven to build. If you are looking for the old ant/ivy approach see [Configuring the development environment with ant and ivy](Configure-the-development-machine-with-Ant-and-Ivy)
 
 Install Java, ssh, rsync, maven and obs-to-maven. On openSUSE you can:
 
