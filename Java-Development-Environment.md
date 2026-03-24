@@ -104,6 +104,31 @@ The script checks the obs-to-maven configuration for changes before running, but
 
 Note: The local repository created by Ant and the one created by Maven are different and live in separate directories. This is because, to enable future use of Maven on OBS, artifacts must have the proper `groupId` instead of the generic `suse` we used for Ant.
 
+### Running JUnit tests
+
+The unit test execution is disabled by default due to the time it takes to complete. Before running the tests, you need to:
+
+- start the test database container by running `make -f Makefile.docker dockerrun_pg` or `make -f Makefile.docker podmanrun`. You can also run the container manually using docker/podman directly:
+```
+~/workspace/uyuni> podman run --interactive --tty --rm \
+    -p 5432:5432 \
+    -v ~/workspace/uyuni:/manager \
+    registry.opensuse.org/systemsmanagement/uyuni/master/docker/containers/uyuni-master-pgsql-4eclipse
+
+```
+
+- configure the rhn.conf file in buildconf/test, if needed. Please note that starting the database by using `make` will overwrite your current test configuration with the defaults of `buildconf/test/rhn.conf.postgresql-example`. 
+
+When the database is started, you should be able to run a single test directly from your IDE of choice, or using maven on the command line:
+
+```
+~/workspace/uyuni/java/core> mvn test -DskipTests=false -Dtest=AclManagerTest
+```
+
+where the property `skipTests` force the execution of the tests and the name of test to run can be specified using the `test` property. Omitting the latter, will run all the test suite. Ensure you are running the command on the correct maven module (`core` in this specific case).
+
+**Please note**: currently running all unit test with maven might lead to some failures due to the different order of execution, compared to the old ant approach. We are currently working on fixing this behaviour.
+
 ### Deploying the code
 
 Deployment is now integrated with the Maven deploy phase and is handled by the script `java/scripts/maven/deploy.sh`. Currently, only the deployment of the `webapp` is integrated into the build. The new process works as before by defining a deploy.host property, while the mode is now `remote-container` by default, but can be modified using `deploy.mode` as usual:
