@@ -10,13 +10,17 @@ If you cannot attend, then recordings are shared at our [YouTube channel](https:
 
 # Next editions
 
+## Agenda for 2026.03.26
+- SonarCloud, where are we? (Carlo)
+- Hardening Uyuni in case of full all storage usage (Michele)
+
+# Past editions
+
 ## Agenda for 2026.02.26
 - PostgreSQL 18 Upgrade Workaround for Uyuni 2026.01 (Michael)
 - What's new in the next Uyuni release (Michael)
 - How to set up pgp-encrypted custom system information (Alex)
 - How the server can now be installed on Kubernetes (Cédric)
-
-# Past editions
 
 ## Agenda for 2026.01.29
 - Uyuni 2026.01: The Latest & Greatest & a "Pardon Our Dust" Warning (Marina) 
