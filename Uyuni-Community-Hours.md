@@ -10,11 +10,17 @@ If you cannot attend, then recordings are shared at our [YouTube channel](https:
 
 # Next editions
 
+## Agenda for 2026.04.30
+
+- TBD
+
+# Past editions
+
 ## Agenda for 2026.03.26
 - SonarCloud, where are we? (Carlo)
 - Hardening Uyuni in case of full all storage usage (Michele)
 
-# Past editions
+Recording: [YouTube](https://youtu.be/sBgveCNXPhQ)
 
 ## Agenda for 2026.02.26
 - PostgreSQL 18 Upgrade Workaround for Uyuni 2026.01 (Michael)
