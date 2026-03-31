@@ -28,6 +28,8 @@ Recording: [YouTube](https://youtu.be/sBgveCNXPhQ)
 - How to set up pgp-encrypted custom system information (Alex)
 - How the server can now be installed on Kubernetes (Cédric)
 
+Recording: [YouTube](https://youtu.be/2RK6UIo5ymg)
+
 ## Agenda for 2026.01.29
 - Uyuni 2026.01: The Latest & Greatest & a "Pardon Our Dust" Warning (Marina) 
 - Hack Week 25: New distributions as clients for Uyuni (Julio)
