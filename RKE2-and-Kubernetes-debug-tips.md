@@ -176,3 +176,7 @@ spec:
 
 When getting the `failed to allocate for range 0: no IP addresses available in range set` error in a pod event, take a look at the [RKE2 known issues](https://docs.rke2.io/known_issues#canal-and-ip-exhaustion).
 Installing `iptables` or `nftables`, removing the content of `/var/lib/cni/networks/k8s-pod-network` and restarting rke2-server service usually solves the problem.
+
+# kubectl helpers
+
+To add shell-completion and the `k` alias read https://kubernetes.io/docs/tasks/tools/install-kubectl-linux/#enable-kubectl-autocompletion
