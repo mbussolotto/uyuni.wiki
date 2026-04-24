@@ -180,3 +180,17 @@ Installing `iptables` or `nftables`, removing the content of `/var/lib/cni/netwo
 # kubectl helpers
 
 To add shell-completion and the `k` alias read https://kubernetes.io/docs/tasks/tools/install-kubectl-linux/#enable-kubectl-autocompletion
+
+# Playing with rke2 low level tools
+
+This may be handy to manage the images on the nodes or inspect them.
+https://docs.rke2.io/reference/cli_tools documents how to access those low level tools.
+
+Here are some useful lines to add to your `.bashrc` to ease using `ctr` and `crictl`:
+
+```bash
+export PATH=$PATH:/var/lib/rancher/rke2/bin
+export KUBECONFIG=/etc/rancher/rke2/rke2.yaml
+export CONTAINERD_ADDRESS=/run/k3s/containerd/containerd.sock
+export CRI_CONFIG_FILE=/var/lib/rancher/rke2/agent/etc/crictl.yaml
+```
