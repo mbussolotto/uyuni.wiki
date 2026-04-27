@@ -79,6 +79,32 @@ semanage fcontext -a -t container_file_t "/opt/local-path-provisioner(/.*)?"
 restorecon -R -v /opt/local-path-provisioner
 ```
 
+The local path provisioner may have issue deleting the PVs when using SELinux.
+This is caused by the label of the PV folder that is blocking the `rm` in the helper pod from succeeding.
+This can be seen by the PVs not being deleted after uninstalling the server chart and seeing errors in
+
+```sh
+kubectl get pod -n local-path-provisioner
+```
+
+There is a workaround for this that sets a broad range of labels to the helper pods: https://github.com/rancher/local-path-provisioner/issues/420
+Basically edit the config `kubectl edit -n local-path-storage cm local-path-config` and add the selinux level in the pod template:
+
+```
+  helperPod.yaml: |-
+    ...
+        securityContext:
+            seLinuxOptions:
+                level: s0-s0:c0.c1023
+```
+
+Save and restart the local-path-provisioner deployment to apply the change:
+
+```sh
+kubectl scale deploy -n local-path-storage local-path-provisioner -r 0
+kubectl scale deploy -n local-path-storage local-path-provisioner -r 1
+```
+
 ## Add SELinux policy for the server
 
 See the [server-helm chart README](https://github.com/uyuni-project/uyuni/tree/master/containers/server-helm#selinux).
