@@ -44,6 +44,8 @@ The rest is common with installation without selinux:
 
 ## Apply local path provisioner policy
 
+### At install time
+
 If using the `local-path-provisioner` some more tuning is needed [See this upstream issue](https://github.com/rancher/local-path-provisioner/issues/362).
 Create a custom policy file: `/root/localpathpolicy.te`
 
@@ -78,6 +80,8 @@ semodule -i /root/localpathpolicy.pp
 semanage fcontext -a -t container_file_t "/opt/local-path-provisioner(/.*)?"
 restorecon -R -v /opt/local-path-provisioner
 ```
+
+### PV Deletion issue
 
 The local path provisioner may have issue deleting the PVs when using SELinux.
 This is caused by the label of the PV folder that is blocking the `rm` in the helper pod from succeeding.
