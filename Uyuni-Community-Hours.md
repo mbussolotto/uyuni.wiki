@@ -12,7 +12,9 @@ If you cannot attend, then recordings are shared at our [YouTube channel](https:
 
 ## Agenda for 2026.04.30
 
-- TBD
+- Uyuni 2026.04, what's new (Marina)
+- Redesign of SCAP integration in Uyuni (Abid)
+- Status of migration to the new Git workflow (Pablo)
 
 # Past editions
 
