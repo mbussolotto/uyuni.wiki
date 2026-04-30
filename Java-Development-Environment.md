@@ -174,58 +174,35 @@ so that the correct jars can be automatically downloaded.
 This has to be applied also if one wants to revert to an older commit that still uses the javax libraries
 after a compilation with the newer jakarta ones.
 
-The following are the suggested steps:
+**NOTE** This clean up must be executing without any IDE running, or the IDE might download automatically the 
+wrong dependencies again from Maven Central
+
+First, execute the clean-up script
 
 ```
-# wipe the Maven cache 
-rm -rf ~/.m2/
-
-# wipe the ivy cache
-rm -rf ~/.ivy2/
-
-# clean the obs-to-maven cache
-rm -rf <uyuni home dir>/java/.obs-to-maven-cache/
-# clean ivy jars
-rm -rf <uyuni home dir>/java/buildconf/ivy/repository/
-# clean jars
-rm -rf <uyuni home dir>/java/lib/
-
-# clean build intermediate files
-rm -rf <uyuni home dir>/java/build/
-# clean build intermediate repository
-rm -rf <uyuni home dir>/java/repository/
-
-# clean maven target files
-rm -rf <uyuni home dir>/java/webapp/target/
-rm -rf <uyuni home dir>/java/doclets/target/
-rm -rf <uyuni home dir>/java/branding/target
-rm -rf <uyuni home dir>/microservices/uyuni-java-common/target/
-rm -rf <uyuni home dir>/microservices/coco-attestation/attestation-core/target/
-rm -rf <uyuni home dir>/microservices/coco-attestation/attestation-module-secureboot/target
-rm -rf <uyuni home dir>/microservices/coco-attestation/attestation-module-snpguest/target/
-rm -rf <uyuni home dir>/microservices/coco-attestation/attestation-module/target/
-
+$ ~/workspace/uyuni/java>./scripts/maven/purge-caches.sh --also-ivy --also-target --force
 ```
+
 After this cleanup, the normal maven compilation will download the right jar libraries
 ```
 # install uyuni-java-parent
-mvn -f microservices/uyuni-java-parent/ install --non-recursive
+~/workspaces/uyuni> mvn -f microservices/uyuni-java-parent/ install --non-recursive
 
 # install branding
-mvn -f branding/ install
+~/workspaces/uyuni> mvn -f branding/ install
 
 # initialize spacewalk-java
-mvn -f java initialize
+~/workspaces/uyuni> mvn -f java initialize
 ```
 
 To build with Ant, or to build an old branch not supporting Maven and using the old javax libraries:
 ```
 # Retrieves dependencies through ivy 
-ant -f manager-build.xml ivy
+~/workspaces/uyuni/java> ant -f manager-build.xml ivy
 
 # Compiles and builds the branding jar
-ant -f manager-build.xml refresh-branding-jar
+~/workspaces/uyuni/java> ant -f manager-build.xml refresh-branding-jar
 
 # Compiles the main codebase
-ant -f manager-build.xml compile
+~/workspaces/uyuni/java> ant -f manager-build.xml compile
 ```
