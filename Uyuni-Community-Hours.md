@@ -12,7 +12,10 @@ If you cannot attend, then recordings are shared at our [YouTube channel](https:
 
 ## Agenda for 2026.05.28
 
-- TBD
+- Introduction and update from relengs (Marina)
+- GSoC 2026 mentees, welcome to the Uyuni project! (GSoC mentees)
+- Autonomous patching agent with the MLM MCP server (Can)
+- GPG management and distro upload with mgrctl/API (Marvin)
 
 # Past editions
 
