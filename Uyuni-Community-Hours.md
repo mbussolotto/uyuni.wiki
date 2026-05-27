@@ -25,6 +25,8 @@ If you cannot attend, then recordings are shared at our [YouTube channel](https:
 - Redesign of SCAP integration in Uyuni (Abid)
 - Status of migration to the new Git workflow (Pablo)
 
+Recording: [YouTube](https://youtu.be/4lroRUvMGqM)
+
 ## Agenda for 2026.03.26
 - SonarCloud, where are we? (Carlo)
 - Hardening Uyuni in case of full all storage usage (Michele)
