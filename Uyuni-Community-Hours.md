@@ -10,13 +10,17 @@ If you cannot attend, then recordings are shared at our [YouTube channel](https:
 
 # Next editions
 
+## Agenda for 2026.05.28
+
+- TBD
+
+# Past editions
+
 ## Agenda for 2026.04.30
 
 - Uyuni 2026.04, what's new (Marina)
 - Redesign of SCAP integration in Uyuni (Abid)
 - Status of migration to the new Git workflow (Pablo)
-
-# Past editions
 
 ## Agenda for 2026.03.26
 - SonarCloud, where are we? (Carlo)
