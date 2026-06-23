@@ -10,14 +10,22 @@ If you cannot attend, then recordings are shared at our [YouTube channel](https:
 
 # Next editions
 
+## Agenda for 2026.06.25
+**NOTE: we will be [live from the openSUSE Conference 2026](https://events.opensuse.org/conferences/oSC26/program/proposals/5177), if you are in Nürnberg, join us! We will be live on the usual Jitsi room too.**
+
+- Uyuni Joins openSUSE Project (Marina, Pablo, Michael)
+- GSoC 26 - Evaluating Cloud-Native Storage: Performance Benchmarking for Uyuni on RKE2 (Akash)
+- GPG management and distro upload with mgrctl/API (Marvin)
+
+# Past editions
+
 ## Agenda for 2026.05.28
 
 - Introduction and update from relengs (Marina)
 - GSoC 2026 mentees, welcome to the Uyuni project! (GSoC mentees)
 - Autonomous patching agent with the Uyuni MCP server (Can)
-- GPG management and distro upload with mgrctl/API (Marvin)
 
-# Past editions
+Recording: [YouTube](https://youtu.be/90MVxEdBeGw)
 
 ## Agenda for 2026.04.30
 
