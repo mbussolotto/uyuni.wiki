@@ -13,7 +13,6 @@ If you cannot attend, then recordings are shared at our [YouTube channel](https:
 ## Agenda for 2026.07.30
 
 - Database Connection Changes Overview (Vladimir)
-- supportconfig on Uyuni server on RKE2 (Michele)
 - GPG management and distro upload with mgrctl/API (Marvin)
 
 ## Agenda for 2026.06.25
@@ -21,6 +20,7 @@ If you cannot attend, then recordings are shared at our [YouTube channel](https:
 
 - Uyuni Joins openSUSE Project (Marina, Pablo, Michael)
 - GSoC 26 - Uyuni Storage Benchmarking: Workflow Automation (Akash)
+- supportconfig on Uyuni server on RKE2 (Michele)
 
 # Past editions
 
