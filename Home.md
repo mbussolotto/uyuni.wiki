@@ -85,6 +85,7 @@ Welcome to the Uyuni wiki!
 
 - See the [wiki in the `uyuni-docs` repository](https://github.com/uyuni-project/uyuni-docs/wiki)
 - [[Roles and permissions|Roles-and-permissions]] in the `uyuni-project` organization
+- [[Google Summer of Code Uyuni procedure]]
 
 ## PoC
 
