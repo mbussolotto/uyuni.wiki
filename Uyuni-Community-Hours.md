@@ -14,13 +14,13 @@ If you cannot attend, then recordings are shared at our [YouTube channel](https:
 
 - Database Connection Changes Overview (Vladimir)
 - supportconfig on Uyuni server on RKE2 (Michele)
+- GPG management and distro upload with mgrctl/API (Marvin)
 
 ## Agenda for 2026.06.25
 **NOTE: we will be [live from the openSUSE Conference 2026](https://events.opensuse.org/conferences/oSC26/program/proposals/5177), if you are in Nürnberg, join us! We will be live on the usual Jitsi room too.**
 
 - Uyuni Joins openSUSE Project (Marina, Pablo, Michael)
 - GSoC 26 - Uyuni Storage Benchmarking: Workflow Automation (Akash)
-- GPG management and distro upload with mgrctl/API (Marvin)
 
 # Past editions
 
