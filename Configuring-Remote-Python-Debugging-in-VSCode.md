@@ -11,6 +11,23 @@ To set up remote debugging in VSCode for Python parts of Uyuni:
 > In this document, we are modifying the Uyuni server container's ephemeral filesystem layer.
 > Reprovisioning/restarting the container undoes the modifications.
 
+# Script to Configure Container
+
+To configure container and install debugpy on the **Uyuni Server**, you can execute the following script:
+
+```
+chmod +w /etc/systemd/system/uyuni-server.service
+sed -i '/-p 80:80 \\/a -p 127.0.0.1:5678:5678 \\' /etc/systemd/system/uyuni-server.service
+# Alternatively, you can bind the 5678 port to all interfaces
+# Read the Expose Container Debug Port section to understand which sed to use 
+# sed -i '/-p 80:80 \\/a -p 5678:5678 \\' /etc/systemd/system/uyuni-server.service
+systemctl daemon-reload
+systemctl restart uyuni-server.service
+mgrctl exec -it "python3 -m venv venv && venv/bin/pip install debugpy && cp -r venv/lib/python3.6/site-packages/debugpy* /usr/lib/python3.6/site-packages/"
+```
+
+In this case, you can jump to [Configuring VSCode](#configuring-vscode). However, it might be useful to read the sections and tailor the script in case you're debugging e.g. the Salt Bundle on a Client machine.
+
 # Expose Container Debug Port
 
 Use the port `5678` for establishing remote connections to the container. By default, the container does not expose such port. To expose the port, modify the `/etc/systemd/system/uyuni-server.service` file:
