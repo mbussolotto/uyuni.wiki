@@ -1,17 +1,18 @@
 ## Get started
  - IntelliJ requires `libgthread-2_0-0`, so make sure to have it installed: `sudo zypper in libgthread-2_0-0`
- - download IntelliJ IDEA Community from [the official site](https://www.jetbrains.com/idea/), tarball with bundled JDK for Linux
-- mseidl recommends using the jb  toolbox(https://www.jetbrains.com/toolbox/)  if you use this to install it, it makes upgrading easier.  intellij cannot upgrade it self, nor can you upgrade by untarring the new version.  But the toolbox makes upgrades easy.  
- - create the file `~/.IntelliJIdea*/config/idea64.vmoptions` with `-Xmx4G`
- - run `bin/idea.sh` and go through the installation wizard
- - click on *Import Project*, select the `spacewalk` directory
- - select *Create project from existing sources*
+ - Install IntelliJ IDEA Community
+   - The recommended way is using the jb toolbox (https://www.jetbrains.com/toolbox/) if you use this to install it, it makes upgrading easier. IntelliJ cannot upgrade itself, nor can you upgrade by un-tarring the new version.  But the toolbox makes upgrades easy.  
+   - Alternatively, download and install IntelliJ IDEA Community from [the official site](https://www.jetbrains.com/idea/)
+   
+ - locate the file `idea64.vmoptions` and check (or if the case update) the ram being at list 4Gb, check/update the entry in the file with `-Xmx4G`
+ - run IntelliJ
+ - click on *New* -> *Project from existing sources*, select the root directory (`uyuni`, or `Manager-5.2` or whatever it is)
  - accept project format defaults and auto-discovered source directories by clicking *Next*
  - from the Libaries list, uncheck all items
  - from the Modules list, only check the items corresponding to the following directories:
-   - `spacewalk/java/code` (change the name to `code`)
-   - `spacewalk/branding/java/code` (change the name to `branding`)
- - add an appropriate JDK location (1.8 for 3.0 and 3.1) and click on *Finish*. On openSUSE the JDK path is `/etc/alternatives/java_sdk_11/` IntelliJ will complain about corrupted SDK, but this error can be ignored.
+   - `uyuni/java/code` (change the name to `code`)
+   - `uyuni/branding/java/code` (change the name to `branding`)
+ - add an appropriate JDK location (currently ver 17) and click on *Finish*. On openSUSE the JDK path is `/etc/alternatives/java_sdk_17/`
  - enable automatic building:
    - click on *File* -> *Settings...* -> *Build, Execution, Deployment* -> *Compiler* and flag *Build project automatically*
 
@@ -53,15 +54,17 @@ Either click on the cog icon > *Import Scheme* > *IntelliJ IDEA code style XML* 
 
  - to debug a remote instance:
    - click on *Run* -> *Edit Configurations...* -> *+* sign. Accept all defaults apart from *Host* and *Port*:
-     - 8003 for Tomcat, 8001 for Taskomatic, 8002 for Search by default on sumaform
+     - 8003 for Tomcat
+     - 8001 for Taskomatic
+     - 8002 for Search by default on sumaform
 
 ## Ivy integration
  - click on *File* -> *Settings...* -> *Plugins* -> *Browse repositories...* -> type "IvyIDEA" -> *Install* to install the Ivy plugin
    - click on *Restart IntelliJ IDEA* to activate the plugin
-   - click on *File* -> *Project Structure...* -> *Modules* -> right click on `code` -> *+* -> *ivyIDEA* to enable the plugin for the project
+   - click on *File* -> *Project Structure...* -> *Modules* -> right click on `code` -> *+* -> *IvyIDEA* to enable the plugin for the project
    - click on *...* (top) to select the Ivy configuration path: `spacewalk/java/buildconf/ivy/ivy-suse.xml`
    - flag *Use module specific ivy settings*
-   - click on *...* (bottom) to select the Ivy configuration path: `spacewalk/java/buildconf/ivy/ivyconf.xml`
+   - click on *Use your own* (bottom) to select the Ivy configuration path: `spacewalk/java/buildconf/ivy/ivyconf.xml` and apply
  - click on *Tools* -> *IvyIDEA* -> *Resolve for all modules* to get updated Ivy dependencies
 
 **When switching branches** that have different dependencies (notably, major versions) you will have to click on:
@@ -72,7 +75,7 @@ Either click on the cog icon > *Import Scheme* > *IntelliJ IDEA code style XML* 
 ## CheckStyle integration
  - click on *File* -> *Settings...* -> *Plugins* -> *Browse repositories...* -> type "CheckStyle-IDEA" -> *Install* to install the CheckStyle plugin
  - click on *Restart IntelliJ IDEA* to activate the plugin
- - click on *File* -> *Settings...* -> *Other Settings* -> *Checkstyle* and change *Checkstyle version* to the version in `buildconf/ivy/ivy-suse.xml` (currently 10.12.7), click on *Apply*
+ - click on *File* -> *Settings...* -> *Tools* -> *Checkstyle* and change *Checkstyle version* to the version in `buildconf/ivy/ivy-suse.xml` (currently 10.12.7), click on *Apply*
  - click on the *+* sign next to *Configuration File*
    - *Description*: SUSE Manager
    - select *Use a local Checkstyle file*, select `spacewalk/java/buildconf/checkstyle.xml`
@@ -84,14 +87,13 @@ Either click on the cog icon > *Import Scheme* > *IntelliJ IDEA code style XML* 
      - `javadoc.lazy`: `false`
      - `javadoc.method.scope`: `public`
      - `javadoc.type.scope`: `package`
-     - `javadoc.var.scope`: `package`
    - click on *Finish*, then flag the file as *Active*, then click on *Apply* one more time
    - one new mini-tab will appear at the bottom of the screen with options
 
 ## Further settings to avoid CheckStyle violations
 
 These are recommended IDE settings that help respecting style guidelines independent of the CheckStyle plugin:
- - enabling automatic import completion: click on *File* -> *Settings...* -> *Editor* -> *General* -> *Auto Import* -> *Insert imports on paste:* -> select *All*. On the same form, check *Add unambiguous imports on the fly* and *Optimize imports on the fly (for current project)*
+ - enabling automatic import completion: click on *File* -> *Settings...* -> *Editor* -> *General* -> *Auto Import* -> *Insert imports on paste:* -> select *Always*. On the same form, check *Add unambiguous imports on the fly* and *Optimize imports on the fly (for current project)*
  - disabling "star imports": click on *File* -> *Settings...* -> *Editor* -> *Code Style* -> *Java* -> *Imports* -> *Class count to use import with '&ast;'* -> 999 and *Names count to use static import with '&ast;'* -> 999
  - wrapping and braces: *Settings...* -> *Editor* -> *Code Style* -> *Java* -> *Wrapping and Braces*. Under *'try' statement* check *'catch' on new line* and *'finally' on new line*; under *'if' statement* check *'else' on new line*
 
@@ -99,9 +101,10 @@ These are recommended IDE settings that help respecting style guidelines indepen
 Preliminary step: create access token on SonarCloud
 * Go to SonarCloud Uyuni instance (https://sonarcloud.io/project/overview?id=uyuni-project_uyuni)
 * Log In with GitHub credentials, accept all settings
-* Go to: Account / My Account / Security
-* Generate Tokens:
+* Go to upper left icon: Account / My Account / Access Tokens
+* In Personal Tokens:
   * Enter token name: e.g. SonarCloudMyToken
+  * Set expiration date (no expiration or others in the combo)
   * Generate Token
   * Copy token value to clipboard (**WARNING: Make sure you copy it now and store it in a safe place, you won't be able to see it again!**)
 
@@ -126,7 +129,7 @@ On Intellij:
 * File > Settings > Tools > SonarQube for IDE > Project Settings
   * Check box: Bind project to SonarQube (server, Cloud)
   * Connection: choose “Sonar Cloud Uyuni” connection
-  * Project key: choose “uyuni-project_uyuni”
+  * Project key: use `Search in list` button and choose “uyuni-project_uyuni”
   * Confirm
 
 The appearance of how the plugin highlights the errors can be customised in Settings > Editor > Color Scheme > SonarQube for IDE.
@@ -148,7 +151,3 @@ All imports red?  Try any the following:
 File -> Synchronize
 File -> Invalidate caches / Restart
 ```
-
-## Tips
-
-[[IntelliJ-Idea-tips]]
