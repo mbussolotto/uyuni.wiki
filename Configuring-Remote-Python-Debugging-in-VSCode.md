@@ -205,3 +205,36 @@ After executing the command, you see no output. This is because the script has p
 In VSCode, press F5 to start the remote execution. If you configured everything correctly, you'll see paused execution in your VSCode:
 
 ![image](https://github.com/user-attachments/assets/9f054f88-0aaf-43cc-867f-c09f047393a6)
+
+# Debugging WSGI Scripts
+
+WSGI scripts are difficult to debug, because they are run by HTTPd. HTTPd uses ~10 workers, and every WSGI endpoint, e.g. `/PACKAGE-PUSH`, is served by any of these workers. For VSCode's side to connect, first edit the WSGI configuration to make it single threaded for the particular endpoint. For example, open `/etc/apache2/conf.d/zz-spacewalk-server-wsgi.conf` and make the following modifications to the `/PACKAGE-PUSH` endpoint:
+
+```
+# Define a new process group:
+WSGIDaemonProcess pkgpush processes=1 threads=1 python-path=/usr/share/rhn display-name=%{GROUP}
+# Attach that process group to the endpoint you want to debug:
+WSGIScriptAlias /PACKAGE-PUSH /usr/share/rhn/wsgi/package_push.py process-group=pkgpush application-group=%{GLOBAL}
+```
+
+Then, edit the file that serves the endpoint. In this case, it is `/usr/share/rhn/wsgi/package_push.py`:
+
+```
+# Add the debugpy listen statements as before
+import debugpy
+debugpy.listen(("0.0.0.0", 5678))
+debugpy.wait_for_client()
+...
+def application(environ, start_response):
+    # Specify which thread to debug
+    debugpy.debug_this_thread()
+    return wsgiHandler.handle(
+        environ,
+        start_response,
+        "package_push",
+        "server.upload.package-push",
+        "spacewalk.server.apacheUploadServer",
+    )
+```
+
+The rest of the configuration (such as VSCode path mapping) is identical to above 
