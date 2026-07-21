@@ -237,4 +237,19 @@ def application(environ, start_response):
     )
 ```
 
-The rest of the configuration (such as VSCode path mapping) is identical to above 
+The rest of the configuration (such as VSCode path mapping) is identical to above.
+
+# Setting Debugpy Logging
+
+Debugpy logging is quite simple to set up with the `DEBUGPY_LOG_DIR` variable. You can do so programmatically from inside of a Python file:
+
+```
+import os
+os.environ.setdefault("DEBUGPY_LOG_DIR", "/tmp/debugpy")
+```
+
+Note that `/tmp/debugpy` has to be writeable by the process that starts debugpy. For example, for WSGI, you can create the directory as:
+
+```
+install -d -o wwwrun -g www /tmp/debugpy
+```
