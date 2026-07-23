@@ -21,7 +21,7 @@ Setting the default OBS instance and project via a =.envrc=:
 #+BEGIN_SRC sh
 % cat >.envrc <<EOF
 export GIT_SRV=src.opensuse.org
-export GIT_ORG=<gitea_user>'
+export GIT_ORG=<gitea_user>
 export TEST=1
 export BRANCH=uyuni-main
 export GIT_PRODUCT_REPO=Uyuni
