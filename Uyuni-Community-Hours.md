@@ -10,6 +10,11 @@ If you cannot attend, then recordings are shared at our [YouTube channel](https:
 
 # Next editions
 
+## For Later
+
+- Uyuni images and charts on artifacthub.io (Cédric)
+- Going systemd-less in the server container with s6 (Cédric)
+
 ## Agenda for 2026.07.30
 
 - supportconfig on Uyuni server on RKE2 (Michele)
