@@ -18,9 +18,11 @@ If you cannot attend, then recordings are shared at our [YouTube channel](https:
 ## Agenda for 2026.07.30
 
 - Updates from relengs (Antonio, Marina)
-- GSoC project update: kubectl-like get command for mgrctl (jayprakash katara)
+- GSoC project update: kubectl-like get command for mgrctl (Jay Prakash Kataraa)
 - supportconfig on Uyuni server on RKE2 (Michele)
 - GPG management and distro upload with mgrctl/API (Marvin)
+
+# Past editions
 
 ## Agenda for 2026.06.25
 **NOTE: we will be [live from the openSUSE Conference 2026](https://events.opensuse.org/conferences/oSC26/program/proposals/5177), if you are in Nürnberg, join us! We will be live on the usual Jitsi room too.**
@@ -28,8 +30,6 @@ If you cannot attend, then recordings are shared at our [YouTube channel](https:
 - Uyuni Joins openSUSE Project (Marina, Pablo, Michael)
 - GSoC 26 - Uyuni Storage Benchmarking: Workflow Automation (Akash)
 - Database Connection Changes Overview (Vladimir)
-
-# Past editions
 
 ## Agenda for 2026.05.28
 
