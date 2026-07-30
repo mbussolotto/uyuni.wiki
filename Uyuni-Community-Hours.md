@@ -17,7 +17,7 @@ If you cannot attend, then recordings are shared at our [YouTube channel](https:
 
 ## Agenda for 2026.07.30
 
-- GSoC project update (jayprakash katara)
+- GSoC project update: kubectl-like get command for mgrctl (jayprakash katara)
 - supportconfig on Uyuni server on RKE2 (Michele)
 - GPG management and distro upload with mgrctl/API (Marvin)
 
