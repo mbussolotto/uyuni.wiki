@@ -10,10 +10,12 @@ If you cannot attend, then recordings are shared at our [YouTube channel](https:
 
 # Next editions
 
-## For Later
+## Agenda for 2026.08.27
 
 - Uyuni images and charts on artifacthub.io (Cédric)
 - Going systemd-less in the server container with s6 (Cédric)
+
+# Past editions
 
 ## Agenda for 2026.07.30
 
@@ -22,7 +24,7 @@ If you cannot attend, then recordings are shared at our [YouTube channel](https:
 - supportconfig on Uyuni server on RKE2 (Michele)
 - GPG management and distro upload with mgrctl/API (Marvin)
 
-# Past editions
+Recording: [YouTube](https://youtu.be/2mh84U2TxC4)
 
 ## Agenda for 2026.06.25
 **NOTE: we will be [live from the openSUSE Conference 2026](https://events.opensuse.org/conferences/oSC26/program/proposals/5177), if you are in Nürnberg, join us! We will be live on the usual Jitsi room too.**
@@ -30,6 +32,8 @@ If you cannot attend, then recordings are shared at our [YouTube channel](https:
 - Uyuni Joins openSUSE Project (Marina, Pablo, Michael)
 - GSoC 26 - Uyuni Storage Benchmarking: Workflow Automation (Akash)
 - Database Connection Changes Overview (Vladimir)
+
+Recording: [YouTube](https://youtu.be/VEzyGA936F4)
 
 ## Agenda for 2026.05.28
 
