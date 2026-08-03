@@ -14,6 +14,7 @@ If you cannot attend, then recordings are shared at our [YouTube channel](https:
 
 - Uyuni images and charts on artifacthub.io (Cédric)
 - Going systemd-less in the server container with s6 (Cédric)
+- mcp-server-uyuni: What's new in v0.6.0? (Can)
 
 # Past editions
 
