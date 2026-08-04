@@ -27,7 +27,12 @@
 1. [Lock](https://github.com/uyuni-project/uyuni/settings/branch_protection_rules/2243617) the `master` branch (check the checkbox for `Restrict who can push to matching branches`)
 1. [Lock](https://github.com/uyuni-project/uyuni-tools/settings/branch_protection_rules/37702039) the `main` branch for the uyuni-tools as well (check the checkbox for `Restrict who can push to matching branches`)
 1.  Send an email to galaxy-devel informing that the branch `master` is locked, and adjust the topic on the slack `#team-susemanager` channel
-1. Ask the Doc Squad to submit an update of the doc package to [systemsmanagement:Uyuni:Master](https://build.opensuse.org/project/show/systemsmanagement:Uyuni:Master), a PR for the main documention and ReportDB documentation at the [documentation repository, gh-pages branch](https://github.com/uyuni-project/uyuni-docs/tree/gh-pages) and a PR for the [documentation API repository, gh-pages branch](https://github.com/uyuni-project/uyuni-docs-api/tree/gh-pages).
+1. Ask the Doc Squad:
+   * a PR to https://src.opensuse.org/uyuni/uyuni-docs_en on branch uyuni-main
+   * a PR for the main documention and ReportDB documentation at the [documentation repository, gh-pages branch](https://github.com/uyuni-project/uyuni-docs/tree/gh-pages)
+   * a PR for the [documentation API repository, gh-pages branch](https://github.com/uyuni-project/uyuni-docs-api/tree/gh-pages). 
+   * tell them which is going to be the Uyuni version to be released
+   * tell them if there is an API version change. Developers should inform relengs, but if it's not the case the `rel-eng/uyuni-check-version` at the Git repository will show the info
 1. Confirm that the documentation is ready.
 1. After the branch freeze, ask Orion to prepare the PR for the code translations from `master-weblate` to `master`. If nobody from Orion is available, ask Pascal Arlt.
 1. Verify if there is any important pending PR on the following:
