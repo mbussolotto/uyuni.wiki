@@ -30,6 +30,11 @@
 1. Ask the Doc Squad to submit an update of the doc package to [systemsmanagement:Uyuni:Master](https://build.opensuse.org/project/show/systemsmanagement:Uyuni:Master), a PR for the main documention and ReportDB documentation at the [documentation repository, gh-pages branch](https://github.com/uyuni-project/uyuni-docs/tree/gh-pages) and a PR for the [documentation API repository, gh-pages branch](https://github.com/uyuni-project/uyuni-docs-api/tree/gh-pages).
 1. Confirm that the documentation is ready.
 1. After the branch freeze, ask Orion to prepare the PR for the code translations from `master-weblate` to `master`. If nobody from Orion is available, ask Pascal Arlt.
+1. Verify if there is any important pending PR on the following:
+   * https://src.opensuse.org/uyuni/UyuniTools/pulls
+   * https://src.opensuse.org/uyuni/Uyuni/pulls
+   * https://github.com/uyuni-project/uyuni/pulls
+   * https://github.com/uyuni-project/uyuni-tools/pulls
 1. Quick review changelogs with `tito-wrapper`, and request changes if needed.
 1. Starting from the `master` branch at your local git clone (make sure it's updated!)
    * Adjust the version number in `web/conf/rhn_web.conf` (`web.version.uyuni`)
