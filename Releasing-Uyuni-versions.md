@@ -40,6 +40,7 @@
    * https://src.opensuse.org/uyuni/Uyuni/pulls
    * https://github.com/uyuni-project/uyuni/pulls
    * https://github.com/uyuni-project/uyuni-tools/pulls
+1. Open a PR to bump the products and patterns files. This has to follow a specific procedure which is described here: https://src.opensuse.org/uyuni/Uyuni/src/branch/uyuni-main/README.md
 1. Quick review changelogs with `tito-wrapper`, and request changes if needed.
 1. Starting from the `master` branch at your local git clone (make sure it's updated!)
    * Adjust the version number in `web/conf/rhn_web.conf` (`web.version.uyuni`)
