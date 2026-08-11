@@ -198,7 +198,7 @@ Recording: Not available yet.
 - Native AppStreams support in Uyuni (Can)
 - Docs on the containerized server (Joseph)
 - Confidential Computing Attestation (Kevin/Thomas/Michael)
-- Developing against the containerized server (Cédric)
+- Developing against the containerized server (Cédric) [slides](https://github.com/uyuni-project/uyuni/files/15132233/community-hour-20240426.pdf)
 
 Recording: [YouTube](https://www.youtube.com/watch?v=0eiQIDTGY-U)
 
@@ -441,10 +441,46 @@ Recording: [YouTube](https://youtu.be/TWVzzBSfFko)
 
 ## Agenda for 2021.03.26
 
-* Give us a helping ARM! (Julio)
+* [Agenda, Help us testing ARM and More Uyuni clients (Pau/Julio Hackweek project)](https://www.slideshare.net/UyuniProject/uyuni-community-hours-26032021/UyuniProject/uyuni-community-hours-26032021)
 * Amazon Linux 2 and Alma Linux 8 as Uyuni Clients​ (Julio)
 * Alibaba Cloud Linux 2 as Uyuni Clients (Pau)
 * Uyuni in containers project (Silvio)
-* Salt LSP (Cédric + Dan)
+* [Language Server Protocol for Salt States](https://www.slideshare.net/UyuniProject/language-server-protocol-for-salt-states-245133712) (Cédric + Dan)
 
 Recording: [YouTube](https://www.youtube.com/watch?v=eVeyY2k0YhU)
+
+## Agenda for 2021.02.26
+
+* [Agenda and What's new in Uyuni 2021.02](https://www.slideshare.net/UyuniProject/uyuni-community-hours-26022021)
+* uyuni-cli PoC
+
+## Agenda for 2021.01.29
+
+* [Agenda and What's new in Uyuni 2021.01](https://www.slideshare.net/UyuniProject/uyuni-community-hours-29012021)
+* [PoC: Ansible integration in Uyuni](https://www.slideshare.net/UyuniProject/poc-ansible-integration-in-uyuni)
+* [AppStream repositories with CLM filters](https://www.slideshare.net/UyuniProject/appstream-repositories-with-clm-filters)
+
+## Agenda for 2020.11.27
+
+* [What's new in Uyuni 2020.11](https://www.slideshare.net/UyuniProject/uyuni-community-hours-27112020)
+
+## Agenda for 2020.10.30
+
+* [Uyuni 2020.next, translation status and what do YOU want](https://www.slideshare.net/UyuniProject/uyuni-community-hours-30102020)
+
+## Agenda for 2020.09.25
+
+* [News on Uyuni 2020.09 and what's next](https://www.slideshare.net/UyuniProject/20200925-uyuni-communit-hours-202009-news-and-whats-next)
+
+## Agenda for 202.07.31
+
+* [Agenda and what's new in Uyuni 2020.07](https://www.slideshare.net/UyuniProject/uyuni-community-hours-31072020)
+
+## Agenda for 2020.06.26
+
+* [Agenda and what's new in Uyuni 2020.06](https://www.slideshare.net/UyuniProject/20200626-uyuni-communit-hours-agenda-and-uyuni-202006-news)
+* [Deploying Uyuni with Ansible](https://www.slideshare.net/UyuniProject/deploying-uyuni-with-ansible-236713150), by Christian Stankowic.
+
+## Agenda for 2020.05.29
+
+* [Agenda and what's new](https://www.slideshare.net/UyuniProject/uyuni-community-hours-29052020-238384886)
