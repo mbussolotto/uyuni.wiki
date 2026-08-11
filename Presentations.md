@@ -1,6 +1,6 @@
 # Uyuni Community Hours
 
-For the Uyuni community Hours, please refer to the [dedicated page](https://github.com/uyuni-project/uyuni/wiki/Uyuni-Community-Hours).
+For the Uyuni Community Hours, please refer to the [dedicated page](https://github.com/uyuni-project/uyuni/wiki/Uyuni-Community-Hours).
 
 # Events
 
