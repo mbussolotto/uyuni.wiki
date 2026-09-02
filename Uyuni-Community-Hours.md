@@ -11,6 +11,7 @@ If you cannot attend, then recordings are shared at our [YouTube channel](https:
 # Next editions
 
 ## Agenda for 2026.09.24
+- [AI-Powered Intelligent Monitoring and Root Cause Analysis for Uyuni](https://github.com/Digvijay-x1/UyuniAI/blob/main/docs/gsoc-final-report.md) by Digvijay Rawat, Google Summer of code 2026
 
 # Past editions
 
