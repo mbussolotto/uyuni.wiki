@@ -8,7 +8,7 @@ registries. The only impact this has is on which package needs to be re-built wi
 
 1. Change code and ~git commit~
 2. ~cd susemanager-utils/susemanager-sls~ (path can be read from =rel-eng/packages/susemanager-sls=)
-3. ~osc fork systemsmanagement:Uyuni:Main susemanager-sls~
+3. ~osc fork systemsmanagement:Uyuni:Master susemanager-sls~
 4. (not needed when [[#direnv-heading][direnv]] is used) ~export GIT_SRV=src.opensuse.org GIT_ORG=<gitea_user> BRANCH=uyuni-main TEST=1~
 5. ~build-packages-for-obs susemanager-sls~
 6. ~push-packages-to-git susemanager-sls~
@@ -33,7 +33,7 @@ EOF
 
 1. Change code and ~git commit~
 2. ~cd containers/server-postgresql-image~ (path can be read from =rel-eng/packages/server-postgresql-image=)
-3. ~osc fork systemsmanagement:Uyuni:Main server-postgresql-image~
+3. ~osc fork systemsmanagement:Uyuni:Master server-postgresql-image~
 4. (not needed when [[#direnv-heading][direnv]] is used) ~export GIT_SRV=src.opensuse.org GIT_ORG=<gitea_user> BRANCH=uyuni-main TEST=1~ GIT_PRODUCT_REPO=Uyuni
 5. ~build-packages-for-obs server-postgresql-image~
 6. ~push-images-to-git server-postgresql-image~
