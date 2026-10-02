@@ -15,7 +15,7 @@ This is a description of how to setup [Visual Studio Code](https://code.visualst
 
 ## Creating the workspace
 
-1. Start VS Code and from the welcome screen (or the "File" menu) use "Open folder...", choose the `java` subdirectory of the Uyuni repository.
+1. Start VS Code and from the welcome screen (or the "File" menu) use "Open folder...", choose the root directory of the Uyuni repository.
 2. Opening any of the Java files in the editor should automatically enable the Java language server and start the compilation / project setup.
 3. Referenced libraries will automatically be found in the `/lib` subfolder.
 4. If everything went well you should see 0 errors, only warnings and info messages.
