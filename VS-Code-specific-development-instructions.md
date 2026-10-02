@@ -54,3 +54,11 @@ This is a description of how to setup [Visual Studio Code](https://code.visualst
 2. Edit it and set [`db_host`](https://github.com/uyuni-project/uyuni/blob/master/java/buildconf/test/rhn.conf.postgresql-example#L6) to match it with your environment, e.g. `server.tf.local`.
 3. In the editor, open the Java file that contains the unit tests that you want to run.
 4. Click on the arrow next to the class or test method definitions, the test(s) will launch in the `Testing` view.
+
+Or with a podman container:
+
+1. got to `java/` directory.
+2. call `make -f Makefile.docker podmanrun`  (when you use docker instead of podman, run `make -f Makefile.docker dockerrun`)
+3. In the editor, open the Java file that contains the unit tests that you want to run.
+4. Click on the arrow next to the class or test method definitions, the test(s) will launch in the `Testing` view.
+
