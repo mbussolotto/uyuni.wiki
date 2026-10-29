@@ -10,17 +10,17 @@ If you cannot attend, then recordings are shared at our [YouTube channel](https:
 
 # Next editions
 
+## Agenda for 2026.11.26
+- Multiple FQDNs  (Vladimír Nádvorník)
+- [AI-Powered Intelligent Monitoring and Root Cause Analysis for Uyuni](https://github.com/Digvijay-x1/UyuniAI/blob/main/docs/gsoc-final-report.md) by Digvijay Rawat, Google Summer of code 2026
+
+# Past editions
+
 ## Agenda for 2026.10.29
 - Uyuni 2026.10. What's new?
-- [AI-Powered Intelligent Monitoring and Root Cause Analysis for Uyuni](https://github.com/Digvijay-x1/UyuniAI/blob/main/docs/gsoc-final-report.md) by Digvijay Rawat, Google Summer of code 2026
 - Introduce new disk threshold based on free disk space (Michele Bussolotto)
 - Change on custom CA deployments (Michele Bussolotto)
 - Java modernization: Services & Package organization (Ricardo Mestre)
-
-## Agenda for 2026.11.26
-- Multiple FQDNs  (Vladimír Nádvorník)
-
-# Past editions
 
 ## Agenda for 2026.09.24
 
