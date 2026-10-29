@@ -22,6 +22,8 @@ If you cannot attend, then recordings are shared at our [YouTube channel](https:
 - Change on custom CA deployments (Michele Bussolotto)
 - Java modernization: Services & Package organization (Ricardo Mestre)
 
+Recording: [Youtube](https://youtu.be/eZkMg-MW-_8)
+
 ## Agenda for 2026.09.24
 
 - Cancelled
