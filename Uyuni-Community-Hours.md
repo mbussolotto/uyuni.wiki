@@ -15,6 +15,7 @@ If you cannot attend, then recordings are shared at our [YouTube channel](https:
 - [AI-Powered Intelligent Monitoring and Root Cause Analysis for Uyuni](https://github.com/Digvijay-x1/UyuniAI/blob/main/docs/gsoc-final-report.md) by Digvijay Rawat, Google Summer of code 2026
 
 ## Agenda for 2026.11.19
+- Uyuni 2026.11, what's new?
 - Proposition of projects graduation (Cédric and Marina)
 - Configuration cleanup and move in Uyuni (Michael Calmer)
 
