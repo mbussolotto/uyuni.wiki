@@ -108,7 +108,6 @@
     osc release systemsmanagement:Uyuni:Master:Ubuntu2204-Uyuni-Client-Tools
     osc release systemsmanagement:Uyuni:Master:Ubuntu2404-Uyuni-Client-Tools
     osc release systemsmanagement:Uyuni:Master:Ubuntu2604-Uyuni-Client-Tools
-    osc release systemsmanagement:Uyuni:Master:openSUSE_Leap_15-Uyuni-Client-Tools
     osc release systemsmanagement:Uyuni:Master:openSUSE_Leap_16-Uyuni-Client-Tools
     ```
 1. Wait until all packages are released, then release to the Snapshot:
