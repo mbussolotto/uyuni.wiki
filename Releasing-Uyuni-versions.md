@@ -92,9 +92,9 @@
 1. Go to https://build.opensuse.org/project/show/systemsmanagement:Uyuni:Master and https://build.opensuse.org/project/show/systemsmanagement:Uyuni:Master:Other and the client projects until everything is built.
 1. Release the Uyuni Packages, looping through them:
 ```
-systemsmanagement:Uyuni:Master $package
+    osc release systemsmanagement:Uyuni:Master $package
 ```
-1. Release the packages: 
+1. Release the packages for the client tools: 
     ```
     osc release systemsmanagement:Uyuni:Master:CentOS7-Uyuni-Client-Tools
     osc release systemsmanagement:Uyuni:Master:ContainerUtils
