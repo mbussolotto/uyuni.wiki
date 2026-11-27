@@ -90,9 +90,12 @@
 1. Specifically, make sure everything is still [building](https://ci.suse.de/view/Manager/view/Uyuni/job/uyuni-Master-dev-at-obs/) and [server and proxy are installable](https://ci.suse.de/view/Manager/view/Uyuni/job/Uyuni-Master-releng-Media-Install-Test/).
 1. Run `rel-eng/uyuni-check-version` at the Git repository, to make sure nothing is missing
 1. Go to https://build.opensuse.org/project/show/systemsmanagement:Uyuni:Master and https://build.opensuse.org/project/show/systemsmanagement:Uyuni:Master:Other and the client projects until everything is built.
+1. Release the Uyuni Packages, looping through them:
+```
+systemsmanagement:Uyuni:Master $package
+```
 1. Release the packages: 
     ```
-    osc release systemsmanagement:Uyuni:Master
     osc release systemsmanagement:Uyuni:Master:CentOS7-Uyuni-Client-Tools
     osc release systemsmanagement:Uyuni:Master:ContainerUtils
     osc release systemsmanagement:Uyuni:Master:Debian12-Uyuni-Client-Tools
