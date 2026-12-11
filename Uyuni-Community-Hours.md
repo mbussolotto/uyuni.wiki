@@ -20,8 +20,10 @@ If you cannot attend, then recordings are shared at our [YouTube channel](https:
 
 ## Agenda for 2026.11.19
 - Uyuni 2026.11, what's new?
-- Proposition of projects graduation (Cédric and Marina)
+- Proposition of projects graduation (Cédric and Marina) [slides](https://github.com/cbosdo/uyuni-presentations/raw/refs/heads/main/EN/202611-projects-graduation-proposition.fodp)
 - Configuration cleanup and move in Uyuni (Michael Calmer)
+
+Recording: [Youtube](https://www.youtube.com/watch?v=N3Peetj6D4I)
 
 ## Agenda for 2026.10.29
 - Uyuni 2026.10. What's new?
