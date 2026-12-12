@@ -1,5 +1,3 @@
-# Java Best Practices
-
 This page is the reference for how Java code in Uyuni is structured. It formalizes the accepted best-practice RFCs and the conventions agreed on top of them.
 
 - **Reasoning, alternatives and worked examples:** the RFC linked in each section.
