@@ -63,6 +63,7 @@ Managers are where business logic lives. Each one groups the operations of one f
 **Must not**
 - know which protocol called it: no Spark `Request`/`Response`, XMLRPC types, HTTP status codes or JSON
 - build queries or use Hibernate sessions directly; that goes through a Factory
+- throw or return errors specific to one entry point, i.e. types that exist for one entry point or carry a protocol detail (fault codes, HTTP statuses, UI messages). This holds even when the Manager is only called by one entry point today. Use standard or domain exceptions that describe what went wrong; when several errors must be reported together (e.g. validating many fields), the Uyuni error reporting structure (`UyuniErrorReport`) can be used. Each entry point translates them into its own format.
 
 **Naming:** business-logic classes are named `*Manager`. New classes named `*Service` are not created for this role.
 
