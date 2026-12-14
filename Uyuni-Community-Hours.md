@@ -12,10 +12,10 @@ If you cannot attend, then recordings are shared at our [YouTube channel](https:
 
 ## Agenda for 2027.01.28
 - Ansible to Salt integration in Uyuni (Victor Zhestkov) [CfgMgmtCamp entry](https://cfp.cfgmgmtcamp.org/ghent2027/talk/review/WFENXLJPTRQ9VDTHSFLLWESUTFNYARRM)
-
-## Agenda for 2026.12.17
 - Multiple FQDNs  (Vladimír Nádvorník)
 - [AI-Powered Intelligent Monitoring and Root Cause Analysis for Uyuni](https://github.com/Digvijay-x1/UyuniAI/blob/main/docs/gsoc-final-report.md) by Digvijay Rawat, Google Summer of code 2026
+
+## Agenda for 2026.12.17
 - Enhance uyuni dev experience with AI tools (Michele Bussolotto)
 
 # Past editions
