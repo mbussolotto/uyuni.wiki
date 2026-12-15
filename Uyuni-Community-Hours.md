@@ -17,6 +17,8 @@ If you cannot attend, then recordings are shared at our [YouTube channel](https:
 
 ## Agenda for 2026.12.17
 - Enhance uyuni dev experience with AI tools (Michele Bussolotto)
+- System Level CVE audit (Ricardo Mateus)
+- Inter-Server-Sync v2 performance improvements (Ricardo Mateus)
 
 # Past editions
 
