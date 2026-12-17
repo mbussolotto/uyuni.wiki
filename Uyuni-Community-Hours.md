@@ -21,6 +21,7 @@ If you cannot attend, then recordings are shared at our [YouTube channel](https:
 - Enhance uyuni dev experience with AI tools (Michele Bussolotto)
 - System Level CVE audit (Ricardo Mateus)
 - Reusable Action Chains and Recurring Actions Chains (Michael Calmer)
+
 Recording: [Youtube](https://youtu.be/3NYoZ3o6k2U)
 
 ## Agenda for 2026.11.19
