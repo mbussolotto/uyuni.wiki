@@ -159,10 +159,10 @@ It starts without the server, with the toolchain and the test database, for the 
 | | sandbox | server |
 | --- | --- | --- |
 | For | developing, alone or with AI agents | trying your code on a running server |
-| AI agents | Claude Code on Bedrock or an Anthropic account; opencode 2 on Bedrock, another provider or Ollama; Codex as an option | none |
+| AI agents | Claude Code, opencode 2 and Codex, with the provider and the model you choose | none |
 | Isolation | a container with a firewall, without privileges | none: privileged |
 | Network | the allowlisted domains | unrestricted |
-| What it can read of your accounts | a Bedrock directory of its own, and the sign-ins made in it | what VS Code gives to any devcontainer |
+| What it can read of your accounts | a credentials directory of its own, and the sign-ins made in it | what VS Code gives to any devcontainer |
 | Repository | your checkout, with `.git` read-only | your checkout |
 | Files to analyze | read-only in `/inputs` | no |
 | Who commits | you, on the host | you |
@@ -173,7 +173,7 @@ It starts without the server, with the toolchain and the test database, for the 
 
 ## sandbox
 
-A container to develop Uyuni, with Claude Code and opencode ready to use, and Codex as an option. The agents work without asking before each command, because the container limits what they can reach: the allowlisted domains only, no privileges, no credentials but the ones of the model provider, and the repository read-only. Details: [`sandbox/README.md`](https://github.com/uyuni-project/uyuni/blob/master/.devcontainer/sandbox/README.md).
+A container to develop Uyuni, with Claude Code, opencode and Codex ready to use, on the provider and the model you choose. The agents work without asking before each command, because the container limits what they can reach: the allowlisted domains only, no privileges, no credentials but the ones of the model provider, and the repository read-only. Details: [`sandbox/README.md`](https://github.com/uyuni-project/uyuni/blob/master/.devcontainer/sandbox/README.md).
 
 ### Use cases
 
@@ -186,11 +186,11 @@ A container to develop Uyuni, with Claude Code and opencode ready to use, and Co
 ### Features
 
 - The Uyuni build toolchain on openSUSE Leap 16, with uv, ripgrep, fd and trufflehog, and the VS Code extensions for its languages.
-- Claude Code and opencode 2 on Amazon Bedrock, with settings that root owns and the agents cannot change. Without Bedrock, Claude Code on an Anthropic account, Codex, or opencode on another provider or on a local Ollama.
+- Claude Code, opencode 2 and Codex, with settings that root owns and the agents cannot change. They have no provider and no model: you choose, for example an Anthropic or OpenAI account, Amazon Bedrock, an AI gateway or a local Ollama.
 - The files you give the agents, read-only in `/inputs`.
-- A firewall: only the allowlisted domains (registries, GitHub, the VS Code marketplace, SonarQube Cloud, the model provider). Your host, LAN and VPN, SSH and IPv6 are blocked, except the port of the test database.
+- A firewall: only the allowlisted domains (registries, GitHub, the VS Code marketplace, SonarQube Cloud; the model provider is yours to add). Your host, LAN and VPN, SSH and IPv6 are blocked, except the port of the test database.
 - No root for the agents: no sudo, `no-new-privileges`, the fewest capabilities, a process limit.
-- `.git` and `.devcontainer` read-only, so nothing the agents write runs on your host through git or a rebuild; `.worktrees` too. Linked worktrees work when opened on their own.
+- `.git` and `.devcontainer` read-only, so nothing the agents write runs on your host through git or a rebuild. Worktrees can be anywhere outside the checkout: open each one on its own.
 - No keys from your host: the SSH agent sockets of VS Code are removed, there is no GPG agent, and a check fails while the git credential helper of VS Code is set up.
 - Checks at every start (`access.sh`), with a secret scan.
 - Volumes keep the sessions of the agents, the shell history and the Maven repository across rebuilds.
@@ -201,7 +201,7 @@ A container to develop Uyuni, with Claude Code and opencode ready to use, and Co
 - VS Code with the Dev Containers extension, or the devcontainer CLI.
 - A checkout of the repository: a clone or a linked worktree.
 - About 10 GB of free disk, for the image and the dependencies.
-- For the agents, access to Claude on Amazon Bedrock by default (at SUSE, through the internal AI page, following the AI assistant policy and its training), set up in `~/.config/uyuni-sandbox/bedrock` ([Bedrock credentials](https://github.com/uyuni-project/uyuni/blob/master/.devcontainer/sandbox/README.md#bedrock-credentials)). Without Bedrock: Claude Code with an Anthropic account, Codex with an OpenAI account, opencode with another provider or with Ollama on your host ([Without Bedrock](https://github.com/uyuni-project/uyuni/blob/master/.devcontainer/sandbox/README.md#without-bedrock)).
+- For the agents, access to a model: an account of a provider, Amazon Bedrock, an AI gateway, or Ollama on your host (at SUSE, follow the AI assistant policy and its training). Files for the provider go in `~/.config/uyuni-sandbox/credentials` ([AI providers](https://github.com/uyuni-project/uyuni/blob/master/.devcontainer/sandbox/README.md#ai-providers)).
 - In your VS Code user settings, `"dev.containers.gitCredentialHelperConfigLocation": "none"` and `"dev.containers.copyGitConfig": false`: the checks fail without them. They apply to every devcontainer you open: VS Code no longer copies your git configuration into containers, nor gives them your git credentials.
 - For the Java tests, the test database on your host, with the checkout read-only: the command is in the [sandbox README](https://github.com/uyuni-project/uyuni/blob/master/.devcontainer/sandbox/README.md#build-and-test).
 
@@ -214,7 +214,7 @@ devcontainer up --workspace-folder . --config .devcontainer/sandbox/devcontainer
 devcontainer exec --workspace-folder . --config .devcontainer/sandbox/devcontainer.json bash
 ```
 
-Then start `claude` or `opencode` in the terminal of the container, and put the files you want them to analyze in `~/uyuni-inputs`. At every start, `access.sh` prints its checks, one `PASS` or `FAIL` line each, and the start stops at the first failure. The first start also prepares the Maven and npm dependencies, which takes a few minutes: it needs the openSUSE mirror named in its log in `SANDBOX_ALLOW_DOMAINS`, or one start with `SANDBOX_ALLOW_INTERNET=true` ([Network](https://github.com/uyuni-project/uyuni/blob/master/.devcontainer/sandbox/README.md#network)). With the CLI, add `--remove-existing-container` to `devcontainer up` after you change a `SANDBOX_*` variable: it reuses an existing container otherwise.
+Then choose the provider and the model of the agents ([AI providers](https://github.com/uyuni-project/uyuni/blob/master/.devcontainer/sandbox/README.md#ai-providers)), start `claude`, `opencode` or `codex` in the terminal of the container, and put the files you want them to analyze in `~/uyuni-inputs`. At every start, `access.sh` prints its checks, one `PASS` or `FAIL` line each, and the start stops at the first failure. The first start also prepares the Maven and npm dependencies, which takes a few minutes: it needs the openSUSE mirror named in its log in `SANDBOX_ALLOW_DOMAINS`, or one start with `SANDBOX_ALLOW_INTERNET=true` ([Network](https://github.com/uyuni-project/uyuni/blob/master/.devcontainer/sandbox/README.md#network)). With the CLI, add `--remove-existing-container` to `devcontainer up` after you change a `SANDBOX_*` variable: it reuses an existing container otherwise.
 
 ### Pros
 
@@ -231,14 +231,14 @@ Then start `claude` or `opencode` in the terminal of the container, and put the 
 - A domain outside the allowlist needs `SANDBOX_ALLOW_DOMAINS` and a rebuild.
 - No Uyuni server, and nothing that needs your credentials or the SUSE network.
 - Not for GitHub Codespaces, which ignores the bind mounts its protections need: the sandbox refuses to start there.
-- A Bedrock session expires (after 8 hours by default) and is renewed on the host, and every token costs money.
+- The session of a provider can expire, and every token costs money.
 
 ### Do
 
 - Open the checkout directly in the container, and keep a terminal on the host for git.
 - Review `git diff` before you commit what the agents handed over.
-- Use one worktree per task, under `.worktrees/`, and open each one in a sandbox of its own.
-- Keep the sessions short, on Sonnet: at a milestone, go on in a new session from a handover note.
+- Use one worktree per task, outside the checkout, and open each one in a sandbox of its own.
+- Keep the sessions short, on a cheaper model: at a milestone, go on in a new session from a handover note.
 - Add the domains you need with `SANDBOX_ALLOW_DOMAINS`, rather than opening the whole internet.
 - Keep files in `~/uyuni-inputs` only while you need them: every sandbox sees them.
 
@@ -330,7 +330,7 @@ In GitHub Codespaces, create a codespace with the configuration "Uyuni Dev Serve
 
 - The toolchain is the `toolchain` stage of [`sandbox/Containerfile`](https://github.com/uyuni-project/uyuni/blob/master/.devcontainer/sandbox/Containerfile).
 - The "pre-built devcontainer" workflow publishes `ghcr.io/uyuni-project/uyuni/devcontainer-sandbox` and `devcontainer-server`. The sandbox is built on your machine with the first as a cache; the server runs the second.
-- Both devcontainers install the VS Code extensions for the languages of the repository, not the ones for Docker and Kubernetes; the sandbox adds Claude Code and opencode, the server Container Tools.
+- Both devcontainers install the VS Code extensions for the languages of the repository, not the ones for Docker and Kubernetes; the sandbox adds the extensions of the agents, the server Container Tools.
 - The files you give the agents go in `~/uyuni-inputs` (`UYUNI_INPUTS` names another directory): the sandbox mounts it read-only at `/inputs`.
 - GitHub Codespaces: the sandbox refuses to start there; the server starts there without its server (not tested).
 
@@ -340,5 +340,5 @@ In GitHub Codespaces, create a codespace with the configuration "Uyuni Dev Serve
 | --- | --- |
 | `dev` | `server` |
 | `dev-single` | `sandbox`: the same toolchain, on Leap 16 |
-| `agent-platform` | `sandbox`: an isolation of its own, the agents on Bedrock |
+| `agent-platform` | `sandbox`: an isolation of its own, the agents with the provider you choose |
 | `test` | removed: it could not be built any more |
