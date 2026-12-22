@@ -188,7 +188,7 @@ A container to develop Uyuni, with Claude Code, opencode and Codex ready to use,
 - The Uyuni build toolchain on openSUSE Leap 16, with uv, ripgrep, fd and trufflehog, and the VS Code extensions for its languages.
 - Claude Code, opencode 2 and Codex, with settings that root owns and the agents cannot change. They have no provider and no model: you choose, for example an Anthropic or OpenAI account, Amazon Bedrock, an AI gateway or a local Ollama.
 - The files you give the agents, read-only in `/inputs`.
-- A firewall: only the allowlisted domains (registries, GitHub, the VS Code marketplace, SonarQube Cloud; the model provider is yours to add). Your host, LAN and VPN, SSH and IPv6 are blocked, except the port of the test database.
+- A firewall: only the allowlisted domains (registries, GitHub, the VS Code marketplace, SonarQube Cloud; the model provider is yours to add). Your host, LAN and VPN, SSH on port 22 and IPv6 are blocked, except the port of the test database.
 - No root for the agents: no sudo, `no-new-privileges`, the fewest capabilities, a process limit.
 - `.git` and `.devcontainer` read-only, so nothing the agents write runs on your host through git or a rebuild. Worktrees can be anywhere outside the checkout: open each one on its own.
 - No keys from your host: the SSH agent sockets of VS Code are removed, there is no GPG agent, and a check fails while the git credential helper of VS Code is set up.
@@ -207,7 +207,7 @@ A container to develop Uyuni, with Claude Code, opencode and Codex ready to use,
 
 ### How to run
 
-In VS Code: "Dev Containers: Open Folder in Container...", the checkout, then "Uyuni Sandbox". Or with the CLI, from the checkout (add `--docker-path podman` for podman):
+In VS Code: "Dev Containers: Open Folder in Container...", the checkout, then "Uyuni Sandbox". Or with the CLI, from the checkout (on a podman-only machine add `--docker-path podman`):
 
 ```bash
 devcontainer up --workspace-folder . --config .devcontainer/sandbox/devcontainer.json
